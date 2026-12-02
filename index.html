@@ -8,27 +8,6 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #FFF5F8;
-      --surface: #FFFFFF;
-      --text: #141414;
-      --accent: #B8005C;
-      --accent-soft: #FFD6E7;
-      --border: #141414;
-      --shadow: 4px 4px 0px #141414;
-      --font-main: 'Lexend', sans-serif;
-    }
-
-    body.dark-mode {
-      --bg: #121212;
-      --surface: #1E1E1E;
-      --text: #F5F5F5;
-      --accent: #FF66B2;
-      --accent-soft: #3B1829;
-      --border: #FF66B2;
-      --shadow: 4px 4px 0px #FF66B2;
-    }
-
     * {
       box-sizing: border-box;
       font-style: normal !important;
@@ -37,33 +16,45 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-main);
+      background-color: #FFF5F8;
+      color: #141414;
+      font-family: 'Lexend', sans-serif;
       font-size: 18px;
       line-height: 1.55;
       text-align: left;
-      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* MODO OSCURO FORZADO CON ALTO CONTRASTE */
+    body.dark-mode {
+      background-color: #121212 !important;
+      color: #F5F5F5 !important;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 24px 20px 60px;
     }
 
-    /* Barra de accesibilidad */
-    .a11y-bar {
-      background: var(--surface);
-      border: 3px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 32px;
+    .a11y-bar, header, .card {
+      background-color: #FFFFFF;
+      border: 3px solid #141414;
+      box-shadow: 4px 4px 0px #141414;
+      padding: 22px;
+      margin-bottom: 24px;
       border-radius: 8px;
     }
 
+    body.dark-mode .a11y-bar,
+    body.dark-mode header,
+    body.dark-mode .card {
+      background-color: #1E1E1E !important;
+      border-color: #FF66B2 !important;
+      box-shadow: 4px 4px 0px #FF66B2 !important;
+    }
+
     .a11y-title {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       margin: 0 0 12px 0;
       display: block;
@@ -72,52 +63,114 @@
     .a11y-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
     }
 
-    button, select {
+    /* SELECTOR DE LETRA CON FLECHA GRANDE Y VISIBLE */
+    .select-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border: 2px solid var(--border);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 48px 12px 14px;
+      border: 3px solid #141414;
       border-radius: 6px;
-      background: var(--surface);
-      color: var(--text);
+      background-color: #FFFFFF;
+      color: #141414;
       cursor: pointer;
     }
 
-    button:hover, select:hover, button:focus, select:focus {
-      background: var(--accent-soft);
-      outline: 3px solid var(--accent);
+    body.dark-mode select {
+      background-color: #2A2A2A;
+      color: #F5F5F5;
+      border-color: #FF66B2;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #B8005C;
+      pointer-events: none;
+    }
+
+    body.dark-mode .select-arrow {
+      color: #FF66B2;
+    }
+
+    button, .btn-link {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 16px;
+      border: 3px solid #141414;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      color: #141414;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    body.dark-mode button,
+    body.dark-mode .btn-link {
+      background-color: #2A2A2A;
+      color: #F5F5F5;
+      border-color: #FF66B2;
+    }
+
+    button:hover, select:hover, .btn-link:hover,
+    button:focus, select:focus, .btn-link:focus {
+      background-color: #FFD6E7;
+      outline: 3px solid #B8005C;
       outline-offset: 2px;
     }
 
-    button.active {
-      background: var(--accent);
-      color: #FFFFFF;
+    body.dark-mode button:hover,
+    body.dark-mode select:hover,
+    body.dark-mode .btn-link:hover {
+      background-color: #3B1829;
+      outline-color: #FF66B2;
     }
 
-    body.dark-mode button.active {
-      color: #121212;
+    button.active, .btn-primary {
+      background-color: #B8005C !important;
+      color: #FFFFFF !important;
     }
 
-    /* Cabecera */
-    header {
-      background: var(--surface);
-      border: 3px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 28px 24px;
-      border-radius: 8px;
-      margin-bottom: 32px;
+    body.dark-mode button.active,
+    body.dark-mode .btn-primary {
+      background-color: #FF66B2 !important;
+      color: #121212 !important;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     h1 {
       font-size: 2rem;
       line-height: 1.25;
       margin: 0 0 12px 0;
-      color: var(--accent);
+      color: #B8005C;
+    }
+
+    body.dark-mode h1 {
+      color: #FF66B2;
     }
 
     h2 {
@@ -131,182 +184,142 @@
       margin: 0 0 10px 0;
     }
 
-    p {
-      margin: 0 0 16px 0;
+    p, li {
+      margin: 0 0 14px 0;
       max-width: 65ch;
     }
 
-    /* Filtros */
-    .filters {
+    .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    /* Tarjetas de contenido */
-    .card {
-      background: var(--surface);
-      border: 3px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 24px;
-      border-radius: 8px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-top: 16px;
     }
 
     .tag {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--text);
-      border: 2px solid var(--border);
+      background-color: #FFD6E7;
+      color: #141414;
+      border: 2px solid #141414;
       font-size: 0.85rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 4px;
       margin-bottom: 12px;
     }
 
-    .btn-link {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 18px;
-      background: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      border: 2px solid var(--border);
-      border-radius: 6px;
+    body.dark-mode .tag {
+      background-color: #3B1829;
+      color: #F5F5F5;
+      border-color: #FF66B2;
     }
 
-    body.dark-mode .btn-link {
-      color: #121212;
+    .tab-section {
+      display: none;
     }
 
-    .btn-link:hover, .btn-link:focus {
-      opacity: 0.9;
-      outline: 3px solid var(--text);
-      outline-offset: 2px;
-    }
-
-    /* Modo Skimming / Lectura rápida */
-    .skim-key {
-      font-weight: 400;
+    .tab-section.active {
+      display: block;
     }
 
     body.skimming-on .skim-key {
       font-weight: 700;
-      background-color: var(--accent-soft);
+      background-color: #FFD6E7;
       padding: 0 4px;
       border-radius: 3px;
     }
 
-    .hidden {
-      display: none;
+    body.dark-mode.skimming-on .skim-key {
+      background-color: #3B1829;
+      color: #FF66B2;
     }
 
     footer {
       margin-top: 40px;
       padding-top: 20px;
-      border-top: 3px solid var(--border);
-      font-size: 0.95rem;
+      border-top: 3px solid #141414;
+    }
+
+    body.dark-mode footer {
+      border-top-color: #FF66B2;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Barra de herramientas de accesibilidad -->
-    <section class="a11y-bar" aria-label="Herramientas de accesibilidad visual y lectura">
+    <!-- Barra de accesibilidad -->
+    <section class="a11y-bar" aria-label="Herramientas de accesibilidad visual">
       <span class="a11y-title">Personaliza tu lectura:</span>
       <div class="a11y-controls">
-        <label for="fontSelect" class="sr-only" style="position:absolute;left:-9999px;">Elegir tipografía</label>
-        <select id="fontSelect" aria-label="Cambiar tipo de letra">
-          <option value="'Lexend', sans-serif">Letra: Lexend (Neurodivergencia)</option>
-          <option value="'Atkinson Hyperlegible', sans-serif">Letra: Atkinson Hyperlegible (Baja visión)</option>
-          <option value="'Open Sans', sans-serif">Letra: Open Sans</option>
-          <option value="Verdana, sans-serif">Letra: Verdana</option>
-          <option value="Arial, sans-serif">Letra: Arial</option>
-        </select>
+        <div class="select-wrapper">
+          <select id="fontSelect" aria-label="Cambiar tipo de letra">
+            <option value="'Lexend', sans-serif">Letra: Lexend (Neurodivergencia)</option>
+            <option value="'Atkinson Hyperlegible', sans-serif">Letra: Atkinson Hyperlegible (Baja visión)</option>
+            <option value="'Open Sans', sans-serif">Letra: Open Sans</option>
+            <option value="Verdana, sans-serif">Letra: Verdana</option>
+            <option value="Arial, sans-serif">Letra: Arial</option>
+          </select>
+          <span class="select-arrow" aria-hidden="true">▼</span>
+        </div>
 
         <button type="button" id="toggleDark" aria-pressed="false">Modo oscuro</button>
         <button type="button" id="toggleSkim" aria-pressed="false">Lectura rápida (Skimming)</button>
       </div>
     </section>
 
-    <!-- Presentación -->
+    <!-- Cabecera y descarga de CV -->
     <header>
       <h1>Gabriela Castelli</h1>
-      <p><span class="skim-key">Periodista y editora</span> enfocada en tecnología, derechos humanos y accesibilidad digital.</p>
-      <p>Este espacio está diseñado bajo criterios de <span class="skim-key">lectura fácil</span> para compartir artículos, recursos abiertos para nómadas digitales y herramientas inclusivas.</p>
+      <p><span class="skim-key">Periodista, editora y comunicadora social</span> enfocada en tecnología, derechos humanos, libertad y accesibilidad digital.</p>
+      <div class="action-row">
+        <a href="cv-es.pdf" class="btn-link btn-primary" download>Descargar CV (Español)</a>
+        <a href="cv-en.pdf" class="btn-link" download>Download CV (English)</a>
+      </div>
     </header>
 
-    <!-- Filtros -->
+    <!-- Pestañas de navegación -->
+    <nav class="main-nav" aria-label="Secciones principales del sitio">
+      <button type="button" class="nav-btn active" data-tab="proyectos">Proyectos</button>
+      <button type="button" class="nav-btn" data-tab="blog">Blog</button>
+      <button type="button" class="nav-btn" data-tab="recursos">Más recursos</button>
+      <button type="button" class="nav-btn" data-tab="identidad">Misión, Visión y Valores</button>
+      <button type="button" class="nav-btn" data-tab="donar">Donar y Apoyar</button>
+    </nav>
+
     <main>
-      <h2>Explorar publicaciones y recursos</h2>
-      <div class="filters" role="group" aria-label="Filtrar contenido por categoría">
-        <button type="button" class="filter-btn active" data-filter="all">Todo</button>
-        <button type="button" class="filter-btn" data-filter="herramientas">Herramientas IA</button>
-        <button type="button" class="filter-btn" data-filter="accesibilidad">Accesibilidad</button>
-        <button type="button" class="filter-btn" data-filter="nomadas">Nómadas digitales</button>
-      </div>
+      <!-- SECCIÓN 1: PROYECTOS -->
+      <section id="proyectos" class="tab-section active">
+        <h2>Proyectos principales</h2>
 
-      <!-- Entrada 1: Generador de CV -->
-      <article class="card" data-category="herramientas accesibilidad">
-        <span class="tag">Herramientas IA · Accesibilidad</span>
-        <h3>Generador de CV Personalizado (Skill en Markdown)</h3>
-        <p>Una herramienta abierta diseñada para adaptar currículums de forma <span class="skim-key">honesta y accesible</span> usando asistentes de inteligencia artificial.</p>
-        <p>Funciona en <span class="skim-key">Claude (vía Plugins)</span> y <span class="skim-key">Gemini (vía Habilidades)</span>. Está escrita en texto plano para que cualquier persona o lector de pantalla pueda usarla sin barreras.</p>
-        <a href="https://github.com" class="btn-link">Ver repositorio y guía de instalación en GitHub</a>
-      </article>
+        <article class="card">
+          <span class="tag">Accesibilidad · Nómadas digitales</span>
+          <h3>Digital Nomads Resources</h3>
+          <p>Carpeta y repositorio abierto con <span class="skim-key">herramientas de inteligencia artificial y guías prácticas</span> para freelancers, trabajadores remotos y nómadas digitales, diseñadas bajo criterios estrictos de accesibilidad.</p>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Abrir carpeta Digital Nomads Resources en GitHub</a>
+        </article>
 
-      <!-- Entrada 2: Proyecto Nómadas Digitales -->
-      <article class="card" data-category="nomadas accesibilidad">
-        <span class="tag">Nómadas digitales · Derechos humanos</span>
-        <h3>Recursos de trabajo remoto e inclusión laboral</h3>
-        <p>Proyecto sin fines de lucro que reúne <span class="skim-key">guías bilingües y herramientas gratuitas</span> para personas con discapacidad y neurodivergentes que buscan empleo remoto.</p>
-        <p>Incluye plantillas en formato Markdown y recomendaciones prácticas para evitar la sobrecarga cognitiva en entornos digitales.</p>
-        <a href="https://github.com" class="btn-link">Explorar recursos abiertos del proyecto</a>
-      </article>
-    </main>
+        <article class="card">
+          <span class="tag">Discapacidad · Neurodivergencia · Síndrome de Down</span>
+          <h3>neuroworkers</h3>
+          <p>Proyecto sin fines de lucro enfocado en la <span class="skim-key">inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante asistentes accesibles y lectura fácil.</p>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Explorar repositorio Neuroworkers en GitHub</a>
+        </article>
+      </section>
 
-    <footer>
-      <p>Sitio desarrollado con estándares de accesibilidad web. Sin rastreadores y con código abierto.</p>
-    </footer>
-  </div>
+      <!-- SECCIÓN 2: BLOG -->
+      <section id="blog" class="tab-section">
+        <h2>Blog: Reflexiones, Noticias, Libertad y Criptomonedas</h2>
+        <article class="card">
+          <span class="tag">Artículo de opinión · Tecnología y Libertad</span>
+          <h3>Por qué la accesibilidad y el software abierto son derechos digitales</h3>
+          <p>Espacio dedicado a analizar cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> permiten que más personas trabajen y participen sin barreras económicas ni cognitivas.</p>
+          <p>Próximamente encontrarás aquí nuevas entradas con formato de lectura rápida activable.</p>
+        </article>
+      </section>
 
-  <script>
-    // Cambio de tipografía
-    const fontSelect = document.getElementById('fontSelect');
-    fontSelect.addEventListener('change', (e) => {
-      document.documentElement.style.setProperty('--font-main', e.target.value);
-    });
-
-    // Modo oscuro / claro
-    const toggleDark = document.getElementById('toggleDark');
-    toggleDark.addEventListener('click', () => {
-      const isDark = document.body.classList.toggle('dark-mode');
-      toggleDark.setAttribute('aria-pressed', isDark);
-      toggleDark.classList.toggle('active', isDark);
-      toggleDark.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
-    });
-
-    // Modo Skimming (resaltado de ideas clave)
-    const toggleSkim = document.getElementById('toggleSkim');
-    toggleSkim.addEventListener('click', () => {
-      const isSkimming = document.body.classList.toggle('skimming-on');
-      toggleSkim.setAttribute('aria-pressed', isSkimming);
-      toggleSkim.classList.toggle('active', isSkimming);
-    });
-
-    // Filtros de categorías
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-
-        cards.forEach(card => {
-          const categories = card.getAttribute('data-category');
-          if (filter === 'all' || categories.includes(filter)) {
+      <!-- SECCIÓN 3: MÁS RECURSOS -->
+      <section id="recursos" class="tab-section">
+        <h2>Más recursos abiertos</h2>
+        <article class="card">
+          <span class="tag">Dominio público · Herramientas gratuitas</span>
+          <h3>Recursos sencillos y de terceros sin derechos de autor</h3>
