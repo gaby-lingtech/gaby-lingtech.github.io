@@ -1,24 +1,273 @@
 <!DOCTYPE html>
 <html lang="es">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gabriela Castelli | Neuroworkers y Accesibilidad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
-body{line-height:1.65}
-.card{padding:28px}
-nav.main-nav{gap:8px;padding-bottom:14px;border-bottom:3px solid #141414}
-body.dark-mode nav.main-nav{border-bottom-color:#FF66B2}
-.action-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
-.action-row>*{text-align:center}
-@media(min-width:960px) and (min-height:720px){
-.container{max-width:1120px;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:32px;align-items:start}
-.container>*{grid-column:2}
-.container>.a11y-bar{grid-column:1;grid-row:1/span 30;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
-.a11y-controls{flex-direction:column;align-items:stretch}
-.a11y-controls>*,.select-wrapper select{width:100%}
-}
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #FFF5F8;
+    color: #141414;
+    font-family: 'Lexend', sans-serif;
+    line-height: 1.65;
+    padding: 20px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  /* Barra de accesibilidad */
+  .a11y-bar {
+    background: #FFFFFF;
+    border: 3px solid #141414;
+    box-shadow: 5px 5px 0 #141414;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .a11y-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .a11y-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .select-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+  .select-wrapper select {
+    appearance: none;
+    background: #FFF5F8;
+    border: 2px solid #141414;
+    color: #141414;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 10px 36px 10px 12px;
+    cursor: pointer;
+  }
+  .select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 0.8rem;
+  }
+  button, .btn-link {
+    background: #FFFFFF;
+    border: 2px solid #141414;
+    box-shadow: 3px 3px 0 #141414;
+    color: #141414;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.1s;
+  }
+  button:hover, .btn-link:hover {
+    transform: translate(-1px, -1px);
+  }
+  button.active, .btn-primary {
+    background: #B8005C;
+    color: #FFFFFF;
+  }
+  /* Encabezado */
+  header {
+    background: #FFFFFF;
+    border: 3px solid #141414;
+    box-shadow: 6px 6px 0 #141414;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 2rem;
+    color: #7A004B;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    color: #7A004B;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 1.2rem;
+    margin: 12px 0 8px;
+  }
+  p {
+    margin-bottom: 12px;
+  }
+  ul {
+    margin: 10px 0 16px 22px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+  /* Navegación por pestañas */
+  nav.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid #141414;
+  }
+  .nav-btn.active {
+    background: #1D39A8;
+    color: #FFFFFF;
+  }
+  .tab-section {
+    display: none;
+  }
+  .tab-section.active {
+    display: block;
+  }
+  /* Tarjetas */
+  .card {
+    background: #FFFFFF;
+    border: 3px solid #141414;
+    box-shadow: 6px 6px 0 #141414;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .tag {
+    display: inline-block;
+    background: #F5D7A1;
+    border: 2px solid #141414;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+  .code-box {
+    background: #FFF5F8;
+    border: 2px solid #141414;
+    padding: 4px 8px;
+    font-family: monospace;
+    font-weight: 700;
+    word-break: break-all;
+  }
+  .action-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .action-row > * {
+    text-align: center;
+  }
+  footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  /* Modo Lectura Rápida (Skimming) */
+  body.skimming-on p,
+  body.skimming-on li {
+    color: #666666;
+  }
+  body.skimming-on .skim-key,
+  body.skimming-on strong {
+    background: #F5D7A1;
+    color: #141414;
+    padding: 1px 4px;
+    font-weight: 700;
+  }
+  /* Modo Oscuro */
+  body.dark-mode {
+    background-color: #141414;
+    color: #FFF8EB;
+  }
+  body.dark-mode .a11y-bar,
+  body.dark-mode header,
+  body.dark-mode .card {
+    background: #1F1F1F;
+    border-color: #FF66B2;
+    box-shadow: 6px 6px 0 #FF66B2;
+  }
+  body.dark-mode h1,
+  body.dark-mode h2 {
+    color: #FF66B2;
+  }
+  body.dark-mode nav.main-nav {
+    border-bottom-color: #FF66B2;
+  }
+  body.dark-mode button,
+  body.dark-mode .btn-link,
+  body.dark-mode .select-wrapper select {
+    background: #2A2A2A;
+    border-color: #FF66B2;
+    box-shadow: 3px 3px 0 #FF66B2;
+    color: #FFF8EB;
+  }
+  body.dark-mode button.active,
+  body.dark-mode .btn-primary {
+    background: #B8005C;
+    color: #FFFFFF;
+  }
+  body.dark-mode .nav-btn.active {
+    background: #1D39A8;
+    color: #FFFFFF;
+  }
+  body.dark-mode .tag,
+  body.dark-mode .code-box {
+    background: #2A2A2A;
+    border-color: #FF66B2;
+    color: #F5D7A1;
+  }
+  body.dark-mode.skimming-on p,
+  body.dark-mode.skimming-on li {
+    color: #A0A0A0;
+  }
+  body.dark-mode.skimming-on .skim-key,
+  body.dark-mode.skimming-on strong {
+    background: #7A004B;
+    color: #FFF8EB;
+  }
+  /* Diagramación en escritorio con barra lateral fija */
+  @media (min-width: 960px) and (min-height: 720px) {
+    .container {
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: start;
+    }
+    .container > * {
+      grid-column: 2;
+    }
+    .container > .a11y-bar {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+    .a11y-controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .a11y-controls > *,
+    .select-wrapper select {
+      width: 100%;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="container">
@@ -41,7 +290,7 @@ body.dark-mode nav.main-nav{border-bottom-color:#FF66B2}
     </div>
   </section>
 
- <header>
+  <header>
     <h1>Gabriela Castelli</h1>
     <p id="headerBio"><span class="skim-key">Periodista, editora y comunicadora social</span> enfocada en tecnología, derechos humanos, libertad y accesibilidad digital.</p>
     <div class="action-row">
@@ -57,35 +306,36 @@ body.dark-mode nav.main-nav{border-bottom-color:#FF66B2}
     <button type="button" class="nav-btn" data-tab="identidad" id="navIdentidad">Misión, Visión y Valores</button>
     <button type="button" class="nav-btn" data-tab="donar" id="navDonar">Donar y Apoyar</button>
   </nav>
+
   <main>
     <section id="proyectos" class="tab-section active">
       <h2 id="projTitle">Repositorio público: Neuroworkers</h2>
-<p id="projIntro">Todo mi trabajo abierto y sin fines de lucro vive dentro de <strong>Neuroworkers</strong>, dividido en dos áreas principales:</p>
+      <p id="projIntro">Todo mi trabajo abierto y sin fines de lucro vive dentro de <strong>Neuroworkers</strong>, dividido en dos áreas principales:</p>
       <article class="card">
         <span class="tag">Neuroworkers · Digital Nomads Resources</span>
         <h3>Digital Nomads Resources</h3>
-<p id="projDnDesc"><span class="skim-key">Herramientas de IA, prompts y guías prácticas</span> para freelancers y nómadas digitales, diseñadas sin sobrecarga cognitiva.</p>
-<a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDnBtn">Ir a Digital Nomads Resources</a>
+        <p id="projDnDesc"><span class="skim-key">Herramientas de IA, prompts y guías prácticas</span> para freelancers y nómadas digitales, diseñadas sin sobrecarga cognitiva.</p>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDnBtn">Ir a Digital Nomads Resources</a>
       </article>
       <article class="card">
         <span class="tag">Neuroworkers · Disabilities</span>
-       <h3 id="projDisTitle">Disabilities (Neurodivergencia y Síndrome de Down)</h3>
-<p id="projDisDesc"><span class="skim-key">Inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante lectura fácil.</p>
-       <a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDisBtn">Ir a Disabilities</a>
+        <h3 id="projDisTitle">Disabilities (Neurodivergencia y Síndrome de Down)</h3>
+        <p id="projDisDesc"><span class="skim-key">Inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante lectura fácil.</p>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDisBtn">Ir a Disabilities</a>
       </article>
     </section>
 
     <section id="blog" class="tab-section">
-     <h2 id="blogTitle">Blog: Reflexiones, Noticias, Libertad y Criptomonedas</h2>
+      <h2 id="blogTitle">Blog: Reflexiones, Noticias, Libertad y Criptomonedas</h2>
       <article class="card">
         <span class="tag" id="blogTag">Opinión · Tecnología y Libertad</span>
-      <h3 id="blogPostTitle">Por qué la accesibilidad y el software abierto son derechos digitales</h3>
-       <p id="blogPostDesc">Análisis sobre cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> eliminan barreras económicas y cognitivas.</p>
-       </article>
+        <h3 id="blogPostTitle">Por qué la accesibilidad y el software abierto son derechos digitales</h3>
+        <p id="blogPostDesc">Análisis sobre cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> eliminan barreras económicas y cognitivas.</p>
+      </article>
     </section>
 
     <section id="recursos" class="tab-section">
-    <h2 id="resTitle">Más recursos abiertos</h2>
+      <h2 id="resTitle">Más recursos abiertos</h2>
       <article class="card">
         <span class="tag" id="resTag">Dominio público · Herramientas gratuitas</span>
         <h3 id="resCardTitle">Recursos sencillos y de terceros sin derechos de autor</h3>
@@ -100,7 +350,7 @@ body.dark-mode nav.main-nav{border-bottom-color:#FF66B2}
         <p>[Espacio reservado para tu texto de Misión.]</p>
         <h3 id="visionLabel">Visión</h3>
         <p>[Espacio reservado para tu texto de Visión.]</p>
-       <h3 id="valuesLabel">Valores</h3>
+        <h3 id="valuesLabel">Valores</h3>
         <p>[Espacio reservado para tu texto de Valores.]</p>
       </article>
     </section>
@@ -114,19 +364,19 @@ body.dark-mode nav.main-nav{border-bottom-color:#FF66B2}
         <div class="action-row">
           <a href="https://bncenlinea.com" target="_blank" rel="noopener" class="btn-link btn-primary">Remesas BNC</a>
           <a href="https://zinli.com" target="_blank" rel="noopener" class="btn-link" id="zinliBtn">Donar con Zinli</a>
-<a href="https://airtm.me" target="_blank" rel="noopener" class="btn-link" id="airtmBtn">Donar con AirTM</a>
+          <a href="https://airtm.me" target="_blank" rel="noopener" class="btn-link" id="airtmBtn">Donar con AirTM</a>
         </div>
         <p style="margin-top:14px"><strong>Binance ID:</strong> <span class="code-box">456181011</span></p>
         <h3 id="donateCryptoTitle">Criptomonedas (Red Bitcoin nativa)</h3>
         <p><strong>BTC:</strong> <span class="code-box">bc1qn7ykvp4yafcg2mut8wns5u78zv86uvur77uj89</span></p>
         <h3 id="donateOtherTitle">Donar un recurso y otras formas de ayudar</h3>
-<ul>
-  <li id="donateLi1"><strong>Donar un recurso:</strong> Publico tu plantilla o guía accesible con crédito a tu nombre.</li>
-  <li id="donateLi2"><strong>Difusión:</strong> Da estrella al repositorio Neuroworkers o sugiere mejoras.</li>
-  <li id="donateLi3"><strong>Licencia comercial:</strong> Consulta por desarrollos privados o licencias comerciales.</li>
-</ul>
+        <ul>
+          <li id="donateLi1"><strong>Donar un recurso:</strong> Publico tu plantilla o guía accesible con crédito a tu nombre.</li>
+          <li id="donateLi2"><strong>Difusión:</strong> Da estrella al repositorio Neuroworkers o sugiere mejoras.</li>
+          <li id="donateLi3"><strong>Licencia comercial:</strong> Consulta por desarrollos privados o licencias comerciales.</li>
+        </ul>
         <div class="action-row">
-                   <a href="https://t.me" target="_blank" rel="noopener" class="btn-link btn-primary">Telegram (@respiraunminuto)</a>
+          <a href="https://t.me" target="_blank" rel="noopener" class="btn-link btn-primary">Telegram (@respiraunminuto)</a>
           <button type="button" id="revealEmailBtn">Mostrar correo</button>
         </div>
         <p id="safeEmailBox" style="display:none;margin-top:12px;font-weight:700"></p>
@@ -136,7 +386,7 @@ body.dark-mode nav.main-nav{border-bottom-color:#FF66B2}
     <section class="card" aria-label="Comentarios">
       <h2 id="commentsTitle">Comentarios y sugerencias</h2>
       <p id="commentsIntro">Deja tus comentarios usando tu cuenta de GitHub:</p>
-      <script src="https://utteranc.es" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+      <script src="https://utteranc.es/client.js" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
     </section>
   </main>
 
