@@ -173,7 +173,8 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 14px;
-    margin-top: 20px;
+    margin-top: 16px;
+    margin-bottom: 16px;
   }
   .action-row > * {
     text-align: center;
@@ -328,6 +329,7 @@
 
   <nav class="main-nav" aria-label="Secciones principales">
     <button type="button" class="nav-btn active" data-tab="proyectos" id="navProyectos">Proyecto Neuroworkers</button>
+    <button type="button" class="nav-btn" data-tab="servicios" id="navServicios">Productos y Servicios</button>
     <button type="button" class="nav-btn" data-tab="blog" id="navBlog">Artículos y Blog</button>
     <button type="button" class="nav-btn" data-tab="recursos" id="navRecursos">Guías y recursos</button>
     <button type="button" class="nav-btn" data-tab="identidad" id="navIdentidad">Misión, Visión y Valores</button>
@@ -349,6 +351,22 @@
         <h3 id="projDisTitle">Apoyo para personas neurodivergentes y con síndrome de Down</h3>
         <p id="projDisDesc"><span class="skim-key">Guías en lectura fácil para el trabajo y la vida diaria</span>. Pensadas para personas neurodivergentes, con síndrome de Down o con discapacidad intelectual.</p>
         <a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDisBtn">Ver guías de inclusión laboral</a>
+      </article>
+    </section>
+
+    <section id="servicios" class="tab-section">
+      <h2 id="servTitle">Productos y servicios profesionales</h2>
+      <article class="card">
+        <span class="tag" id="servTag">Trabajo profesional · A medida</span>
+        <p id="servIntro">Ofrezco servicios claros y confiables para empresas, medios, marcas y proyectos digitales:</p>
+        <ul>
+          <li id="servLi1"><strong>Periodismo, redacción y edición:</strong> Artículos de prensa, edición de textos, SEO y redacción clara en lectura fácil.</li>
+          <li id="servLi2"><strong>Locución y audio/video:</strong> Grabación de voz comercial y corporativa, además de edición de audio y video.</li>
+          <li id="servLi3"><strong>Recursos y guías digitales:</strong> Materiales prácticos, plantillas y acompañamiento para hacer contenidos más accesibles.</li>
+        </ul>
+        <div class="action-row">
+          <a href="https://t.me" target="_blank" rel="noopener" class="btn-link btn-primary" id="servContactBtn">Consultar por un servicio</a>
+        </div>
       </article>
     </section>
 
@@ -408,6 +426,27 @@
         </div>
         <p id="safeEmailBox" style="display:none;margin-top:12px;font-weight:700"></p>
       </article>
+    </section>
+
+    <section class="card" aria-label="Portafolios y redes sociales">
+      <h2 id="linksSectionTitle">Portafolios y redes sociales</h2>
+      <p id="linksSectionIntro">Revisa ejemplos de mi trabajo o sígueme en mis canales abiertos:</p>
+
+      <h3 id="portfoliosTitle">Portafolios</h3>
+      <div class="action-row">
+        <a href="https://www.behance.net" target="_blank" rel="noopener" class="btn-link" id="pfBehance">Behance</a>
+        <a href="https://www.diariobitcoin.com" target="_blank" rel="noopener" class="btn-link" id="pfDiarioBitcoin">Diario Bitcoin</a>
+        <a href="#editorial-eterea" class="btn-link" id="pfCreative">Escritura creativa (Editorial Etérea)</a>
+        <a href="https://www.voice123.com" target="_blank" rel="noopener" class="btn-link" id="pfVoice123">Voice123</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="pfGithub">GitHub</a>
+      </div>
+
+      <h3 id="socialsTitle">Redes sociales</h3>
+      <div class="action-row">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="btn-link" id="socLinkedin">LinkedIn</a>
+        <a href="https://nostr.com" target="_blank" rel="noopener" class="btn-link" id="socNostr">Nostr</a>
+        <a href="https://joinmastodon.org" target="_blank" rel="noopener" class="btn-link" id="socMastodon">Mastodon</a>
+      </div>
     </section>
 
     <section class="card" aria-label="Comentarios">
@@ -475,6 +514,7 @@ var translations={
     cvEsBtn:'Descargar currículum en español (PDF)',
     cvEnBtn:'Descargar currículum en inglés (PDF)',
     navProyectos:'Proyecto Neuroworkers',
+    navServicios:'Productos y Servicios',
     navBlog:'Artículos y Blog',
     navRecursos:'Guías y recursos',
     navIdentidad:'Misión, Visión y Valores',
@@ -489,6 +529,13 @@ var translations={
     projDisTitle:'Apoyo para personas neurodivergentes y con síndrome de Down',
     projDisDesc:'<span class="skim-key">Guías en lectura fácil para el trabajo y la vida diaria</span>. Pensadas para personas neurodivergentes, con síndrome de Down o con discapacidad intelectual.',
     projDisBtn:'Ver guías de inclusión laboral',
+    servTitle:'Productos y servicios profesionales',
+    servTag:'Trabajo profesional · A medida',
+    servIntro:'Ofrezco servicios claros y confiables para empresas, medios, marcas y proyectos digitales:',
+    servLi1:'<strong>Periodismo, redacción y edición:</strong> Artículos de prensa, edición de textos, SEO y redacción clara en lectura fácil.',
+    servLi2:'<strong>Locución y audio/video:</strong> Grabación de voz comercial y corporativa, además de edición de audio y video.',
+    servLi3:'<strong>Recursos y guías digitales:</strong> Materiales prácticos, plantillas y acompañamiento para hacer contenidos más accesibles.',
+    servContactBtn:'Consultar por un servicio',
     blogTitle:'Artículos sobre tecnología, libertad y economía',
     blogTag:'Artículo destacado · Derechos digitales',
     blogPostTitle:'Por qué los programas abiertos y la lectura fácil son un derecho',
@@ -518,6 +565,18 @@ var translations={
     donateLi3:'<strong>Contratar un servicio privado:</strong> Escríbeme si necesitas adaptar textos o crear guías para tu empresa.',
     tgBtn:'Escribir por Telegram (@respiraunminuto)',
     revealEmailBtn:'Ver correo electrónico',
+    linksSectionTitle:'Portafolios y redes sociales',
+    linksSectionIntro:'Revisa ejemplos de mi trabajo o sígueme en mis canales abiertos:',
+    portfoliosTitle:'Portafolios',
+    pfBehance:'Behance',
+    pfDiarioBitcoin:'Diario Bitcoin',
+    pfCreative:'Escritura creativa (Editorial Etérea)',
+    pfVoice123:'Voice123',
+    pfGithub:'GitHub',
+    socialsTitle:'Redes sociales',
+    socLinkedin:'LinkedIn',
+    socNostr:'Nostr',
+    socMastodon:'Mastodon',
     commentsTitle:'Comentarios y preguntas',
     commentsIntro:'Puedes dejar tu mensaje aquí usando tu cuenta de GitHub:',
     footerText:'Gabriela Castelli · Materiales abiertos y en lectura fácil (Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente).'
@@ -531,6 +590,7 @@ var translations={
     cvEsBtn:'Download resume in Spanish (PDF)',
     cvEnBtn:'Download resume in English (PDF)',
     navProyectos:'Neuroworkers Project',
+    navServicios:'Products & Services',
     navBlog:'Articles & Blog',
     navRecursos:'Guides & Resources',
     navIdentidad:'Mission, Vision & Values',
@@ -545,6 +605,13 @@ var translations={
     projDisTitle:'Support for neurodivergent people and people with Down syndrome',
     projDisDesc:'<span class="skim-key">Easy-to-read guides for work and daily life</span>. Designed for neurodivergent people, people with Down syndrome, or intellectual disabilities.',
     projDisBtn:'View workplace inclusion guides',
+    servTitle:'Products and professional services',
+    servTag:'Professional work · Tailored',
+    servIntro:'I offer clear and reliable services for companies, media outlets, brands, and digital projects:',
+    servLi1:'<strong>Journalism, writing, and editing:</strong> Press articles, copy editing, SEO, and clear easy-to-read writing.',
+    servLi2:'<strong>Voiceover and audio/video:</strong> Commercial and corporate voice recording, plus audio and video editing.',
+    servLi3:'<strong>Digital resources and guides:</strong> Practical materials, templates, and support to make content more accessible.',
+    servContactBtn:'Ask about a service',
     blogTitle:'Articles on technology, freedom, and economy',
     blogTag:'Featured Article · Digital Rights',
     blogPostTitle:'Why open software and easy-to-read content are a right',
@@ -574,6 +641,18 @@ var translations={
     donateLi3:'<strong>Hire a private service:</strong> Message me if you need to adapt texts or create guides for your company.',
     tgBtn:'Message on Telegram (@respiraunminuto)',
     revealEmailBtn:'Show email address',
+    linksSectionTitle:'Portfolios and social media',
+    linksSectionIntro:'Check examples of my work or follow me on my open channels:',
+    portfoliosTitle:'Portfolios',
+    pfBehance:'Behance',
+    pfDiarioBitcoin:'Diario Bitcoin',
+    pfCreative:'Creative writing (Editorial Etérea)',
+    pfVoice123:'Voice123',
+    pfGithub:'GitHub',
+    socialsTitle:'Social media',
+    socLinkedin:'LinkedIn',
+    socNostr:'Nostr',
+    socMastodon:'Mastodon',
     commentsTitle:'Comments & Questions',
     commentsIntro:'You can leave your message here using your GitHub account:',
     footerText:'Gabriela Castelli · Open and easy-to-read materials (CC BY-NC-SA 4.0 License: free to share for non-profit use with credit).'
