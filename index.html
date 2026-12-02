@@ -267,7 +267,65 @@
       width: 100%;
     }
   }
-</style>
+/* --- Armonía cromática: Durazno + Magenta + Azul sutil --- */
+
+/* Pestaña activa en armonía con el sistema magenta/vino */
+.nav-btn.active {
+  background: #B8005C;
+  color: #FFFFFF;
+}
+body.dark-mode .nav-btn.active,
+body.dark-mode button.active,
+body.dark-mode .btn-primary {
+  background: #FF66B2;
+  color: #141414;
+}
+
+/* Durazno en hover suave y acentos cálidos (modo claro) */
+button:hover,
+.btn-link:hover,
+.select-wrapper select:hover {
+  background: #F5D7A1;
+  color: #141414;
+}
+button.active:hover,
+.btn-primary:hover,
+.nav-btn.active:hover {
+  background: #7A004B;
+  color: #FFF8EB;
+}
+body.dark-mode button:hover,
+body.dark-mode .btn-link:hover,
+body.dark-mode .select-wrapper select:hover {
+  background: #2F2429;
+  color: #F5D7A1;
+}
+body.dark-mode button.active:hover,
+body.dark-mode .btn-primary:hover,
+body.dark-mode .nav-btn.active:hover {
+  background: #F5D7A1;
+  color: #141414;
+}
+
+/* Azul de línea gráfica como acento estructural y de accesibilidad */
+header {
+  border-left: 8px solid #1D39A8;
+}
+body.dark-mode header {
+  border-left: 8px solid #8CA8FF;
+}
+button:focus-visible,
+.btn-link:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1D39A8;
+  outline-offset: 3px;
+}
+body.dark-mode button:focus-visible,
+body.dark-mode .btn-link:focus-visible,
+body.dark-mode select:focus-visible {
+  outline: 3px solid #8CA8FF;
+  outline-offset: 3px;
+}</style>
 </head>
 <body>
 <div class="container">
