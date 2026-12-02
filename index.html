@@ -60,12 +60,13 @@ body.dark-mode footer{border-top-color:#FF66B2}
       </div>
       <button type="button" id="toggleDark" aria-pressed="false">Modo oscuro</button>
       <button type="button" id="toggleSkim" aria-pressed="false">Lectura rápida (Skimming)</button>
+      <button type="button" id="toggleLang" aria-label="Switch language to English">English</button>
     </div>
   </section>
 
-  <header>
+ <header>
     <h1>Gabriela Castelli</h1>
-    <p><span class="skim-key">Periodista, editora y comunicadora social</span> enfocada en tecnología, derechos humanos, libertad y accesibilidad digital.</p>
+    <p id="headerBio"><span class="skim-key">Periodista, editora y comunicadora social</span> enfocada en tecnología, derechos humanos, libertad y accesibilidad digital.</p>
     <div class="action-row">
       <a href="cv-es.pdf" class="btn-link btn-primary" download>Descargar CV (Español)</a>
       <a href="cv-en.pdf" class="btn-link" download>Download CV (English)</a>
@@ -73,81 +74,80 @@ body.dark-mode footer{border-top-color:#FF66B2}
   </header>
 
   <nav class="main-nav" aria-label="Secciones principales">
-    <button type="button" class="nav-btn active" data-tab="proyectos">Proyecto Neuroworkers</button>
-    <button type="button" class="nav-btn" data-tab="blog">Blog</button>
-    <button type="button" class="nav-btn" data-tab="recursos">Más recursos</button>
-    <button type="button" class="nav-btn" data-tab="identidad">Misión, Visión y Valores</button>
-    <button type="button" class="nav-btn" data-tab="donar">Donar y Apoyar</button>
+    <button type="button" class="nav-btn active" data-tab="proyectos" id="navProyectos">Proyecto Neuroworkers</button>
+    <button type="button" class="nav-btn" data-tab="blog" id="navBlog">Blog</button>
+    <button type="button" class="nav-btn" data-tab="recursos" id="navRecursos">Más recursos</button>
+    <button type="button" class="nav-btn" data-tab="identidad" id="navIdentidad">Misión, Visión y Valores</button>
+    <button type="button" class="nav-btn" data-tab="donar" id="navDonar">Donar y Apoyar</button>
   </nav>
-
   <main>
     <section id="proyectos" class="tab-section active">
-      <h2>Repositorio público: Neuroworkers</h2>
-      <p>Todo mi trabajo abierto y sin fines de lucro vive dentro de <strong>Neuroworkers</strong>, dividido en dos áreas principales:</p>
+      <h2 id="projTitle">Repositorio público: Neuroworkers</h2>
+<p id="projIntro">Todo mi trabajo abierto y sin fines de lucro vive dentro de <strong>Neuroworkers</strong>, dividido en dos áreas principales:</p>
       <article class="card">
         <span class="tag">Neuroworkers · Digital Nomads Resources</span>
         <h3>Digital Nomads Resources</h3>
-        <p><span class="skim-key">Herramientas de IA, prompts y guías prácticas</span> para freelancers y nómadas digitales, diseñadas sin sobrecarga cognitiva.</p>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Ir a Digital Nomads Resources</a>
+<p id="projDnDesc"><span class="skim-key">Herramientas de IA, prompts y guías prácticas</span> para freelancers y nómadas digitales, diseñadas sin sobrecarga cognitiva.</p>
+<a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDnBtn">Ir a Digital Nomads Resources</a>
       </article>
       <article class="card">
         <span class="tag">Neuroworkers · Disabilities</span>
-        <h3>Disabilities (Neurodivergencia y Síndrome de Down)</h3>
-        <p><span class="skim-key">Inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante lectura fácil.</p>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Ir a Disabilities</a>
+       <h3 id="projDisTitle">Disabilities (Neurodivergencia y Síndrome de Down)</h3>
+<p id="projDisDesc"><span class="skim-key">Inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante lectura fácil.</p>
+       <a href="https://github.com" target="_blank" rel="noopener" class="btn-link" id="projDisBtn">Ir a Disabilities</a>
       </article>
     </section>
 
     <section id="blog" class="tab-section">
-      <h2>Blog: Reflexiones, Noticias, Libertad y Criptomonedas</h2>
+     <h2 id="blogTitle">Blog: Reflexiones, Noticias, Libertad y Criptomonedas</h2>
       <article class="card">
-        <span class="tag">Opinión · Tecnología y Libertad</span>
-        <h3>Por qué la accesibilidad y el software abierto son derechos digitales</h3>
-        <p>Análisis sobre cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> eliminan barreras económicas y cognitivas.</p>
-      </article>
+        <span class="tag" id="blogTag">Opinión · Tecnología y Libertad</span>
+      <h3 id="blogPostTitle">Por qué la accesibilidad y el software abierto son derechos digitales</h3>
+       <p id="blogPostDesc">Análisis sobre cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> eliminan barreras económicas y cognitivas.</p>
+       </article>
     </section>
 
     <section id="recursos" class="tab-section">
-      <h2>Más recursos abiertos</h2>
+    <h2 id="resTitle">Más recursos abiertos</h2>
       <article class="card">
-        <span class="tag">Dominio público · Herramientas gratuitas</span>
-        <h3>Recursos sencillos y de terceros sin derechos de autor</h3>
-        <p><span class="skim-key">Plantillas básicas, guías de lectura fácil y herramientas de terceros</span> libres de derechos de autor o con atribución abierta.</p>
+        <span class="tag" id="resTag">Dominio público · Herramientas gratuitas</span>
+        <h3 id="resCardTitle">Recursos sencillos y de terceros sin derechos de autor</h3>
+        <p id="resCardDesc"><span class="skim-key">Plantillas básicas, guías de lectura fácil y herramientas de terceros</span> libres de derechos de autor o con atribución abierta.</p>
       </article>
     </section>
 
     <section id="identidad" class="tab-section">
-      <h2>Misión, Visión y Valores</h2>
+      <h2 id="idTitle">Misión, Visión y Valores</h2>
       <article class="card">
-        <h3>Misión</h3>
+        <h3 id="missionLabel">Misión</h3>
         <p>[Espacio reservado para tu texto de Misión.]</p>
-        <h3>Visión</h3>
+        <h3 id="visionLabel">Visión</h3>
         <p>[Espacio reservado para tu texto de Visión.]</p>
-        <h3>Valores</h3>
+       <h3 id="valuesLabel">Valores</h3>
         <p>[Espacio reservado para tu texto de Valores.]</p>
       </article>
     </section>
 
     <section id="donar" class="tab-section">
-      <h2>Donar y apoyar estos proyectos</h2>
+      <h2 id="donateTitle">Donar y apoyar estos proyectos</h2>
       <article class="card">
-        <span class="tag">Sin fines de lucro · Licencia CC BY-NC-SA 4.0</span>
-        <p>Todos mis proyectos públicos son gratuitos. Puedes apoyar su mantenimiento mediante:</p>
-        <h3>Plataformas digitales y remesas</h3>
+        <span class="tag" id="donateTag">Sin fines de lucro · Licencia CC BY-NC-SA 4.0</span>
+        <p id="donateIntro">Todos mis proyectos públicos son gratuitos. Puedes apoyar su mantenimiento mediante:</p>
+        <h3 id="donatePlatformsTitle">Plataformas digitales y remesas</h3>
         <div class="action-row">
           <a href="https://bncenlinea.com" target="_blank" rel="noopener" class="btn-link btn-primary">Remesas BNC</a>
-          <a href="https://zinli.com" target="_blank" rel="noopener" class="btn-link">Donar con Zinli</a>
-          <a href="https://airtm.me" target="_blank" rel="noopener" class="btn-link">Donar con AirTM</a>
+          <a href="https://zinli.com" target="_blank" rel="noopener" class="btn-link" id="zinliBtn">Donar con Zinli</a>
+<a href="https://airtm.me" target="_blank" rel="noopener" class="btn-link" id="airtmBtn">Donar con AirTM</a>
         </div>
         <p style="margin-top:14px"><strong>Binance ID:</strong> <span class="code-box">456181011</span></p>
-        <h3>Criptomonedas (Red Bitcoin nativa)</h3>
+        <h3 id="donateCryptoTitle">Criptomonedas (Red Bitcoin nativa)</h3>
         <p><strong>BTC:</strong> <span class="code-box">bc1qn7ykvp4yafcg2mut8wns5u78zv86uvur77uj89</span></p>
-        <h3>Donar un recurso y otras formas de ayudar</h3>
-        <ul>
-          <li><strong>Donar un recurso:</strong> Publico tu plantilla o guía accesible con crédito a tu nombre.</li>
-          <li><strong>Difusión:</strong> Da estrella al repositorio Neuroworkers o sugiere mejoras.</li>
-          <li><strong>Licencia comercial:</strong> Consulta por desarrollos privados o licencias comerciales.</li>
-        </ul>
+        <h3 id="donateOtherTitle">Donar un recurso y otras formas de ayudar</h3>
+<ul>
+  <li id="donateLi1"><strong>Donar un recurso:</strong> Publico tu plantilla o guía accesible con crédito a tu nombre.</li>
+  <li id="donateLi2"><strong>Difusión:</strong> Da estrella al repositorio Neuroworkers o sugiere mejoras.</li>
+  <li id="donateLi3"><strong>Licencia comercial:</strong> Consulta por desarrollos privados o licencias comerciales.</li>
+</ul>
         <div class="action-row">
                    <a href="https://t.me" target="_blank" rel="noopener" class="btn-link btn-primary">Telegram (@respiraunminuto)</a>
           <button type="button" id="revealEmailBtn">Mostrar correo</button>
@@ -157,14 +157,14 @@ body.dark-mode footer{border-top-color:#FF66B2}
     </section>
 
     <section class="card" aria-label="Comentarios">
-      <h2>Comentarios y sugerencias</h2>
-      <p>Deja tus comentarios usando tu cuenta de GitHub:</p>
+      <h2 id="commentsTitle">Comentarios y sugerencias</h2>
+      <p id="commentsIntro">Deja tus comentarios usando tu cuenta de GitHub:</p>
       <script src="https://utteranc.es" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
     </section>
   </main>
 
   <footer>
-    <p>Gabriela Castelli · Contenido abierto y accesible (CC BY-NC-SA 4.0).</p>
+    <p id="footerText">Gabriela Castelli · Contenido abierto y accesible (CC BY-NC-SA 4.0).</p>
   </footer>
 </div>
 
@@ -172,19 +172,28 @@ body.dark-mode footer{border-top-color:#FF66B2}
 document.getElementById('fontSelect').addEventListener('change',function(e){
   document.body.style.fontFamily=e.target.value;
 });
+
+var currentLang='es';
+
 var toggleDark=document.getElementById('toggleDark');
 toggleDark.addEventListener('click',function(){
   var d=document.body.classList.toggle('dark-mode');
   toggleDark.setAttribute('aria-pressed',d);
   toggleDark.classList.toggle('active',d);
-  toggleDark.textContent=d?'Modo claro':'Modo oscuro';
+  if(currentLang==='es'){
+    toggleDark.textContent=d?'Modo claro':'Modo oscuro';
+  }else{
+    toggleDark.textContent=d?'Light mode':'Dark mode';
+  }
 });
+
 var toggleSkim=document.getElementById('toggleSkim');
 toggleSkim.addEventListener('click',function(){
   var s=document.body.classList.toggle('skimming-on');
   toggleSkim.setAttribute('aria-pressed',s);
   toggleSkim.classList.toggle('active',s);
 });
+
 var navBtns=document.querySelectorAll('.nav-btn'),sections=document.querySelectorAll('.tab-section');
 navBtns.forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -194,10 +203,129 @@ navBtns.forEach(function(btn){
     document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
   });
 });
+
 document.getElementById('revealEmailBtn').addEventListener('click',function(){
   var box=document.getElementById('safeEmailBox');
-  box.textContent='Correo: '+'gabrielacastelli15'+'@'+'gmail.com';
+  var prefix=currentLang==='es'?'Correo: ':'Email: ';
+  box.textContent=prefix+'gabrielacastelli15'+'@'+'gmail.com';
   box.style.display='block';
+});
+
+var translations={
+  es:{
+    btnText:'English',
+    btnAria:'Switch language to English',
+    a11yTitle:'Personaliza tu lectura:',
+    skimBtn:'Lectura rápida (Skimming)',
+    headerBio:'<span class="skim-key">Periodista, editora y comunicadora social</span> enfocada en tecnología, derechos humanos, libertad y accesibilidad digital.',
+    navProyectos:'Proyecto Neuroworkers',
+    navBlog:'Blog',
+    navRecursos:'Más recursos',
+    navIdentidad:'Misión, Visión y Valores',
+    navDonar:'Donar y Apoyar',
+    projTitle:'Repositorio público: Neuroworkers',
+    projIntro:'Todo mi trabajo abierto y sin fines de lucro vive dentro de <strong>Neuroworkers</strong>, dividido en dos áreas principales:',
+    projDnDesc:'<span class="skim-key">Herramientas de IA, prompts y guías prácticas</span> para freelancers y nómadas digitales, diseñadas sin sobrecarga cognitiva.',
+    projDnBtn:'Ir a Digital Nomads Resources',
+    projDisTitle:'Disabilities (Neurodivergencia y Síndrome de Down)',
+    projDisDesc:'<span class="skim-key">Inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante lectura fácil.',
+    projDisBtn:'Ir a Disabilities',
+    blogTitle:'Blog: Reflexiones, Noticias, Libertad y Criptomonedas',
+    blogTag:'Opinión · Tecnología y Libertad',
+    blogPostTitle:'Por qué la accesibilidad y el software abierto son derechos digitales',
+    blogPostDesc:'Análisis sobre cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> eliminan barreras económicas y cognitivas.',
+    resTitle:'Más recursos abiertos',
+    resTag:'Dominio público · Herramientas gratuitas',
+    resCardTitle:'Recursos sencillos y de terceros sin derechos de autor',
+    resCardDesc:'<span class="skim-key">Plantillas básicas, guías de lectura fácil y herramientas de terceros</span> libres de derechos de autor o con atribución abierta.',
+    idTitle:'Misión, Visión y Valores',
+    missionLabel:'Misión',
+    visionLabel:'Visión',
+    valuesLabel:'Valores',
+    donateTitle:'Donar y apoyar estos proyectos',
+    donateTag:'Sin fines de lucro · Licencia CC BY-NC-SA 4.0',
+    donateIntro:'Todos mis proyectos públicos son gratuitos. Puedes apoyar su mantenimiento mediante:',
+    donatePlatformsTitle:'Plataformas digitales y remesas',
+    zinliBtn:'Donar con Zinli',
+    airtmBtn:'Donar con AirTM',
+    donateCryptoTitle:'Criptomonedas (Red Bitcoin nativa)',
+    donateOtherTitle:'Donar un recurso y otras formas de ayudar',
+    donateLi1:'<strong>Donar un recurso:</strong> Publico tu plantilla o guía accesible con crédito a tu nombre.',
+    donateLi2:'<strong>Difusión:</strong> Da estrella al repositorio Neuroworkers o sugiere mejoras.',
+    donateLi3:'<strong>Licencia comercial:</strong> Consulta por desarrollos privados o licencias comerciales.',
+    revealEmailBtn:'Mostrar correo',
+    commentsTitle:'Comentarios y sugerencias',
+    commentsIntro:'Deja tus comentarios usando tu cuenta de GitHub:',
+    footerText:'Gabriela Castelli · Contenido abierto y accesible (CC BY-NC-SA 4.0).'
+  },
+  en:{
+    btnText:'Español',
+    btnAria:'Cambiar idioma a Español',
+    a11yTitle:'Customize your reading:',
+    skimBtn:'Fast reading (Skimming)',
+    headerBio:'<span class="skim-key">Journalist, editor, and social communicator</span> focused on technology, human rights, freedom, and digital accessibility.',
+    navProyectos:'Neuroworkers Project',
+    navBlog:'Blog',
+    navRecursos:'More Resources',
+    navIdentidad:'Mission, Vision & Values',
+    navDonar:'Donate & Support',
+    projTitle:'Public Repository: Neuroworkers',
+    projIntro:'All my open, non-profit work lives inside <strong>Neuroworkers</strong>, divided into two main areas:',
+    projDnDesc:'<span class="skim-key">AI tools, prompts, and practical guides</span> for freelancers and digital nomads, designed without cognitive overload.',
+    projDnBtn:'Go to Digital Nomads Resources',
+    projDisTitle:'Disabilities (Neurodivergence & Down Syndrome)',
+    projDisDesc:'<span class="skim-key">Workplace inclusion and daily support</span> for neurodivergent people, people with Down syndrome, and intellectual disabilities through Easy Read.',
+    projDisBtn:'Go to Disabilities',
+    blogTitle:'Blog: Reflections, News, Freedom & Cryptocurrencies',
+    blogTag:'Opinion · Technology & Freedom',
+    blogPostTitle:'Why accessibility and open-source software are digital rights',
+    blogPostDesc:'An analysis of how <span class="skim-key">open technology, cryptocurrencies, and individual freedom</span> remove economic and cognitive barriers.',
+    resTitle:'More Open Resources',
+    resTag:'Public Domain · Free Tools',
+    resCardTitle:'Simple and copyright-free third-party resources',
+    resCardDesc:'<span class="skim-key">Basic templates, Easy Read guides, and third-party tools</span> free of copyright or with open attribution.',
+    idTitle:'Mission, Vision & Values',
+    missionLabel:'Mission',
+    visionLabel:'Vision',
+    valuesLabel:'Values',
+    donateTitle:'Donate and support these projects',
+    donateTag:'Non-profit · CC BY-NC-SA 4.0 License',
+    donateIntro:'All my public projects are free. You can support their maintenance through:',
+    donatePlatformsTitle:'Digital platforms & remittances',
+    zinliBtn:'Donate with Zinli',
+    airtmBtn:'Donate with AirTM',
+    donateCryptoTitle:'Cryptocurrencies (Native Bitcoin Network)',
+    donateOtherTitle:'Donate a resource and other ways to help',
+    donateLi1:'<strong>Donate a resource:</strong> I will publish your accessible template or guide with credit to your name.',
+    donateLi2:'<strong>Spread the word:</strong> Star the Neuroworkers repository or suggest improvements.',
+    donateLi3:'<strong>Commercial license:</strong> Inquire about private developments or commercial licenses.',
+    revealEmailBtn:'Show email',
+    commentsTitle:'Comments & Suggestions',
+    commentsIntro:'Leave your comments using your GitHub account:',
+    footerText:'Gabriela Castelli · Open and accessible content (CC BY-NC-SA 4.0).'
+  }
+};
+
+var toggleLang=document.getElementById('toggleLang');
+toggleLang.addEventListener('click',function(){
+  currentLang=currentLang==='es'?'en':'es';
+  document.documentElement.lang=currentLang;
+  var t=translations[currentLang];
+  toggleLang.textContent=t.btnText;
+  toggleLang.setAttribute('aria-label',t.btnAria);
+  document.querySelector('.a11y-title').textContent=t.a11yTitle;
+  toggleSkim.textContent=t.skimBtn;
+  var isDark=document.body.classList.contains('dark-mode');
+  toggleDark.textContent=currentLang==='es'?(isDark?'Modo claro':'Modo oscuro'):(isDark?'Light mode':'Dark mode');
+  Object.keys(t).forEach(function(key){
+    var el=document.getElementById(key);
+    if(el){el.innerHTML=t[key];}
+  });
+  var box=document.getElementById('safeEmailBox');
+  if(box.style.display==='block'){
+    var prefix=currentLang==='es'?'Correo: ':'Email: ';
+    box.textContent=prefix+'gabrielacastelli15'+'@'+'gmail.com';
+  }
 });
 </script>
 </body>
