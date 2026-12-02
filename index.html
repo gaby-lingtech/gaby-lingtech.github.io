@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gabriela Castelli | Tecnología, Derechos Humanos y Accesibilidad</title>
+  <title>Gabriela Castelli | Neuroworkers, Tecnología y Accesibilidad</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,7 +24,6 @@
       text-align: left;
     }
 
-    /* MODO OSCURO FORZADO CON ALTO CONTRASTE */
     body.dark-mode {
       background-color: #121212 !important;
       color: #F5F5F5 !important;
@@ -67,7 +66,6 @@
       align-items: center;
     }
 
-    /* SELECTOR DE LETRA CON FLECHA GRANDE Y VISIBLE */
     .select-wrapper {
       position: relative;
       display: inline-block;
@@ -181,12 +179,33 @@
 
     h3 {
       font-size: 1.2rem;
-      margin: 0 0 10px 0;
+      margin: 20px 0 10px 0;
+    }
+
+    h3:first-child {
+      margin-top: 0;
     }
 
     p, li {
       margin: 0 0 14px 0;
       max-width: 65ch;
+    }
+
+    .code-box {
+      display: inline-block;
+      background-color: #FFD6E7;
+      color: #141414;
+      border: 2px solid #141414;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    body.dark-mode .code-box {
+      background-color: #3B1829;
+      color: #F5F5F5;
+      border-color: #FF66B2;
     }
 
     .action-row {
@@ -279,7 +298,7 @@
 
     <!-- Pestañas de navegación -->
     <nav class="main-nav" aria-label="Secciones principales del sitio">
-      <button type="button" class="nav-btn active" data-tab="proyectos">Proyectos</button>
+      <button type="button" class="nav-btn active" data-tab="proyectos">Proyecto Neuroworkers</button>
       <button type="button" class="nav-btn" data-tab="blog">Blog</button>
       <button type="button" class="nav-btn" data-tab="recursos">Más recursos</button>
       <button type="button" class="nav-btn" data-tab="identidad">Misión, Visión y Valores</button>
@@ -287,22 +306,23 @@
     </nav>
 
     <main>
-      <!-- SECCIÓN 1: PROYECTOS -->
+      <!-- SECCIÓN 1: REPOSITORIO PÚBLICO NEUROWORKERS -->
       <section id="proyectos" class="tab-section active">
-        <h2>Proyectos principales</h2>
+        <h2>Repositorio público: Neuroworkers</h2>
+        <p>Todo mi trabajo abierto y sin fines de lucro vive dentro del repositorio <strong>Neuroworkers</strong>, dividido en dos áreas principales con criterios estrictos de accesibilidad:</p>
 
         <article class="card">
-          <span class="tag">Accesibilidad · Nómadas digitales</span>
+          <span class="tag">Neuroworkers · Área 1: Digital Nomads Resources</span>
           <h3>Digital Nomads Resources</h3>
-          <p>Carpeta y repositorio abierto con <span class="skim-key">herramientas de inteligencia artificial y guías prácticas</span> para freelancers, trabajadores remotos y nómadas digitales, diseñadas bajo criterios estrictos de accesibilidad.</p>
-          <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Abrir carpeta Digital Nomads Resources en GitHub</a>
+          <p>Sección dedicada a <span class="skim-key">herramientas de inteligencia artificial, prompts y guías prácticas</span> para freelancers, trabajadores remotos y nómadas digitales, diseñadas para evitar la sobrecarga cognitiva.</p>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Ir a Digital Nomads Resources en Neuroworkers</a>
         </article>
 
         <article class="card">
-          <span class="tag">Discapacidad · Neurodivergencia · Síndrome de Down</span>
-          <h3>neuroworkers</h3>
-          <p>Proyecto sin fines de lucro enfocado en la <span class="skim-key">inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante asistentes accesibles y lectura fácil.</p>
-          <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Explorar repositorio Neuroworkers en GitHub</a>
+          <span class="tag">Neuroworkers · Área 2: Disabilities</span>
+          <h3>Disabilities (Neurodivergencia y Síndrome de Down)</h3>
+          <p>Sección enfocada en la <span class="skim-key">inclusión laboral y apoyo cotidiano</span> para personas neurodivergentes, con síndrome de Down y discapacidad intelectual mediante asistentes accesibles y lectura fácil.</p>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn-link">Ir a Disabilities en Neuroworkers</a>
         </article>
       </section>
 
@@ -313,13 +333,4 @@
           <span class="tag">Artículo de opinión · Tecnología y Libertad</span>
           <h3>Por qué la accesibilidad y el software abierto son derechos digitales</h3>
           <p>Espacio dedicado a analizar cómo la <span class="skim-key">tecnología abierta, las criptomonedas y la libertad individual</span> permiten que más personas trabajen y participen sin barreras económicas ni cognitivas.</p>
-          <p>Próximamente encontrarás aquí nuevas entradas con formato de lectura rápida activable.</p>
-        </article>
-      </section>
 
-      <!-- SECCIÓN 3: MÁS RECURSOS -->
-      <section id="recursos" class="tab-section">
-        <h2>Más recursos abiertos</h2>
-        <article class="card">
-          <span class="tag">Dominio público · Herramientas gratuitas</span>
-          <h3>Recursos sencillos y de terceros sin derechos de autor</h3>
