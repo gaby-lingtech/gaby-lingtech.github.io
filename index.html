@@ -15,7 +15,6 @@
     --secondary: #1D39A8;
     --ink: #1A1A1A;
     --card: #FFF8EB;
-    --muted: #3A3A3A;
     --font-ui: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif;
     --line-h: 1.65;
   }
@@ -36,7 +35,6 @@
     --secondary: #9BB0FF;
     --ink: #FFF8EB;
     --card: #231E18;
-    --muted: #D8D0C5;
   }
 
   * {
@@ -491,7 +489,7 @@
 
   .code-chip {
     display: inline-block;
-    background: var(--surface);
+    background: var(--bg);
     color: #1A1A1A;
     border: 2px solid var(--ink);
     padding: 4px 10px;
@@ -501,6 +499,7 @@
   }
 
   body.dark-mode .code-chip {
+    background: var(--surface);
     color: var(--ink);
   }
 
@@ -697,7 +696,7 @@
     <section class="band" id="trabajo" aria-labelledby="s3Title">
       <p class="band-num" id="s3Num">03 / TRABAJO Y PUBLICACIONES</p>
       <h2 class="band-title" id="s3Title">Portafolios, servicios y redes</h2>
-      <p class="band-lead" id="s3Lead">Encuentra muestras de mi trabajo, servicios profesionales y canales activos.</p>
+      <p class="band-lead" id="s3Lead">Muestras de trabajo, canales activos y vías de contacto directo.</p>
 
       <div class="grid-3">
         <article class="card">
@@ -706,17 +705,17 @@
             <p id="w1Desc">Edición, prensa, escritura creativa, locución y proyectos abiertos.</p>
           </div>
           <div>
-            <a href="https://github.com/gaby-lingtech" target="_blank" rel="noopener" class="btn" id="w1Btn">Ver portafolios +</a>
+            <button type="button" class="btn" id="openPortfoliosBtn">Abrir enlaces de portafolios ↓</button>
           </div>
         </article>
 
         <article class="card">
           <div>
             <h3 id="w2Title">Redes sociales</h3>
-            <p id="w2Desc">Canales profesionales y próximos espacios de publicación.</p>
+            <p id="w2Desc">Canales profesionales y próximos espacios abiertos.</p>
           </div>
           <div>
-            <a href="#acordeones" class="btn" id="w2Btn">Ver redes sociales +</a>
+            <button type="button" class="btn" id="openSocialsBtn">Abrir redes y contacto ↓</button>
           </div>
         </article>
 
@@ -732,8 +731,8 @@
       </div>
 
       <div id="acordeones" style="margin-top:24px;">
-        <details class="acc-box">
-          <summary class="acc-trigger" id="accPortSummary">📂 Enlaces directos de portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)</summary>
+        <details class="acc-box" id="portfoliosDetails">
+          <summary class="acc-trigger" id="accPortSummary">📂 Portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)</summary>
           <div class="acc-panel">
             <div class="links-row">
               <a href="https://www.behance.net/gabrielacastelli" target="_blank" rel="noopener" class="btn">🎨 Behance</a>
@@ -745,8 +744,8 @@
           </div>
         </details>
 
-        <details class="acc-box">
-          <summary class="acc-trigger" id="accSocSummary">🌐 Redes sociales y canales de contacto</summary>
+        <details class="acc-box" id="socialsDetails">
+          <summary class="acc-trigger" id="accSocSummary">🌐 Redes sociales y contacto</summary>
           <div class="acc-panel">
             <div class="links-row">
               <a href="https://www.linkedin.com/in/gabriela-castelli-romero-3745bb101" target="_blank" rel="noopener" class="btn">💼 LinkedIn</a>
@@ -777,14 +776,21 @@
       <article class="card card-peach">
         <div>
           <p class="band-num" id="s5Num">05 / APOYO</p>
-          <h2 class="band-title" id="s5Title">Apoyar este proyecto</h2>
-          <p id="s5Desc"><mark>Comparte los materiales con alguien a quien puedan servirle.</mark> Cita siempre la fuente.</p>
-          <p style="margin-top:10px;"><strong id="binanceLabel">Binance ID:</strong> <span class="code-chip">456181011</span> · <strong id="btcLabel">BTC:</strong> <span class="code-chip">bc1qn7ykvp4yafcg2mut8wns5u78zv86uvur77uj89</span></p>
-        </div>
-        <div class="links-row" style="margin-top:12px;">
-          <a href="https://bncenlinea.com" target="_blank" rel="noopener" class="btn btn-blue">Banco BNC</a>
-          <a href="https://zinli.com" target="_blank" rel="noopener" class="btn">Zinli</a>
-          <a href="https://airtm.me" target="_blank" rel="noopener" class="btn">AirTM</a>
+          <h2 class="band-title" id="s5Title">Apoyo y donaciones</h2>
+          <p id="s5Desc">Si este proyecto o mis recursos de comunicación, escritura y diseño te resultan útiles, puedes apoyar mi trabajo a través de cualquiera de las siguientes opciones.</p>
+          <p id="s5ShareNote"><mark>Comparte los materiales con alguien a quien puedan servirle.</mark> Cita siempre la fuente.</p>
+
+          <h3 id="platformsHeading">Plataformas digitales y remesas</h3>
+          <div class="links-row">
+            <a href="https://remesas.bncenlinea.com/l/C83u5ZP2" target="_blank" rel="noopener" class="btn btn-blue" id="bncRemesasBtn">Remesas a banco local (BNC) ↗</a>
+            <a href="https://recargas.zinli.com/c1JSyux4VP53Vk8bspBdue" target="_blank" rel="noopener" class="btn" id="zinliBtn">Zinli ↗</a>
+            <a href="https://airtm.me/gabriela5755774b" target="_blank" rel="noopener" class="btn" id="airtmBtn">AirTM ↗</a>
+          </div>
+          <p style="margin-top:10px;"><strong id="binanceLabel">Binance ID:</strong> <span class="code-chip">456181011</span></p>
+
+          <h3 id="cryptoHeading">Criptomonedas</h3>
+          <p><strong id="btcLabel">BTC (Red Bitcoin):</strong> <span class="code-chip">bc1qn7ykvp4yafcg2mut8wns5u78zv86uvur77uj89</span></p>
+          <p id="btcWarning" style="font-size:0.92rem;">Verifica siempre que estés enviando a través de la red Bitcoin nativa antes de confirmar la transacción.</p>
         </div>
       </article>
     </section>
@@ -851,26 +857,35 @@ var copyMap = {
     val5D: 'Crear oportunidades duraderas sin agotar a las personas ni a los recursos.',
     s3Num: '03 / TRABAJO Y PUBLICACIONES',
     s3Title: 'Portafolios, servicios y redes',
-    s3Lead: 'Encuentra muestras de mi trabajo, servicios profesionales y canales activos.',
+    s3Lead: 'Muestras de trabajo, canales activos y vías de contacto directo.',
     w1Title: 'Portafolios',
     w1Desc: 'Edición, prensa, escritura creativa, locución y proyectos abiertos.',
-    w1Btn: 'Ver portafolios +',
+    openPortfoliosBtn: 'Abrir enlaces de portafolios ↓',
     w2Title: 'Redes sociales',
-    w2Desc: 'Canales profesionales y próximos espacios de publicación.',
-    w2Btn: 'Ver redes sociales +',
+    w2Desc: 'Canales profesionales y próximos espacios abiertos.',
+    openSocialsBtn: 'Abrir redes y contacto ↓',
     w3Title: 'Productos y servicios',
     w3Desc: 'Redacción, edición, locución y guías accesibles a medida.',
     w3Btn: 'Consultar en Telegram →',
-    accPortSummary: '📂 Enlaces directos de portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)',
-    accSocSummary: '🌐 Redes sociales y canales de contacto',
+    accPortSummary: '📂 Portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)',
+    accSocSummary: '🌐 Redes sociales y contacto',
     revealEmailBtn: '✉️ Ver correo electrónico',
     futureChannelsNote: '<strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.',
     s4Num: '04 / PARTICIPACIÓN',
     s4Title: 'Comentarios y preguntas',
     s4Desc: 'Deja tu mensaje aquí usando tu cuenta de GitHub.',
     s5Num: '05 / APOYO',
-    s5Title: 'Apoyar este proyecto',
-    s5Desc: '<mark>Comparte los materiales con alguien a quien puedan servirle.</mark> Cita siempre la fuente.',
+    s5Title: 'Apoyo y donaciones',
+    s5Desc: 'Si este proyecto o mis recursos de comunicación, escritura y diseño te resultan útiles, puedes apoyar mi trabajo a través de cualquiera de las siguientes opciones.',
+    s5ShareNote: '<mark>Comparte los materiales con alguien a quien puedan servirle.</mark> Cita siempre la fuente.',
+    platformsHeading: 'Plataformas digitales y remesas',
+    bncRemesasBtn: 'Remesas a banco local (BNC) ↗',
+    zinliBtn: 'Zinli ↗',
+    airtmBtn: 'AirTM ↗',
+    binanceLabel: 'Binance ID:',
+    cryptoHeading: 'Criptomonedas',
+    btcLabel: 'BTC (Red Bitcoin):',
+    btcWarning: 'Verifica siempre que estés enviando a través de la red Bitcoin nativa antes de confirmar la transacción.',
     footerLicense: 'Materiales abiertos y en lectura fácil. Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente.',
     backTopBtn: 'Volver al inicio ↑'
   },
@@ -904,4 +919,146 @@ var copyMap = {
     s2Title: 'Mission, vision & values',
     mTitle: 'Mission',
     mText: '<span class="key-idea">Support personal, professional, and project growth</span> with clear, accessible digital resources.',
-    mnTitle
+    mnTitle: 'Mission · Neuroworkers',
+    mnText: 'Support remote employment and workplace well-being for people with disabilities and neurodivergences. <span class="key-idea">Neuroworkers is a non-profit initiative.</span>',
+    vTitle: 'Vision',
+    vText: 'Be a reference in <span class="key-idea">Venezuela and Latin America</span> for clear communication, digital inclusion, and open resources.',
+    vnTitle: 'Vision · Neuroworkers',
+    vnText: 'Build an <span class="key-idea">inclusive community</span> sharing ideas, tools, and guides to improve quality of life for everyone using the project.',
+    val1T: '01 · Personal autonomy',
+    val1D: 'Make your own choices and move forward with clear support at work and in daily life.',
+    val2T: '02 · Freedom',
+    val2D: 'Respect individual freedom, open access to knowledge, and barrier-free participation.',
+    val3T: '03 · Authorship & licenses',
+    val3D: 'Credit authorship and respect the terms of each work or contribution.',
+    val4T: '04 · Social responsibility',
+    val4D: 'Care for inclusion, dignity, and well-being for everyone.',
+    val5T: '05 · Sustainable economic growth',
+    val5D: 'Create lasting opportunities without exhausting people or resources.',
+    s3Num: '03 / WORK & PUBLICATIONS',
+    s3Title: 'Portfolios, services & channels',
+    s3Lead: 'Work samples, active channels, and direct contact options.',
+    w1Title: 'Portfolios',
+    w1Desc: 'Editing, press, creative writing, voiceover, and open projects.',
+    openPortfoliosBtn: 'Open portfolio links ↓',
+    w2Title: 'Social channels',
+    w2Desc: 'Professional channels and upcoming open spaces.',
+    openSocialsBtn: 'Open channels & contact ↓',
+    w3Title: 'Products & services',
+    w3Desc: 'Writing, editing, voiceover, and tailored easy-to-read guides.',
+    w3Btn: 'Ask on Telegram →',
+    accPortSummary: '📂 Portfolios (Behance, Diario Bitcoin, Creative writing, Voice123, GitHub)',
+    accSocSummary: '🌐 Social channels & contact',
+    revealEmailBtn: '✉️ Show email address',
+    futureChannelsNote: '<strong>Nostr and Mastodon:</strong> Planned for a future stage of the project.',
+    s4Num: '04 / PARTICIPATION',
+    s4Title: 'Comments & questions',
+    s4Desc: 'Leave a message here using your GitHub account.',
+    s5Num: '05 / SUPPORT',
+    s5Title: 'Support & donations',
+    s5Desc: 'If this project or my communication, writing, and design resources are helpful to you, you can support my work through any of the options below.',
+    s5ShareNote: '<mark>Share these materials with someone who may find them helpful.</mark> Always cite the source.',
+    platformsHeading: 'Digital platforms & remittances',
+    bncRemesasBtn: 'Local bank remittances (BNC) ↗',
+    zinliBtn: 'Zinli ↗',
+    airtmBtn: 'AirTM ↗',
+    binanceLabel: 'Binance ID:',
+    cryptoHeading: 'Cryptocurrencies',
+    btcLabel: 'BTC (Bitcoin Network):',
+    btcWarning: 'Always verify that you are sending through the native Bitcoin network before confirming the transaction.',
+    footerLicense: 'Open, easy-to-read materials. CC BY-NC-SA 4.0 License: share non-commercially while citing the source.',
+    backTopBtn: 'Back to top ↑'
+  }
+};
+
+function syncToggleLabels() {
+  var isDark = document.body.classList.contains('dark-mode');
+  var isEasy = document.body.classList.contains('easy-read');
+  var isHigh = document.body.classList.contains('highlight-ideas');
+
+  document.getElementById('easyReadBtn').textContent = currentLang === 'es'
+    ? (isEasy ? 'Lectura fácil ✓' : 'Lectura fácil')
+    : (isEasy ? 'Easy read ✓' : 'Easy read');
+
+  document.getElementById('highlightBtn').textContent = currentLang === 'es'
+    ? (isHigh ? 'Resaltar ideas ✓' : 'Resaltar ideas')
+    : (isHigh ? 'Highlight ideas ✓' : 'Highlight ideas');
+
+  document.getElementById('darkBtn').textContent = currentLang === 'es'
+    ? (isDark ? 'Modo claro' : 'Modo oscuro')
+    : (isDark ? 'Light mode' : 'Dark mode');
+}
+
+function syncUtterancesTheme(isDark) {
+  var frame = document.querySelector('iframe.utterances-frame');
+  if (frame && frame.contentWindow) {
+    frame.contentWindow.postMessage(
+      { type: 'set-theme', theme: isDark ? 'github-dark' : 'github-light' },
+      'https://utteranc.es'
+    );
+  }
+}
+
+document.getElementById('fontSelect').addEventListener('change', function(e) {
+  document.body.style.fontFamily = e.target.value;
+});
+
+document.getElementById('easyReadBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('easy-read');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncToggleLabels();
+});
+
+document.getElementById('highlightBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('highlight-ideas');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncToggleLabels();
+});
+
+document.getElementById('darkBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('dark-mode');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncToggleLabels();
+  syncUtterancesTheme(active);
+});
+
+document.getElementById('langBtn').addEventListener('click', function() {
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  document.documentElement.lang = currentLang;
+  var dict = copyMap[currentLang];
+  Object.keys(dict).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = dict[id];
+  });
+  syncToggleLabels();
+});
+
+document.getElementById('openPortfoliosBtn').addEventListener('click', function() {
+  var details = document.getElementById('portfoliosDetails');
+  if (details) {
+    details.open = true;
+    details.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+  }
+});
+
+document.getElementById('openSocialsBtn').addEventListener('click', function() {
+  var details = document.getElementById('socialsDetails');
+  if (details) {
+    details.open = true;
+    details.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+  }
+});
+
+document.getElementById('revealEmailBtn').addEventListener('click', function() {
+  var box = document.getElementById('safeEmailBox');
+  var user = 'gabrielacastelli15';
+  var domain = 'gmail.com';
+  box.textContent = (currentLang === 'es' ? 'Correo: ' : 'Email: ') + user + '@' + domain;
+  box.style.display = 'block';
+});
+</script>
+</body>
+</html>
