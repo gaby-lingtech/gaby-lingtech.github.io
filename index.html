@@ -37,7 +37,6 @@
     padding: 28px;
   }
 
-  /* Modo oscuro recuperado */
   body.dark-mode {
     --bg: #141414;
     --surface: #2A2A2A;
@@ -114,13 +113,16 @@
   .topbar-label {
     font-weight: 700;
     font-size: 0.95rem;
+    flex: 0 0 auto;
   }
 
   .prefs-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     align-items: center;
+    flex: 1 1 auto;
+    justify-content: flex-end;
   }
 
   .font-select {
@@ -131,8 +133,9 @@
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 700;
-    padding: 8px 12px;
+    padding: 9px 12px;
     cursor: pointer;
+    min-width: 170px;
   }
 
   body.dark-mode .font-select {
@@ -153,11 +156,12 @@
     border: 2px solid #1A1A1A;
     box-shadow: 3px 3px 0 #1A1A1A;
     font-family: inherit;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    padding: 9px 15px;
+    padding: 9px 14px;
     text-decoration: none;
     cursor: pointer;
+    white-space: nowrap;
     transition: transform 0.1s, background-color 0.15s;
   }
 
@@ -257,6 +261,7 @@
     text-decoration: none;
     font-weight: 700;
     font-size: 0.92rem;
+    white-space: nowrap;
   }
 
   .section-nav a:hover {
@@ -589,7 +594,7 @@
 
   /* Desplegables */
   details.acc-box {
-    margin-bottom: 14px;
+    margin-top: 18px;
   }
 
   summary.acc-trigger {
@@ -624,7 +629,7 @@
   .links-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 10px;
   }
 
@@ -690,6 +695,9 @@
     .grid-2,
     .grid-3 {
       grid-template-columns: 1fr;
+    }
+    .prefs-group {
+      justify-content: flex-start;
     }
   }
 
@@ -857,8 +865,12 @@
             <h3 id="w1Title">Portafolios</h3>
             <p id="w1Desc">Edición, prensa, escritura creativa, locución y proyectos abiertos.</p>
           </div>
-          <div>
-            <button type="button" class="btn" id="openPortfoliosBtn">Abrir enlaces de portafolios ↓</button>
+          <div class="links-row">
+            <a href="https://www.behance.net/gabrielacastelli" target="_blank" rel="noopener" class="btn">🎨 Behance</a>
+            <a href="https://www.diariobitcoin.com/?s=gabriela+castelli" target="_blank" rel="noopener" class="btn">📰 Diario Bitcoin</a>
+            <a href="https://drive.google.com/drive/folders/1bH4Yn4LkzFyMhJhKPM2T6oJ9n8Qke5Vd" target="_blank" rel="noopener" class="btn">✒️ Escritura</a>
+            <a href="https://voice123.com/book/gabrielacastelli15" target="_blank" rel="noopener" class="btn">🎙️ Voice123</a>
+            <a href="https://github.com/gaby-lingtech" target="_blank" rel="noopener" class="btn">💻 GitHub</a>
           </div>
         </article>
 
@@ -867,8 +879,8 @@
             <h3 id="w2Title">Redes sociales</h3>
             <p id="w2Desc">Canales profesionales y próximos espacios abiertos.</p>
           </div>
-          <div>
-            <button type="button" class="btn" id="openSocialsBtn">Abrir redes y contacto ↓</button>
+          <div class="links-row">
+            <a href="https://www.linkedin.com/in/gabriela-castelli-romero-3745bb101" target="_blank" rel="noopener" class="btn">💼 LinkedIn</a>
           </div>
         </article>
 
@@ -877,41 +889,25 @@
             <h3 id="w3Title">Productos y servicios</h3>
             <p id="w3Desc">Redacción, edición, locución y guías accesibles a medida.</p>
           </div>
-          <div>
+          <div class="links-row">
             <a href="https://t.me/respiraunminuto" target="_blank" rel="noopener" class="btn" id="w3Btn">Consultar en Telegram →</a>
           </div>
         </article>
       </div>
 
-      <div id="acordeones" style="margin-top:24px;">
-        <details class="acc-box" id="portfoliosDetails">
-          <summary class="acc-trigger" id="accPortSummary">📂 Portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)</summary>
-          <div class="acc-panel">
-            <div class="links-row">
-              <a href="https://www.behance.net/gabrielacastelli" target="_blank" rel="noopener" class="btn">🎨 Behance</a>
-              <a href="https://www.diariobitcoin.com/?s=gabriela+castelli" target="_blank" rel="noopener" class="btn">📰 Diario Bitcoin</a>
-              <a href="https://drive.google.com/drive/folders/1bH4Yn4LkzFyMhJhKPM2T6oJ9n8Qke5Vd" target="_blank" rel="noopener" class="btn">✒️ Escritura creativa</a>
-              <a href="https://voice123.com/book/gabrielacastelli15" target="_blank" rel="noopener" class="btn">🎙️ Voice123</a>
-              <a href="https://github.com/gaby-lingtech" target="_blank" rel="noopener" class="btn">💻 GitHub</a>
-            </div>
+      <details class="acc-box" id="socialsDetails">
+        <summary class="acc-trigger" id="accSocSummary">🌐 Contacto directo y próximos canales</summary>
+        <div class="acc-panel">
+          <div class="links-row">
+            <a href="https://t.me/respiraunminuto" target="_blank" rel="noopener" class="btn">💬 Telegram</a>
+            <button type="button" class="btn" id="revealEmailBtn">✉️ Ver correo electrónico</button>
           </div>
-        </details>
-
-        <details class="acc-box" id="socialsDetails">
-          <summary class="acc-trigger" id="accSocSummary">🌐 Redes sociales y contacto</summary>
-          <div class="acc-panel">
-            <div class="links-row">
-              <a href="https://www.linkedin.com/in/gabriela-castelli-romero-3745bb101" target="_blank" rel="noopener" class="btn">💼 LinkedIn</a>
-              <a href="https://t.me/respiraunminuto" target="_blank" rel="noopener" class="btn">💬 Telegram</a>
-              <button type="button" class="btn" id="revealEmailBtn">✉️ Ver correo electrónico</button>
-            </div>
-            <p id="safeEmailBox" style="display:none;margin-top:10px;font-weight:700;"></p>
-            <ul class="emoji-list">
-              <li id="futureChannelsNote" data-emoji="⏳"><strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.</li>
-            </ul>
-          </div>
-        </details>
-      </div>
+          <p id="safeEmailBox" style="display:none;margin-top:10px;font-weight:700;"></p>
+          <ul class="emoji-list">
+            <li id="futureChannelsNote" data-emoji="⏳"><strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.</li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section class="band" id="participacion" aria-labelledby="s4Title">
@@ -1013,15 +1009,12 @@ var copyMap = {
     s3Lead: 'Muestras de trabajo, canales activos y vías de contacto directo.',
     w1Title: 'Portafolios',
     w1Desc: 'Edición, prensa, escritura creativa, locución y proyectos abiertos.',
-    openPortfoliosBtn: 'Abrir enlaces de portafolios ↓',
     w2Title: 'Redes sociales',
     w2Desc: 'Canales profesionales y próximos espacios abiertos.',
-    openSocialsBtn: 'Abrir redes y contacto ↓',
     w3Title: 'Productos y servicios',
     w3Desc: 'Redacción, edición, locución y guías accesibles a medida.',
     w3Btn: 'Consultar en Telegram →',
-    accPortSummary: '📂 Portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)',
-    accSocSummary: '🌐 Redes sociales y contacto',
+    accSocSummary: '🌐 Contacto directo y próximos canales',
     revealEmailBtn: '✉️ Ver correo electrónico',
     futureChannelsNote: '<strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.',
     s4Num: '04 / PARTICIPACIÓN',
@@ -1038,4 +1031,161 @@ var copyMap = {
     binanceLabel: 'Binance ID:',
     cryptoHeading: 'Criptomonedas',
     btcLabel: 'BTC (Red Bitcoin):',
-    btcWarning: 'Verifica siempre que estés envi
+    btcWarning: 'Verifica siempre que estés enviando a través de la red Bitcoin nativa antes de confirmar la transacción.',
+    footerLicense: 'Materiales abiertos y en lectura fácil. Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente.',
+    backTopBtn: 'Volver al inicio ↑'
+  },
+  en: {
+    skipLink: 'Skip to content',
+    prefLabel: 'Customize your reading',
+    nav1: '01 · Project',
+    nav2: '02 · Purpose',
+    nav3: '03 · Work & channels',
+    nav4: '04 · Comments',
+    nav5: '05 · Support',
+    heroKicker: 'PROFESSIONAL PROFILE',
+    heroRole: 'Journalist, editor, writer, voice actor, and content creator.',
+    heroDesc: '<span class="key-idea">I create clear texts, SEO, audio, video, and accessible resources</span> for everyone.',
+    cvEsBtn: 'Spanish resume (PDF) ↓',
+    cvEnBtn: 'English resume (PDF) ↓',
+    focusLabel: 'FOCUS',
+    focusLines: 'Clear communication<br>Digital accessibility',
+    s1Num: '01 / OPEN PROJECT',
+    s1Title: 'Neuroworkers',
+    s1Lead: '<mark>All my materials are free and open.</mark> They have two main groups.',
+    c1Tag: 'Remote work',
+    c1Title: 'Guides for independent workers',
+    c1Desc: '<span class="key-idea">AI tools and clear step-by-step guides</span> to work online with less stress.',
+    c1Btn: 'See remote work guides ↗',
+    c2Tag: 'Inclusion & support',
+    c2Title: 'Support for neurodivergent people and Down syndrome',
+    c2Desc: '<span class="key-idea">Easy-to-read guides for work and daily life.</span> Made for neurodivergent people, people with Down syndrome, or intellectual disabilities.',
+    c2Btn: 'Explore inclusion guides ↗',
+    s2Num: '02 / PURPOSE',
+    s2Title: 'Mission, vision & values',
+    mTitle: 'Mission',
+    mText: '<span class="key-idea">Support personal, professional, and project growth</span> with clear, accessible digital resources.',
+    mnTitle: 'Mission · Neuroworkers',
+    mnText: 'Support remote employment and workplace well-being for people with disabilities and neurodivergences. <span class="key-idea">Neuroworkers is a non-profit initiative.</span>',
+    vTitle: 'Vision',
+    vText: 'Be a reference in <span class="key-idea">Venezuela and Latin America</span> for clear communication, digital inclusion, and open resources.',
+    vnTitle: 'Vision · Neuroworkers',
+    vnText: 'Build an <span class="key-idea">inclusive community</span> sharing ideas, tools, and guides to improve quality of life for everyone using the project.',
+    val1T: '01 · Personal autonomy',
+    val1D: 'Make your own choices and move forward with clear support at work and in daily life.',
+    val2T: '02 · Freedom',
+    val2D: 'Respect individual freedom, open access to knowledge, and barrier-free participation.',
+    val3T: '03 · Authorship & licenses',
+    val3D: 'Credit authorship and respect the terms of each work or contribution.',
+    val4T: '04 · Social responsibility',
+    val4D: 'Care for inclusion, dignity, and well-being for everyone.',
+    val5T: '05 · Sustainable economic growth',
+    val5D: 'Create lasting opportunities without exhausting people or resources.',
+    s3Num: '03 / WORK & PUBLICATIONS',
+    s3Title: 'Portfolios, services & channels',
+    s3Lead: 'Work samples, active channels, and direct contact options.',
+    w1Title: 'Portfolios',
+    w1Desc: 'Editing, press, creative writing, voiceover, and open projects.',
+    w2Title: 'Social channels',
+    w2Desc: 'Professional channels and upcoming open spaces.',
+    w3Title: 'Products & services',
+    w3Desc: 'Writing, editing, voiceover, and tailored easy-to-read guides.',
+    w3Btn: 'Ask on Telegram →',
+    accSocSummary: '🌐 Direct contact & upcoming channels',
+    revealEmailBtn: '✉️ Show email address',
+    futureChannelsNote: '<strong>Nostr and Mastodon:</strong> Planned for a future stage of the project.',
+    s4Num: '04 / PARTICIPATION',
+    s4Title: 'Comments & questions',
+    s4Desc: 'Leave a message here using your GitHub account.',
+    s5Num: '05 / SUPPORT',
+    s5Title: 'Support & donations',
+    s5Desc: 'If this project or my communication, writing, and design resources are helpful to you, you can support my work through any of the options below.',
+    s5ShareNote: '<mark>Share these materials with someone who may find them helpful.</mark> Always cite the source.',
+    platformsHeading: 'Digital platforms & remittances',
+    bncRemesasBtn: 'Local bank remittances (BNC) ↗',
+    zinliBtn: 'Zinli ↗',
+    airtmBtn: 'AirTM ↗',
+    binanceLabel: 'Binance ID:',
+    cryptoHeading: 'Cryptocurrencies',
+    btcLabel: 'BTC (Bitcoin Network):',
+    btcWarning: 'Always verify that you are sending through the native Bitcoin network before confirming the transaction.',
+    footerLicense: 'Open, easy-to-read materials. CC BY-NC-SA 4.0 License: share non-commercially while citing the source.',
+    backTopBtn: 'Back to top ↑'
+  }
+};
+
+function syncToggleLabels() {
+  var isDark = document.body.classList.contains('dark-mode');
+  var isEasy = document.body.classList.contains('easy-read');
+  var isHigh = document.body.classList.contains('highlight-ideas');
+
+  document.getElementById('easyReadBtn').textContent = currentLang === 'es'
+    ? (isEasy ? 'Lectura fácil ✓' : 'Lectura fácil')
+    : (isEasy ? 'Easy read ✓' : 'Easy read');
+
+  document.getElementById('highlightBtn').textContent = currentLang === 'es'
+    ? (isHigh ? 'Resaltar ideas ✓' : 'Resaltar ideas')
+    : (isHigh ? 'Highlight ideas ✓' : 'Highlight ideas');
+
+  document.getElementById('darkBtn').textContent = currentLang === 'es'
+    ? (isDark ? 'Modo claro' : 'Modo oscuro')
+    : (isDark ? 'Light mode' : 'Dark mode');
+}
+
+function syncUtterancesTheme(isDark) {
+  var frame = document.querySelector('iframe.utterances-frame');
+  if (frame && frame.contentWindow) {
+    frame.contentWindow.postMessage(
+      { type: 'set-theme', theme: isDark ? 'github-dark' : 'github-light' },
+      'https://utteranc.es'
+    );
+  }
+}
+
+document.getElementById('fontSelect').addEventListener('change', function(e) {
+  document.body.style.fontFamily = e.target.value;
+});
+
+document.getElementById('easyReadBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('easy-read');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncToggleLabels();
+});
+
+document.getElementById('highlightBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('highlight-ideas');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncToggleLabels();
+});
+
+document.getElementById('darkBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('dark-mode');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncToggleLabels();
+  syncUtterancesTheme(active);
+});
+
+document.getElementById('langBtn').addEventListener('click', function() {
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  document.documentElement.lang = currentLang;
+  var dict = copyMap[currentLang];
+  Object.keys(dict).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = dict[id];
+  });
+  syncToggleLabels();
+});
+
+document.getElementById('revealEmailBtn').addEventListener('click', function() {
+  var box = document.getElementById('safeEmailBox');
+  var user = 'gabrielacastelli15';
+  var domain = 'gmail.com';
+  box.textContent = (currentLang === 'es' ? 'Correo: ' : 'Email: ') + user + '@' + domain;
+  box.style.display = 'block';
+});
+</script>
+</body>
+</html>
