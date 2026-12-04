@@ -137,8 +137,9 @@
     font-size: 0.9rem;
     font-weight: 700;
     padding: 9px 12px;
+    min-height: 40px;
     cursor: pointer;
-    min-width: 170px;
+    min-width: 175px;
   }
 
   body.dark-mode .font-select {
@@ -162,6 +163,7 @@
     font-size: 0.9rem;
     font-weight: 700;
     padding: 9px 14px;
+    min-height: 40px;
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.1s, background-color 0.15s;
@@ -225,7 +227,7 @@
   }
 
   .btn-disabled {
-    opacity: 0.72;
+    opacity: 0.78;
     cursor: not-allowed;
     background: #F5D7A1;
     color: #1A1A1A;
@@ -513,6 +515,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 16px;
   }
 
   body.dark-mode .card {
@@ -567,13 +570,28 @@
   }
 
   .card p {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
   }
 
   .card-note {
     font-size: 0.9rem;
-    margin-top: 8px;
+    margin-top: 10px;
     margin-bottom: 0;
+  }
+
+  .sub-heading {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #7A004B;
+  }
+
+  body.dark-mode .sub-heading {
+    color: #FF66B2;
   }
 
   /* Valores y listas */
@@ -610,13 +628,17 @@
 
   .emoji-list {
     list-style: none;
-    margin: 12px 0 16px;
+    margin: 12px 0 0;
   }
 
   .emoji-list li {
     position: relative;
     padding-left: 30px;
     margin-bottom: 10px;
+  }
+
+  .emoji-list li:last-child {
+    margin-bottom: 0;
   }
 
   .emoji-list li::before {
@@ -628,7 +650,7 @@
 
   /* Desplegables */
   details.acc-box {
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
   summary.acc-trigger {
@@ -664,7 +686,17 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 10px;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .portfolio-grid .btn {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .code-chip {
@@ -682,6 +714,10 @@
     background: #2A2A2A;
     color: #F5D7A1;
     border-color: #FF66B2;
+  }
+
+  .comments-box {
+    margin-top: 16px;
   }
 
   /* Resaltador de ideas */
@@ -732,6 +768,12 @@
     }
     .prefs-group {
       justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -811,7 +853,7 @@
             <h3 id="c1Title">Guías para trabajadores independientes</h3>
             <p id="c1Desc"><span class="key-idea">Herramientas de inteligencia artificial y guías paso a paso</span> para trabajar por internet de forma ordenada y sin estrés.</p>
           </div>
-          <div>
+          <div class="links-row">
             <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Digital_Nomads_Resources" target="_blank" rel="noopener" class="btn btn-blue" id="c1Btn">Ver guías de trabajo remoto ↗</a>
           </div>
         </article>
@@ -823,7 +865,7 @@
             <h3 id="c2Title">Apoyo para personas neurodivergentes y con síndrome de Down</h3>
             <p id="c2Desc"><span class="key-idea">Guías en lectura fácil para el trabajo y la vida diaria.</span> Pensadas para personas neurodivergentes, con síndrome de Down o con discapacidad intelectual.</p>
           </div>
-          <div>
+          <div class="links-row">
             <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Disabilities" target="_blank" rel="noopener" class="btn btn-blue" id="c2Btn">Explorar guías de inclusión ↗</a>
           </div>
         </article>
@@ -899,7 +941,7 @@
             <h3 id="w1Title">Portafolios</h3>
             <p id="w1Desc">Edición, prensa, escritura creativa, locución y proyectos abiertos.</p>
           </div>
-          <div class="links-row">
+          <div class="portfolio-grid">
             <a href="https://www.behance.net/gabrielacastelli" target="_blank" rel="noopener" class="btn">🎨 Behance</a>
             <a href="https://www.diariobitcoin.com/?s=gabriela+castelli" target="_blank" rel="noopener" class="btn">📰 Diario Bitcoin</a>
             <a href="https://drive.google.com/drive/folders/1bH4Yn4LkzFyMhJhKPM2T6oJ9n8Qke5Vd" target="_blank" rel="noopener" class="btn">✒️ Escritura</a>
@@ -940,7 +982,7 @@
           <div class="links-row">
             <button type="button" class="btn" id="revealEmailBtn">✉️ Ver correo electrónico</button>
           </div>
-          <p id="safeEmailBox" style="display:none;margin-top:10px;font-weight:700;"></p>
+          <p id="safeEmailBox" style="display:none;margin-top:12px;font-weight:700;"></p>
           <ul class="emoji-list">
             <li id="futureChannelsNote" data-emoji="⏳"><strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.</li>
           </ul>
@@ -954,7 +996,9 @@
           <p class="band-num" id="s4Num">04 / PARTICIPACIÓN</p>
           <h2 class="band-title" id="s4Title">Comentarios y preguntas</h2>
           <p id="s4Desc">Deja tu mensaje aquí usando tu cuenta de GitHub.</p>
-          <script src="https://utteranc.es/client.js" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+          <div class="comments-box">
+            <script src="https://utteranc.es/client.js" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+          </div>
         </div>
       </article>
     </section>
@@ -967,15 +1011,15 @@
           <p id="s5Desc">Si este proyecto o mis recursos de comunicación, escritura y diseño te resultan útiles, puedes apoyar mi trabajo a través de cualquiera de las siguientes opciones.</p>
           <p id="s5ShareNote"><mark>Comparte los materiales con alguien a quien puedan servirle.</mark> Cita siempre la fuente.</p>
 
-          <h3 id="platformsHeading">Plataformas digitales y remesas</h3>
+          <h3 class="sub-heading" id="platformsHeading">Plataformas digitales y remesas</h3>
           <div class="links-row">
             <a href="https://remesas.bncenlinea.com/l/C83u5ZP2" target="_blank" rel="noopener" class="btn btn-blue" id="bncRemesasBtn">Remesas a banco local (BNC) ↗</a>
             <a href="https://recargas.zinli.com/c1JSyux4VP53Vk8bspBdue" target="_blank" rel="noopener" class="btn" id="zinliBtn">Zinli ↗</a>
             <a href="https://airtm.me/gabriela5755774b" target="_blank" rel="noopener" class="btn" id="airtmBtn">AirTM ↗</a>
           </div>
-          <p style="margin-top:10px;"><strong id="binanceLabel">Binance ID:</strong> <span class="code-chip">456181011</span></p>
+          <p style="margin-top:12px;"><strong id="binanceLabel">Binance ID:</strong> <span class="code-chip">456181011</span></p>
 
-          <h3 id="cryptoHeading">Criptomonedas</h3>
+          <h3 class="sub-heading" id="cryptoHeading">Criptomonedas</h3>
           <p><strong id="btcLabel">BTC (Red Bitcoin):</strong> <span class="code-chip">bc1qn7ykvp4yafcg2mut8wns5u78zv86uvur77uj89</span></p>
           <p id="btcWarning" style="font-size:0.92rem;">Verifica siempre que estés enviando a través de la red Bitcoin nativa antes de confirmar la transacción.</p>
         </div>
