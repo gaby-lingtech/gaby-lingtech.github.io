@@ -1,0 +1,19 @@
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+.vscode/
+.idea/
+
+# Archivos privados o personales (no coinciden con respaldos en respaldos/figma/)
+Gabriela_Castelli_CV_*.pdf
+Cover Letter*.pdf
+Foto_perfil_*.jpg
+datos_contacto.local.md
+datos_bancarios_privados.md
+
+# Asegurar que la carpeta de respaldo de Figma no sea ignorada
+!respaldos/figma/
+!respaldos/figma/**
