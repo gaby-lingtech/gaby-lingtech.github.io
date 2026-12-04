@@ -381,7 +381,7 @@
     padding: 28px;
     margin-bottom: 36px;
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.9fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.92fr);
     gap: 24px;
     align-items: center;
   }
@@ -452,18 +452,40 @@
     box-shadow: 4px 4px 0 #FF66B2;
   }
 
+  .focus-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
   .focus-label {
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    margin-bottom: 12px;
     display: block;
     color: #1A1A1A;
   }
 
   body.dark-mode .focus-label {
     color: #FF66B2;
+  }
+
+  .gc-logo {
+    width: 74px;
+    height: 74px;
+    object-fit: cover;
+    display: block;
+    flex: 0 0 74px;
+    border: 2px solid #1A1A1A;
+    box-shadow: 3px 3px 0 #1A1A1A;
+  }
+
+  body.dark-mode .gc-logo {
+    border-color: #FF66B2;
+    box-shadow: 3px 3px 0 #FF66B2;
   }
 
   .focus-grid {
@@ -790,28 +812,6 @@
     color: #FF66B2;
   }
 
-  .emoji-list {
-    list-style: none;
-    margin: 12px 0 0;
-  }
-
-  .emoji-list li {
-    position: relative;
-    padding-left: 28px;
-    margin-bottom: 8px;
-  }
-
-  .emoji-list li:last-child {
-    margin-bottom: 0;
-  }
-
-  .emoji-list li::before {
-    content: attr(data-emoji);
-    position: absolute;
-    left: 0;
-    top: 0;
-  }
-
   /* Desplegables */
   details.acc-box {
     margin-top: 18px;
@@ -964,7 +964,7 @@
         <option value="'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif">Letra: Lexend</option>
         <option value="'Atkinson Hyperlegible', 'Lexend', 'Open Sans', Verdana, Arial, sans-serif">Letra: Atkinson</option>
         <option value="'Open Sans', 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif">Letra: Open Sans</option>
-        <option value="Verdana, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Arial, sans-serif">Letra: Verdana</option>
+        <option value="Verdana, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif">Letra: Verdana</option>
         <option value="Arial, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif">Letra: Arial</option>
       </select>
     </div>
@@ -991,7 +991,10 @@
     </div>
 
     <aside class="focus-box" aria-label="Enfoque profesional">
-      <span class="focus-label" id="focusLabel">ENFOQUE</span>
+      <div class="focus-top">
+        <span class="focus-label" id="focusLabel">ENFOQUE</span>
+        <img src="logo GC.jpeg" alt="Logo GC de Gabriela Castelli" class="gc-logo">
+      </div>
       <div class="focus-grid" aria-hidden="true">
         <div class="focus-pill-row"><span></span><span></span></div>
         <div class="focus-sq-grid">
@@ -1258,7 +1261,7 @@
         </div>
       </dialog>
 
-      <details class="acc-box" id="socialsDetails">
+      <details class="acc-box" id="socialsDetails" aria-expanded="false">
         <summary class="acc-trigger" id="accSocSummary">
           <svg class="brand-ico ico-royal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
@@ -1278,9 +1281,6 @@
             </button>
           </div>
           <p id="safeEmailBox" style="display:none;margin-top:12px;font-weight:700;"></p>
-          <ul class="emoji-list">
-            <li id="futureChannelsNote" data-emoji="⏳"><strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.</li>
-          </ul>
         </div>
       </details>
     </section>
@@ -1407,7 +1407,6 @@ var copyMap = {
     advisoryBtnLabel: 'Asesoría (Telegram)',
     accSocSummaryLabel: 'Contacto directo y correo electrónico',
     revealEmailLabel: 'Ver correo electrónico',
-    futureChannelsNote: '<strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.',
     s4Num: '04 / PARTICIPACIÓN',
     s4Title: 'Comentarios y preguntas',
     s4Desc: 'Deja tu mensaje aquí usando tu cuenta de GitHub.',
@@ -1498,7 +1497,6 @@ var copyMap = {
     advisoryBtnLabel: 'Advisory (Telegram)',
     accSocSummaryLabel: 'Direct contact & email address',
     revealEmailLabel: 'Show email address',
-    futureChannelsNote: '<strong>Nostr and Mastodon:</strong> Planned for a future stage of the project.',
     s4Num: '04 / PARTICIPATION',
     s4Title: 'Comments & questions',
     s4Desc: 'Leave a message here using your GitHub account.',
@@ -1589,6 +1587,12 @@ document.getElementById('langBtn').addEventListener('click', function() {
   syncToggleLabels();
 });
 
+// Sincronización del desplegable de contacto directo
+var socialsDetails = document.getElementById('socialsDetails');
+socialsDetails.addEventListener('toggle', function() {
+  socialsDetails.setAttribute('aria-expanded', String(socialsDetails.open));
+});
+
 // Control de ventanas emergentes
 function bindModal(triggerId, modalId, closeId) {
   var trigger = document.getElementById(triggerId);
@@ -1648,6 +1652,11 @@ document.getElementById('catalogBtn').addEventListener('click', function() {
 
 document.getElementById('revealEmailBtn').addEventListener('click', function() {
   var box = document.getElementById('safeEmailBox');
+  var isVisible = box.style.display === 'block';
+  if (isVisible) {
+    box.style.display = 'none';
+    return;
+  }
   var user = 'gabrielacastelli15';
   var domain = 'gmail.com';
   box.textContent = (currentLang === 'es' ? 'Correo: ' : 'Email: ') + user + '@' + domain;
