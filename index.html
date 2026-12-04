@@ -780,6 +780,21 @@
     margin-bottom: 0;
   }
 
+  .qr-image {
+    display: block;
+    width: min(100%, 260px);
+    height: auto;
+    margin: 0 auto 12px;
+    background: #FFF8EB;
+    border: 2px solid #1A1A1A;
+    box-shadow: 3px 3px 0 #1A1A1A;
+  }
+
+  body.dark-mode .qr-image {
+    border-color: #FF66B2;
+    box-shadow: 3px 3px 0 #FF66B2;
+  }
+
   /* Valores y listas */
   .values-grid {
     list-style: none;
@@ -861,23 +876,6 @@
   .portfolio-grid .btn {
     width: 100%;
     justify-content: flex-start;
-  }
-
-  .code-chip {
-    display: inline-block;
-    background: #FFF8EB;
-    color: #1A1A1A;
-    border: 2px solid #1A1A1A;
-    padding: 4px 10px;
-    font-family: monospace;
-    font-weight: 700;
-    word-break: break-all;
-  }
-
-  body.dark-mode .code-chip {
-    background: #2A2A2A;
-    color: #F5D7A1;
-    border-color: #FF66B2;
   }
 
   .comments-box {
@@ -1310,14 +1308,46 @@
             <a href="https://remesas.bncenlinea.com/l/C83u5ZP2" target="_blank" rel="noopener" class="btn btn-blue" id="bncRemesasBtn">Remesas a banco local (BNC) ↗</a>
             <a href="https://recargas.zinli.com/c1JSyux4VP53Vk8bspBdue" target="_blank" rel="noopener" class="btn" id="zinliBtn">Zinli ↗</a>
             <a href="https://airtm.me/gabriela5755774b" target="_blank" rel="noopener" class="btn" id="airtmBtn">AirTM ↗</a>
+            <button type="button" class="btn" id="openQrBinanceBtn" aria-haspopup="dialog" aria-controls="qrBinanceModal">
+              <span class="plus-badge" aria-hidden="true">+</span>
+              <span id="qrBinanceBtnLabel">QR Binance</span>
+            </button>
           </div>
-          <p style="margin-top:12px;"><strong id="binanceLabel">Binance ID:</strong> <span class="code-chip">456181011</span></p>
 
           <h3 class="sub-heading" id="cryptoHeading">Criptomonedas</h3>
-          <p><strong id="btcLabel">BTC (Red Bitcoin):</strong> <span class="code-chip">bc1qn7ykvp4yafcg2mut8wns5u78zv86uvur77uj89</span></p>
-          <p id="btcWarning" style="font-size:0.92rem;">Verifica siempre que estés enviando a través de la red Bitcoin nativa antes de confirmar la transacción.</p>
+          <div class="links-row">
+            <button type="button" class="btn btn-blue" id="openQrBtcBtn" aria-haspopup="dialog" aria-controls="qrBtcModal">
+              <span class="plus-badge" aria-hidden="true">+</span>
+              <span id="qrBtcBtnLabel">QR Bitcoin (BTC)</span>
+            </button>
+          </div>
+          <p id="btcWarning" class="modal-note">Abre el código QR para escanearlo y verifica siempre la red antes de confirmar la transacción.</p>
         </div>
       </article>
+
+      <!-- Ventana emergente QR Binance -->
+      <dialog class="neo-modal" id="qrBinanceModal" aria-labelledby="modalQrBinanceTitle">
+        <div class="modal-header">
+          <h3 id="modalQrBinanceTitle">Código QR · Binance</h3>
+          <button type="button" class="modal-close" id="closeQrBinanceBtn" aria-label="Cerrar ventana">X</button>
+        </div>
+        <div class="modal-body">
+          <p id="modalQrBinanceDesc">Escanea este código QR desde la aplicación de Binance para enviar tu apoyo.</p>
+          <img src="QRs/Binance.jpeg" alt="Código QR de apoyo por Binance" class="qr-image">
+        </div>
+      </dialog>
+
+      <!-- Ventana emergente QR Bitcoin (BTC) -->
+      <dialog class="neo-modal" id="qrBtcModal" aria-labelledby="modalQrBtcTitle">
+        <div class="modal-header">
+          <h3 id="modalQrBtcTitle">Código QR · Bitcoin (BTC)</h3>
+          <button type="button" class="modal-close" id="closeQrBtcBtn" aria-label="Cerrar ventana">X</button>
+        </div>
+        <div class="modal-body">
+          <p id="modalQrBtcDesc">Escanea este código QR con tu billetera compatible y verifica siempre la red Bitcoin nativa antes de enviar.</p>
+          <img src="QRs/BTC.jpeg" alt="Código QR de apoyo en Bitcoin (BTC)" class="qr-image">
+        </div>
+      </dialog>
     </section>
   </main>
 
@@ -1416,10 +1446,14 @@ var copyMap = {
     bncRemesasBtn: 'Remesas a banco local (BNC) ↗',
     zinliBtn: 'Zinli ↗',
     airtmBtn: 'AirTM ↗',
-    binanceLabel: 'Binance ID:',
+    qrBinanceBtnLabel: 'QR Binance',
     cryptoHeading: 'Criptomonedas',
-    btcLabel: 'BTC (Red Bitcoin):',
-    btcWarning: 'Verifica siempre que estés enviando a través de la red Bitcoin nativa antes de confirmar la transacción.',
+    qrBtcBtnLabel: 'QR Bitcoin (BTC)',
+    btcWarning: 'Abre el código QR para escanearlo y verifica siempre la red antes de confirmar la transacción.',
+    modalQrBinanceTitle: 'Código QR · Binance',
+    modalQrBinanceDesc: 'Escanea este código QR desde la aplicación de Binance para enviar tu apoyo.',
+    modalQrBtcTitle: 'Código QR · Bitcoin (BTC)',
+    modalQrBtcDesc: 'Escanea este código QR con tu billetera compatible y verifica siempre la red Bitcoin nativa antes de enviar.',
     footerLicense: 'Materiales abiertos y en lectura fácil. Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente.',
     backTopBtn: 'Volver al inicio ↑'
   },
@@ -1505,10 +1539,14 @@ var copyMap = {
     bncRemesasBtn: 'Local bank remittances (BNC) ↗',
     zinliBtn: 'Zinli ↗',
     airtmBtn: 'AirTM ↗',
-    binanceLabel: 'Binance ID:',
+    qrBinanceBtnLabel: 'Binance QR',
     cryptoHeading: 'Cryptocurrencies',
-    btcLabel: 'BTC (Bitcoin Network):',
-    btcWarning: 'Always verify that you are sending through the native Bitcoin network before confirming the transaction.',
+    qrBtcBtnLabel: 'Bitcoin (BTC) QR',
+    btcWarning: 'Open the QR code to scan it and always verify the network before confirming the transaction.',
+    modalQrBinanceTitle: 'QR Code · Binance',
+    modalQrBinanceDesc: 'Scan this QR code from the Binance app to send your support.',
+    modalQrBtcTitle: 'QR Code · Bitcoin (BTC)',
+    modalQrBtcDesc: 'Scan this QR code with a compatible wallet and always verify the native Bitcoin network before sending.',
     footerLicense: 'Open, easy-to-read materials. CC BY-NC-SA 4.0 License: share non-commercially while citing the source.',
     backTopBtn: 'Back to top ↑'
   }
@@ -1577,7 +1615,7 @@ document.getElementById('langBtn').addEventListener('click', function() {
     if (el) el.innerHTML = dict[id];
   });
   var closeLabel = currentLang === 'es' ? 'Cerrar ventana' : 'Close window';
-  ['closePortfoliosBtn', 'closeSocialsBtn', 'closeServicesBtn'].forEach(function(btnId) {
+  ['closePortfoliosBtn', 'closeSocialsBtn', 'closeServicesBtn', 'closeQrBinanceBtn', 'closeQrBtcBtn'].forEach(function(btnId) {
     var btn = document.getElementById(btnId);
     if (btn) btn.setAttribute('aria-label', closeLabel);
   });
@@ -1632,6 +1670,8 @@ function bindModal(triggerId, modalId, closeId) {
 bindModal('openPortfoliosBtn', 'portfoliosModal', 'closePortfoliosBtn');
 bindModal('openSocialsBtn', 'socialsModal', 'closeSocialsBtn');
 bindModal('openServicesBtn', 'servicesModal', 'closeServicesBtn');
+bindModal('openQrBinanceBtn', 'qrBinanceModal', 'closeQrBinanceBtn');
+bindModal('openQrBtcBtn', 'qrBtcModal', 'closeQrBtcBtn');
 
 document.getElementById('blogBtn').addEventListener('click', function() {
   var msg = currentLang === 'es'
