@@ -10,9 +10,9 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background-color: #FFF5F8;
-    color: #141414;
-    font-family: 'Lexend', sans-serif;
+    background-color: #FFF8EB;
+    color: #1A1A1A;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif;
     line-height: 1.65;
     padding: 20px;
     transition: background-color 0.2s, color 0.2s;
@@ -23,9 +23,9 @@
   }
   /* Barra de accesibilidad */
   .a11y-bar {
-    background: #FFFFFF;
-    border: 3px solid #141414;
-    box-shadow: 5px 5px 0 #141414;
+    background: #FFF8EB;
+    border: 3px solid #1A1A1A;
+    box-shadow: 5px 5px 0 #1A1A1A;
     padding: 16px;
     margin-bottom: 24px;
   }
@@ -47,9 +47,9 @@
   }
   .select-wrapper select {
     appearance: none;
-    background: #FFF5F8;
-    border: 2px solid #141414;
-    color: #141414;
+    background: #FFF8EB;
+    border: 2px solid #1A1A1A;
+    color: #1A1A1A;
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: 700;
@@ -65,10 +65,10 @@
     font-size: 0.8rem;
   }
   button, .btn-link, summary.accordion-btn {
-    background: #FFFFFF;
-    border: 2px solid #141414;
-    box-shadow: 3px 3px 0 #141414;
-    color: #141414;
+    background: #FFF8EB;
+    border: 2px solid #1A1A1A;
+    box-shadow: 3px 3px 0 #1A1A1A;
+    color: #1A1A1A;
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: 700;
@@ -80,15 +80,15 @@
   }
   button:hover, .btn-link:hover, .select-wrapper select:hover, summary.accordion-btn:hover {
     background: #F5D7A1;
-    color: #141414;
+    color: #1A1A1A;
     transform: translate(-1px, -1px);
   }
   button.active, .btn-primary, .nav-btn.active {
-    background: #B8005C;
-    color: #FFFFFF;
+    background: #7A004B;
+    color: #FFF8EB;
   }
   button.active:hover, .btn-primary:hover, .nav-btn.active:hover {
-    background: #7A004B;
+    background: #1D39A8;
     color: #FFF8EB;
   }
   button:focus-visible, .btn-link:focus-visible, select:focus-visible, summary.accordion-btn:focus-visible, section.tab-section:focus-visible {
@@ -97,17 +97,26 @@
   }
   /* Encabezado */
   header {
-    background: #FFFFFF;
-    border: 3px solid #141414;
+    background: #7A004B;
+    color: #FFF8EB;
+    border: 3px solid #1A1A1A;
     border-left: 8px solid #1D39A8;
-    box-shadow: 6px 6px 0 #141414;
+    box-shadow: 6px 6px 0 #1A1A1A;
     padding: 28px;
     margin-bottom: 24px;
   }
-  h1 {
+  header h1 {
     font-size: 2rem;
-    color: #7A004B;
+    color: #FFF8EB;
     margin-bottom: 10px;
+  }
+  header .btn-link {
+    background: #F5D7A1;
+    color: #1A1A1A;
+  }
+  header .btn-link.btn-primary {
+    background: #FFF8EB;
+    color: #1A1A1A;
   }
   h2 {
     font-size: 1.5rem;
@@ -151,14 +160,14 @@
     list-style: none;
     width: 100%;
     text-align: left;
-    background: #FFF5F8;
+    background: #FFF8EB;
   }
   details.accordion-box > summary.accordion-btn::-webkit-details-marker {
     display: none;
   }
   details.accordion-box[open] > summary.accordion-btn {
     background: #F5D7A1;
-    color: #141414;
+    color: #1A1A1A;
   }
   .accordion-content {
     padding-top: 8px;
@@ -170,7 +179,7 @@
     gap: 8px;
     margin-bottom: 24px;
     padding-bottom: 14px;
-    border-bottom: 3px solid #141414;
+    border-bottom: 3px solid #1A1A1A;
   }
   .tab-section {
     display: none;
@@ -180,24 +189,26 @@
   }
   /* Tarjetas */
   .card {
-    background: #FFFFFF;
-    border: 3px solid #141414;
-    box-shadow: 6px 6px 0 #141414;
+    background: #FFF8EB;
+    border: 3px solid #1A1A1A;
+    box-shadow: 6px 6px 0 #1A1A1A;
     padding: 28px;
     margin-bottom: 24px;
   }
   .tag {
     display: inline-block;
     background: #F5D7A1;
-    border: 2px solid #141414;
+    color: #1A1A1A;
+    border: 2px solid #1A1A1A;
     font-size: 0.85rem;
     font-weight: 700;
     padding: 4px 10px;
     margin-bottom: 10px;
   }
   .code-box {
-    background: #FFF5F8;
-    border: 2px solid #141414;
+    background: #F5D7A1;
+    color: #1A1A1A;
+    border: 2px solid #1A1A1A;
     padding: 4px 8px;
     font-family: monospace;
     font-weight: 700;
@@ -219,47 +230,54 @@
     font-size: 0.9rem;
     font-weight: 700;
   }
+  footer p {
+    margin-left: auto;
+    margin-right: auto;
+  }
   /* Modo Lectura Rápida (Skimming) */
   body.skimming-on p,
   body.skimming-on li {
-    color: #666666;
+    color: #4A4A4A;
   }
   body.skimming-on .skim-key,
   body.skimming-on strong {
     background: #F5D7A1;
-    color: #141414;
+    color: #1A1A1A;
     padding: 1px 4px;
     font-weight: 700;
   }
   /* Modo Oscuro */
   body.dark-mode {
-    background-color: #141414;
+    background-color: #1A1A1A;
     color: #FFF8EB;
   }
   body.dark-mode .a11y-bar,
-  body.dark-mode header,
   body.dark-mode .card {
-    background: #1F1F1F;
-    border-color: #FF66B2;
-    box-shadow: 6px 6px 0 #FF66B2;
+    background: #241F1A;
+    border-color: #F5D7A1;
+    box-shadow: 6px 6px 0 #F5D7A1;
   }
   body.dark-mode header {
-    border-left: 8px solid #8CA8FF;
+    background: #2B241B;
+    color: #FFF8EB;
+    border-color: #F5D7A1;
+    border-left: 8px solid #1D39A8;
+    box-shadow: 6px 6px 0 #F5D7A1;
   }
-  body.dark-mode h1,
+  body.dark-mode header h1,
   body.dark-mode h2 {
-    color: #FF66B2;
+    color: #F5D7A1;
   }
   body.dark-mode nav.main-nav {
-    border-bottom-color: #FF66B2;
+    border-bottom-color: #F5D7A1;
   }
   body.dark-mode button,
   body.dark-mode .btn-link,
   body.dark-mode .select-wrapper select,
   body.dark-mode summary.accordion-btn {
-    background: #2A2A2A;
-    border-color: #FF66B2;
-    box-shadow: 3px 3px 0 #FF66B2;
+    background: #2B241B;
+    border-color: #F5D7A1;
+    box-shadow: 3px 3px 0 #F5D7A1;
     color: #FFF8EB;
   }
   body.dark-mode button:hover,
@@ -267,38 +285,38 @@
   body.dark-mode .select-wrapper select:hover,
   body.dark-mode summary.accordion-btn:hover,
   body.dark-mode details.accordion-box[open] > summary.accordion-btn {
-    background: #2F2429;
-    color: #F5D7A1;
+    background: #F5D7A1;
+    color: #1A1A1A;
   }
   body.dark-mode button.active,
   body.dark-mode .btn-primary,
   body.dark-mode .nav-btn.active {
-    background: #FF66B2;
-    color: #141414;
+    background: #7A004B;
+    color: #FFF8EB;
   }
   body.dark-mode button.active:hover,
   body.dark-mode .btn-primary:hover,
   body.dark-mode .nav-btn.active:hover {
-    background: #F5D7A1;
-    color: #141414;
+    background: #1D39A8;
+    color: #FFF8EB;
   }
   body.dark-mode button:focus-visible,
   body.dark-mode .btn-link:focus-visible,
   body.dark-mode select:focus-visible,
   body.dark-mode summary.accordion-btn:focus-visible,
   body.dark-mode section.tab-section:focus-visible {
-    outline: 3px solid #8CA8FF;
+    outline: 3px solid #F5D7A1;
     outline-offset: 3px;
   }
   body.dark-mode .tag,
   body.dark-mode .code-box {
-    background: #2A2A2A;
-    border-color: #FF66B2;
+    background: #2B241B;
+    border-color: #F5D7A1;
     color: #F5D7A1;
   }
   body.dark-mode.skimming-on p,
   body.dark-mode.skimming-on li {
-    color: #A0A0A0;
+    color: #C8C0B4;
   }
   body.dark-mode.skimming-on .skim-key,
   body.dark-mode.skimming-on strong {
@@ -334,20 +352,26 @@
       width: 100%;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <section class="a11y-bar" aria-label="Herramientas de accesibilidad">
-    <span class="a11y-title">Personaliza tu lectura:</span>
+    <span class="a11y-title" id="a11yTitle">Personaliza tu lectura:</span>
     <div class="a11y-controls">
       <div class="select-wrapper">
         <select id="fontSelect" aria-label="Cambiar tipo de letra">
-          <option value="'Lexend', sans-serif">Letra: Lexend (Lectura fácil)</option>
-          <option value="'Atkinson Hyperlegible', sans-serif">Letra: Atkinson (Baja visión)</option>
-          <option value="'Open Sans', sans-serif">Letra: Open Sans</option>
-          <option value="Verdana, sans-serif">Letra: Verdana</option>
-          <option value="Arial, sans-serif">Letra: Arial</option>
+          <option value="'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif">Letra: Lexend (Lectura fácil)</option>
+          <option value="'Atkinson Hyperlegible', 'Lexend', 'Open Sans', Verdana, Arial, sans-serif">Letra: Atkinson (Baja visión)</option>
+          <option value="'Open Sans', 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif">Letra: Open Sans</option>
+          <option value="Verdana, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Arial, sans-serif">Letra: Verdana</option>
+          <option value="Arial, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, sans-serif">Letra: Arial</option>
         </select>
         <span class="select-arrow" aria-hidden="true">▼</span>
       </div>
@@ -359,7 +383,7 @@
 
   <header>
     <h1>Gabriela Castelli</h1>
-    <p id="headerBio">Soy <span class="skim-key">periodista, editora de textos y prensa, redactora, locutora y creadora de contenido</span>. Trabajo con textos claros, SEO, audio, video, tecnología y accesibilidad para todas las personas.</p>
+    <p id="headerBio">Periodista, editora de textos, redactora, locutora y creadora de contenido. <span class="skim-key">Creo textos claros, SEO, audio, video y recursos accesibles</span> para todas las personas.</p>
     <div class="action-row">
       <a href="cv-es.pdf" class="btn-link btn-primary" id="cvEsBtn" download>Descargar currículum en español (PDF)</a>
       <a href="cv-en.pdf" class="btn-link" id="cvEnBtn" download>Descargar currículum en inglés (PDF)</a>
@@ -372,24 +396,24 @@
     <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="blog" id="tab-blog" tabindex="-1">Artículos y Blog</button>
     <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="recursos" id="tab-recursos" tabindex="-1">Guías y recursos</button>
     <button type="button" class="nav-btn" role="tab" aria-selected="false" aria-controls="donar" id="tab-donar" tabindex="-1">Apoyar este proyecto</button>
-  <button type="button" class="nav-btn" id="jumpIdentidad">Misión, Visión y Valores</button>
+    <button type="button" class="nav-btn" id="jumpIdentidad">Misión, Visión y Valores</button>
   </nav>
 
   <main>
     <section id="proyectos" class="tab-section active" role="tabpanel" aria-labelledby="tab-proyectos" tabindex="0">
       <h2 id="projTitle">Proyecto abierto: Neuroworkers</h2>
-      <p id="projIntro">Todos mis materiales son <strong>gratuitos y abiertos</strong>. Están guardados en <strong>Neuroworkers</strong> y se dividen en dos grupos:</p>
+      <p id="projIntro">Todos mis materiales son <strong>gratuitos y abiertos</strong>. Están en <strong>Neuroworkers</strong> y se organizan en dos grupos:</p>
       <article class="card">
         <span class="tag" id="projDnTag">Grupo 1 · Trabajo remoto</span>
         <h3 id="projDnTitle">Guías para trabajadores independientes</h3>
-        <p id="projDnDesc"><span class="skim-key">Herramientas de inteligencia artificial y guías paso a paso</span> para trabajar por internet de forma ordenada y sin estrés.</p>
+        <p id="projDnDesc"><span class="skim-key">Herramientas de inteligencia artificial y pasos claros</span> para trabajar por internet sin estrés.</p>
         <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Digital_Nomads_Resources" target="_blank" rel="noopener" class="btn-link" id="projDnBtn">Ver en GitHub (@gaby-lingtech)</a>
       </article>
       <article class="card">
         <span class="tag" id="projDisTag">Grupo 2 · Inclusión y apoyo</span>
         <h3 id="projDisTitle">Apoyo para personas neurodivergentes y con síndrome de Down</h3>
         <p id="projDisDesc"><span class="skim-key">Guías en lectura fácil para el trabajo y la vida diaria</span>. Pensadas para personas neurodivergentes, con síndrome de Down o con discapacidad intelectual.</p>
-         <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Disabilities" target="_blank" rel="noopener" class="btn-link" id="projDisBtn">Explorar repositorio en GitHub</a>
+        <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Disabilities" target="_blank" rel="noopener" class="btn-link" id="projDisBtn">Explorar repositorio en GitHub</a>
       </article>
     </section>
 
@@ -399,7 +423,7 @@
         <span class="tag" id="servTag">Trabajo profesional · A medida</span>
         <p id="servIntro">Ofrezco servicios claros y confiables para empresas, medios, marcas y proyectos digitales:</p>
         <ul class="emoji-list">
-          <li id="servLi1" data-emoji="✍️"><strong>Periodismo, redacción y edición:</strong> Artículos de prensa, edición y verificación de textos, SEO/GEO y redacción clara en lectura fácil.</li>
+          <li id="servLi1" data-emoji="✍️"><strong>Periodismo, redacción y edición:</strong> Artículos de prensa, edición de textos, SEO/GEO y redacción clara en lectura fácil.</li>
           <li id="servLi2" data-emoji="🎙️"><strong>Locución y audio/video:</strong> Grabación de voz comercial, corporativa y doblaje, además de edición de audio y video.</li>
           <li id="servLi3" data-emoji="♿"><strong>Recursos y guías digitales:</strong> Materiales prácticos, flujos con IA, plantillas y diseño accesible para todas las personas.</li>
         </ul>
@@ -455,28 +479,28 @@
       </article>
     </section>
 
-    <section class="card" aria-label="Misión, Visión y Valores">
+    <section class="card" id="identidadSection" aria-label="Misión, Visión y Valores">
       <h2 id="idTitle">Misión, Visión y Valores</h2>
 
       <h3 id="missionLabel">🎯 Misión</h3>
-      <p id="missionText"><span class="skim-key">Impulsar el desarrollo personal, profesional y empresarial</span> en la región por medio de recursos tecnológicos accesibles.</p>
+      <p id="missionText"><span class="skim-key">Impulsar el desarrollo personal, profesional y de proyectos</span> con recursos digitales claros y accesibles.</p>
 
       <h3 id="missionNeuroLabel">🌱 Misión · Neuroworkers</h3>
-      <p id="missionNeuroText">El proyecto <strong>Neuroworkers</strong> es una iniciativa sin fines de lucro que apuesta por la <span class="skim-key">inserción y el aumento de la productividad laboral</span> de trabajadores remotos, con énfasis en personas con discapacidad.</p>
+      <p id="missionNeuroText"><strong>Neuroworkers</strong> es una iniciativa sin fines de lucro que apoya el <span class="skim-key">empleo remoto y el bienestar laboral</span> de personas con discapacidad y neurodivergencias.</p>
 
       <h3 id="visionLabel">🔭 Visión</h3>
-      <p id="visionText">Ser referentes en <span class="skim-key">Venezuela y Latinoamérica (LATAM)</span> como un espacio donde empresas, organizaciones y personas accedan a soluciones personalizadas y de calidad.</p>
+      <p id="visionText">Ser un referente en <span class="skim-key">Venezuela y Latinoamérica</span> en comunicación clara, inclusión digital y recursos abiertos.</p>
 
       <h3 id="visionNeuroLabel">🤝 Visión · Neuroworkers</h3>
-      <p id="visionNeuroText">Con este proyecto queremos ir más allá: construir una <span class="skim-key">comunidad inclusiva</span> que difunda ideas, herramientas e iniciativas capaces de mejorar la calidad de vida de cada persona que use nuestro proyecto.</p>
+      <p id="visionNeuroText">Construir una <span class="skim-key">comunidad inclusiva</span> que comparta ideas, herramientas y guías para mejorar la calidad de vida de quienes usan el proyecto.</p>
 
       <h3 id="valuesLabel">💛 Valores</h3>
       <ul class="emoji-list">
-        <li id="valAutonomia" data-emoji="🧭"><strong>Autonomía personal:</strong> Capacidad de tomar decisiones propias y avanzar con apoyo claro en la vida diaria y el trabajo.</li>
-        <li id="valLibertad" data-emoji="🕊️"><strong>Libertad:</strong> Respeto por la libertad individual, el acceso abierto al conocimiento y la participación sin barreras.</li>
-        <li id="valDerechos" data-emoji="📜"><strong>Respeto al derecho de autor y licencias de nuestros contribuyentes:</strong> Cuidamos y citamos siempre la autoría y las condiciones de cada obra o aporte.</li>
-        <li id="valResponsabilidad" data-emoji="🌍"><strong>Responsabilidad social:</strong> Compromiso real con la inclusión, el bienestar común y la dignidad de todas las personas.</li>
-        <li id="valDesarrollo" data-emoji="📈"><strong>Desarrollo económico sostenible:</strong> Crecimiento útil y duradero que genere oportunidades reales sin agotar a las personas ni a los recursos.</li>
+        <li id="valAutonomia" data-emoji="🧭"><strong>01 · Autonomía personal:</strong> Decidir y avanzar con apoyos claros en el trabajo y la vida diaria.</li>
+        <li id="valLibertad" data-emoji="🕊️"><strong>02 · Libertad:</strong> Acceder al conocimiento abierto y participar sin barreras.</li>
+        <li id="valDerechos" data-emoji="📜"><strong>03 · Respeto a la autoría y las licencias:</strong> Citar la autoría y respetar las condiciones de cada obra o aporte.</li>
+        <li id="valResponsabilidad" data-emoji="🌍"><strong>04 · Responsabilidad social:</strong> Cuidar la inclusión, la dignidad y el bienestar común.</li>
+        <li id="valDesarrollo" data-emoji="📈"><strong>05 · Desarrollo económico sostenible:</strong> Crear oportunidades reales sin agotar a las personas ni a los recursos.</li>
       </ul>
     </section>
 
@@ -518,36 +542,279 @@
   </main>
 
   <footer>
-    <p id="footerText">Gabriela Castelli · Materiales abiertos y en lectura fácil (Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente).</p>
+    <p id="footerText">Gabriela Castelli · Neuroworkers · Materiales abiertos y en lectura fácil (Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente).</p>
   </footer>
 </div>
 
 <script>
-document.getElementById('fontSelect').addEventListener('change',function(e){
-  document.body.style.fontFamily=e.target.value;
+var currentLang = 'es';
+
+var i18nMap = {
+  es: {
+    a11yTitle: 'Personaliza tu lectura:',
+    toggleLang: 'Idioma: English',
+    headerBio: 'Periodista, editora de textos, redactora, locutora y creadora de contenido. <span class="skim-key">Creo textos claros, SEO, audio, video y recursos accesibles</span> para todas las personas.',
+    cvEsBtn: 'Descargar currículum en español (PDF)',
+    cvEnBtn: 'Descargar currículum en inglés (PDF)',
+    tabProyectos: 'Proyecto Neuroworkers',
+    tabServicios: 'Productos y Servicios',
+    tabBlog: 'Artículos y Blog',
+    tabRecursos: 'Guías y recursos',
+    tabDonar: 'Apoyar este proyecto',
+    jumpIdentidad: 'Misión, Visión y Valores',
+    projTitle: 'Proyecto abierto: Neuroworkers',
+    projIntro: 'Todos mis materiales son <strong>gratuitos y abiertos</strong>. Están en <strong>Neuroworkers</strong> y se organizan en dos grupos:',
+    projDnTag: 'Grupo 1 · Trabajo remoto',
+    projDnTitle: 'Guías para trabajadores independientes',
+    projDnDesc: '<span class="skim-key">Herramientas de inteligencia artificial y pasos claros</span> para trabajar por internet sin estrés.',
+    projDnBtn: 'Ver en GitHub (@gaby-lingtech)',
+    projDisTag: 'Grupo 2 · Inclusión y apoyo',
+    projDisTitle: 'Apoyo para personas neurodivergentes y con síndrome de Down',
+    projDisDesc: '<span class="skim-key">Guías en lectura fácil para el trabajo y la vida diaria</span>. Pensadas para personas neurodivergentes, con síndrome de Down o con discapacidad intelectual.',
+    projDisBtn: 'Explorar repositorio en GitHub',
+    servTitle: 'Productos y servicios profesionales',
+    servTag: 'Trabajo profesional · A medida',
+    servIntro: 'Ofrezco servicios claros y confiables para empresas, medios, marcas y proyectos digitales:',
+    servLi1: '<strong>Periodismo, redacción y edición:</strong> Artículos de prensa, edición de textos, SEO/GEO y redacción clara en lectura fácil.',
+    servLi2: '<strong>Locución y audio/video:</strong> Grabación de voz comercial, corporativa y doblaje, además de edición de audio y video.',
+    servLi3: '<strong>Recursos y guías digitales:</strong> Materiales prácticos, flujos con IA, plantillas y diseño accesible para todas las personas.',
+    servContactBtn: 'Consultar por un servicio en Telegram',
+    blogTitle: 'Artículos sobre tecnología, libertad y economía',
+    blogTag: 'Artículo destacado · Derechos digitales',
+    blogPostTitle: 'Por qué los programas abiertos y la lectura fácil son un derecho',
+    blogPostDesc: 'Explicamos de forma sencilla cómo <span class="skim-key">las herramientas gratuitas, el dinero digital y la libertad</span> ayudan a que todas las personas participen sin barreras.',
+    resTitle: 'Guías y herramientas gratuitas',
+    resTag: 'Uso libre · Sin costo',
+    resCardTitle: 'Plantillas fáciles de usar y herramientas de otros autores',
+    resCardDesc: '<span class="skim-key">Modelos de documentos, guías de lectura fácil y programas gratuitos</span> que puedes descargar y usar libremente.',
+    donateTitle: 'Cómo apoyar este proyecto gratuito',
+    donateTag: 'Sin fines de lucro · Uso libre con mención de autoría',
+    donateIntro: 'Todas las guías de esta web son gratuitas. Si quieres ayudar a mantener este trabajo, tienes varias opciones:',
+    donatePlatformsTitle: '1. Envío de dinero por plataformas digitales',
+    bncBtn: 'Enviar por Banco BNC',
+    zinliBtn: 'Enviar con Zinli',
+    airtmBtn: 'Enviar con AirTM',
+    binanceLabel: 'Usuario Binance ID:',
+    donateCryptoTitle: '2. Envío con Bitcoin (Red principal)',
+    btcLabel: 'Dirección BTC:',
+    donateOtherTitle: '3. Otras formas de colaborar sin dinero',
+    donateLi1: '<strong>Compartir una guía:</strong> Si creaste una plantilla en lectura fácil, la publico aquí con tu nombre.',
+    donateLi2: '<strong>Recomendar el proyecto:</strong> Comparte esta página o deja una estrella en el proyecto Neuroworkers en GitHub.',
+    donateLi3: '<strong>Contratar un servicio privado:</strong> Escríbeme si necesitas adaptar textos o crear guías para tu empresa.',
+    tgBtn: 'Escribir por Telegram (@respiraunminuto)',
+    revealEmailBtn: 'Ver correo electrónico',
+    idTitle: 'Misión, Visión y Valores',
+    missionLabel: '🎯 Misión',
+    missionText: '<span class="skim-key">Impulsar el desarrollo personal, profesional y de proyectos</span> con recursos digitales claros y accesibles.',
+    missionNeuroLabel: '🌱 Misión · Neuroworkers',
+    missionNeuroText: '<strong>Neuroworkers</strong> es una iniciativa sin fines de lucro que apoya el <span class="skim-key">empleo remoto y el bienestar laboral</span> de personas con discapacidad y neurodivergencias.',
+    visionLabel: '🔭 Visión',
+    visionText: 'Ser un referente en <span class="skim-key">Venezuela y Latinoamérica</span> en comunicación clara, inclusión digital y recursos abiertos.',
+    visionNeuroLabel: '🤝 Visión · Neuroworkers',
+    visionNeuroText: 'Construir una <span class="skim-key">comunidad inclusiva</span> que comparta ideas, herramientas y guías para mejorar la calidad de vida de quienes usan el proyecto.',
+    valuesLabel: '💛 Valores',
+    valAutonomia: '<strong>01 · Autonomía personal:</strong> Decidir y avanzar con apoyos claros en el trabajo y la vida diaria.',
+    valLibertad: '<strong>02 · Libertad:</strong> Acceder al conocimiento abierto y participar sin barreras.',
+    valDerechos: '<strong>03 · Respeto a la autoría y las licencias:</strong> Citar la autoría y respetar las condiciones de cada obra o aporte.',
+    valResponsabilidad: '<strong>04 · Responsabilidad social:</strong> Cuidar la inclusión, la dignidad y el bienestar común.',
+    valDesarrollo: '<strong>05 · Desarrollo económico sostenible:</strong> Crear oportunidades reales sin agotar a las personas ni a los recursos.',
+    linksSectionTitle: 'Portafolios y redes sociales',
+    linksSectionIntro: 'Abre cada botón desplegable para ver mis portafolios y canales activos:',
+    portfoliosSummary: '📂 Ver portafolios (Behance, Diario Bitcoin, Escritura creativa, Voice123, GitHub)',
+    pfCreative: '✒️ Escritura creativa (Editorial Etérea)',
+    socialsSummary: '🌐 Ver redes sociales (LinkedIn · Nostr y Mastodon próximamente)',
+    socFutureNote: '<strong>Nostr y Mastodon:</strong> Se sumarán en una próxima etapa del proyecto.',
+    commentsTitle: 'Comentarios y preguntas',
+    commentsIntro: 'Puedes dejar tu mensaje aquí usando tu cuenta de GitHub:',
+    footerText: 'Gabriela Castelli · Neuroworkers · Materiales abiertos y en lectura fácil (Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente).'
+  },
+  en: {
+    a11yTitle: 'Customize your reading:',
+    toggleLang: 'Language: Español',
+    headerBio: 'Journalist, editor, writer, voice actor, and content creator. <span class="skim-key">I create clear texts, SEO, audio, video, and accessible resources</span> for everyone.',
+    cvEsBtn: 'Download Spanish resume (PDF)',
+    cvEnBtn: 'Download English resume (PDF)',
+    tabProyectos: 'Neuroworkers Project',
+    tabServicios: 'Products & Services',
+    tabBlog: 'Articles & Blog',
+    tabRecursos: 'Guides & Resources',
+    tabDonar: 'Support This Project',
+    jumpIdentidad: 'Mission, Vision & Values',
+    projTitle: 'Open Project: Neuroworkers',
+    projIntro: 'All my materials are <strong>free and open</strong>. They are in <strong>Neuroworkers</strong> and organized into two groups:',
+    projDnTag: 'Group 1 · Remote work',
+    projDnTitle: 'Guides for independent workers',
+    projDnDesc: '<span class="skim-key">AI tools and clear step-by-step guides</span> to work online with less stress.',
+    projDnBtn: 'View on GitHub (@gaby-lingtech)',
+    projDisTag: 'Group 2 · Inclusion & support',
+    projDisTitle: 'Support for neurodivergent people and Down syndrome',
+    projDisDesc: '<span class="skim-key">Easy-to-read guides for work and daily life</span>. Designed for neurodivergent people, people with Down syndrome, or intellectual disabilities.',
+    projDisBtn: 'Explore repository on GitHub',
+    servTitle: 'Professional products & services',
+    servTag: 'Professional work · Tailored',
+    servIntro: 'I offer clear, reliable services for companies, media, brands, and digital projects:',
+    servLi1: '<strong>Journalism, writing & editing:</strong> Press articles, text editing, SEO/GEO, and clear easy-to-read writing.',
+    servLi2: '<strong>Voiceover & audio/video:</strong> Commercial, corporate, and dubbing voice recording, plus audio and video editing.',
+    servLi3: '<strong>Digital resources & guides:</strong> Practical materials, AI workflows, templates, and accessible design for everyone.',
+    servContactBtn: 'Ask about a service on Telegram',
+    blogTitle: 'Articles on technology, freedom & economy',
+    blogTag: 'Featured article · Digital rights',
+    blogPostTitle: 'Why open software and easy-to-read text are a right',
+    blogPostDesc: 'A clear look at how <span class="skim-key">free tools, digital money, and freedom</span> help everyone participate without barriers.',
+    resTitle: 'Free guides & tools',
+    resTag: 'Free use · No cost',
+    resCardTitle: 'Easy templates & tools by other creators',
+    resCardDesc: '<span class="skim-key">Document templates, easy-to-read guides, and free software</span> you can download and use freely.',
+    donateTitle: 'How to support this free project',
+    donateTag: 'Non-profit · Free use with attribution',
+    donateIntro: 'All guides on this site are free. If you want to help keep this work going, here are a few ways:',
+    donatePlatformsTitle: '1. Digital payment platforms',
+    bncBtn: 'Send via Banco BNC',
+    zinliBtn: 'Send with Zinli',
+    airtmBtn: 'Send with AirTM',
+    binanceLabel: 'Binance ID user:',
+    donateCryptoTitle: '2. Bitcoin (Mainnet)',
+    btcLabel: 'BTC address:',
+    donateOtherTitle: '3. Other ways to help without money',
+    donateLi1: '<strong>Share a guide:</strong> If you made an easy-to-read template, I can publish it here with your name.',
+    donateLi2: '<strong>Recommend the project:</strong> Share this page or star the Neuroworkers project on GitHub.',
+    donateLi3: '<strong>Book a private service:</strong> Message me if you need text adaptation or guides for your team.',
+    tgBtn: 'Message on Telegram (@respiraunminuto)',
+    revealEmailBtn: 'Show email address',
+    idTitle: 'Mission, Vision & Values',
+    missionLabel: '🎯 Mission',
+    missionText: '<span class="skim-key">Support personal, professional, and project growth</span> with clear, accessible digital resources.',
+    missionNeuroLabel: '🌱 Mission · Neuroworkers',
+    missionNeuroText: '<strong>Neuroworkers</strong> is a non-profit initiative supporting <span class="skim-key">remote employment and workplace well-being</span> for people with disabilities and neurodivergences.',
+    visionLabel: '🔭 Vision',
+    visionText: 'Be a reference in <span class="skim-key">Venezuela and Latin America</span> for clear communication, digital inclusion, and open resources.',
+    visionNeuroLabel: '🤝 Vision · Neuroworkers',
+    visionNeuroText: 'Build an <span class="skim-key">inclusive community</span> sharing ideas, tools, and guides to improve quality of life for everyone using the project.',
+    valuesLabel: '💛 Values',
+    valAutonomia: '<strong>01 · Personal autonomy:</strong> Make your own choices and move forward with clear support at work and in daily life.',
+    valLibertad: '<strong>02 · Freedom:</strong> Access open knowledge and participate without barriers.',
+    valDerechos: '<strong>03 · Authorship & licenses:</strong> Credit authorship and respect the terms of each work or contribution.',
+    valResponsabilidad: '<strong>04 · Social responsibility:</strong> Care for inclusion, dignity, and common well-being.',
+    valDesarrollo: '<strong>05 · Sustainable economic growth:</strong> Create real opportunities without exhausting people or resources.',
+    linksSectionTitle: 'Portfolios & social channels',
+    linksSectionIntro: 'Open each dropdown button to see my active portfolios and channels:',
+    portfoliosSummary: '📂 View portfolios (Behance, Diario Bitcoin, Creative writing, Voice123, GitHub)',
+    pfCreative: '✒️ Creative writing (Editorial Etérea)',
+    socialsSummary: '🌐 View social channels (LinkedIn · Nostr and Mastodon coming soon)',
+    socFutureNote: '<strong>Nostr and Mastodon:</strong> Planned for a future stage of the project.',
+    commentsTitle: 'Comments & questions',
+    commentsIntro: 'Leave a message here using your GitHub account:',
+    footerText: 'Gabriela Castelli · Neuroworkers · Open, easy-to-read materials (CC BY-NC-SA 4.0 License: share non-commercially while citing the source).'
+  }
+};
+
+document.getElementById('fontSelect').addEventListener('change', function(e) {
+  document.body.style.fontFamily = e.target.value;
 });
 
-var currentLang='es';
-
-function syncUtterancesTheme(isDark){
-  var utterancesFrame=document.querySelector('iframe.utterances-frame');
-  if(utterancesFrame&&utterancesFrame.contentWindow){
+function syncUtterancesTheme(isDark) {
+  var utterancesFrame = document.querySelector('iframe.utterances-frame');
+  if (utterancesFrame && utterancesFrame.contentWindow) {
     utterancesFrame.contentWindow.postMessage(
-      {type:'set-theme',theme:isDark?'github-dark':'github-light'},
+      { type: 'set-theme', theme: isDark ? 'github-dark' : 'github-light' },
       'https://utteranc.es'
     );
   }
 }
 
-var toggleDark=document.getElementById('toggleDark');
-toggleDark.addEventListener('click',function(){
-  var d=document.body.classList.toggle('dark-mode');
-  toggleDark.setAttribute('aria-pressed',d);
-  toggleDark.classList.toggle('active',d);
-  if(currentLang==='es'){
-    toggleDark.textContent=d?'Modo claro':'Modo oscuro';
-  }else{
-    toggleDark.textContent=d?'Light mode':'Dark mode';
+var toggleDark = document.getElementById('toggleDark');
+toggleDark.addEventListener('click', function() {
+  var d = document.body.classList.toggle('dark-mode');
+  toggleDark.setAttribute('aria-pressed', d);
+  toggleDark.classList.toggle('active', d);
+  if (currentLang === 'es') {
+    toggleDark.textContent = d ? 'Modo claro' : 'Modo oscuro';
+  } else {
+    toggleDark.textContent = d ? 'Light mode' : 'Dark mode';
   }
   syncUtterancesTheme(d);
 });
+
+var toggleSkim = document.getElementById('toggleSkim');
+toggleSkim.addEventListener('click', function() {
+  var s = document.body.classList.toggle('skimming-on');
+  toggleSkim.setAttribute('aria-pressed', s);
+  toggleSkim.classList.toggle('active', s);
+  if (currentLang === 'es') {
+    toggleSkim.textContent = s ? 'Quitar resaltado de ideas' : 'Resaltar ideas clave';
+  } else {
+    toggleSkim.textContent = s ? 'Unhighlight key ideas' : 'Highlight key ideas';
+  }
+});
+
+var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-section'));
+
+function activateTab(tab) {
+  var targetId = tab.getAttribute('aria-controls');
+  tabs.forEach(function(t) {
+    var selected = t === tab;
+    t.classList.toggle('active', selected);
+    t.setAttribute('aria-selected', selected);
+    t.setAttribute('tabindex', selected ? '0' : '-1');
+  });
+  panels.forEach(function(panel) {
+    panel.classList.toggle('active', panel.id === targetId);
+  });
+}
+
+tabs.forEach(function(tab, idx) {
+  tab.addEventListener('click', function() {
+    activateTab(tab);
+  });
+  tab.addEventListener('keydown', function(e) {
+    var nextIdx = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+    if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      tabs[nextIdx].focus();
+      activateTab(tabs[nextIdx]);
+    }
+  });
+});
+
+document.getElementById('jumpIdentidad').addEventListener('click', function() {
+  var idSec = document.getElementById('identidadSection');
+  if (idSec) {
+    idSec.scrollIntoView({ behavior: 'auto', block: 'start' });
+  }
+});
+
+document.getElementById('revealEmailBtn').addEventListener('click', function() {
+  var box = document.getElementById('safeEmailBox');
+  var user = 'gabrielacastelli15';
+  var domain = 'gmail.com';
+  box.textContent = (currentLang === 'es' ? 'Correo: ' : 'Email: ') + user + '@' + domain;
+  box.style.display = 'block';
+});
+
+document.getElementById('toggleLang').addEventListener('click', function() {
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  document.documentElement.lang = currentLang;
+  var dict = i18nMap[currentLang];
+  Object.keys(dict).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = dict[id];
+  });
+  var isDark = document.body.classList.contains('dark-mode');
+  var isSkim = document.body.classList.contains('skimming-on');
+  toggleDark.textContent = currentLang === 'es'
+    ? (isDark ? 'Modo claro' : 'Modo oscuro')
+    : (isDark ? 'Light mode' : 'Dark mode');
+  toggleSkim.textContent = currentLang === 'es'
+    ? (isSkim ? 'Quitar resaltado de ideas' : 'Resaltar ideas clave')
+    : (isSkim ? 'Unhighlight key ideas' : 'Highlight key ideas');
+  document.getElementById('toggleLang').setAttribute(
+    'aria-label',
+    currentLang === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'
+  );
+});
+</script>
+</body>
+</html>
