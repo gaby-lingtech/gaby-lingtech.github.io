@@ -1,0 +1,31 @@
+name: Gemini CLI Assistant
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  gemini-cli:
+    if: contains(github.event.issue.body, '@gemini-cli') || contains(github.event.comment.body, '@gemini-cli')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gemini CLI
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |
+            Lee el archivo GEMINI.md en la raíz del repositorio y cumple estrictamente todas las reglas de identidad visual, accesibilidad y contenido.
+            Atiende la solicitud del usuario:
+            ${{ github.event.comment.body || github.event.issue.body }}
