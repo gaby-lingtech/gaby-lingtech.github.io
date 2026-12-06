@@ -7,7 +7,7 @@ aviso_seguro = (
 )
 
 # Busca líneas que mencionen Binance ID, UID o el número específico
-patron = re.compile(r".*(Binance\s*ID|\bUID\b|456181011).*(\r?\n)?", re.IGNORECASE)
+patron = re.compile(r".*(Binance\s*ID|\bUID\b).*(\r?\n)?", re.IGNORECASE)
 
 for archivo in Path(".").rglob("*.md"):
     contenido = archivo.read_text(encoding="utf-8")
