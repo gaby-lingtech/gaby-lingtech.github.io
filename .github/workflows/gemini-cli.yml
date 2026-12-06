@@ -13,7 +13,9 @@ permissions:
 
 jobs:
   gemini-cli:
-    if: contains(github.event.issue.body, '@gemini-cli') || contains(github.event.comment.body, '@gemini-cli')
+    if: >
+      github.event.comment.user.type != 'Bot' &&
+      (contains(github.event.issue.body, '@gemini-cli') || contains(github.event.comment.body, '@gemini-cli'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,6 +30,9 @@ jobs:
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
-            Lee el archivo GEMINI.md en la raíz del repositorio y cumple estrictamente todas las reglas de identidad visual, accesibilidad y contenido.
-            Atiende la solicitud del usuario:
+            Lee el archivo GEMINI.md en la raíz del repositorio y cumple estrictamente el 100% de las reglas de identidad visual, accesibilidad, SEO y contenido.
+            Realiza únicamente los cambios solicitados en el mensaje de forma modular y limpia, sin tocar archivos no relacionados.
+            Al finalizar, indica claramente qué archivos creaste o modificaste y si abriste o actualizaste un Pull Request.
+
+            Solicitud:
             ${{ github.event.comment.body || github.event.issue.body }}
