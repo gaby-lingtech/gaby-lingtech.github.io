@@ -63,7 +63,7 @@
   }
 
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
@@ -532,6 +532,7 @@
   /* Secciones numeradas */
   .band {
     margin-bottom: 40px;
+    scroll-margin-top: 20px;
   }
 
   .band-num {
@@ -959,6 +960,7 @@
     <a href="#trabajo" id="nav3">03 · Trabajo y redes</a>
     <a href="#participacion" id="nav4">04 · Comentarios</a>
     <a href="#apoyo" id="nav5">05 · Apoyar</a>
+    <a href="#blog" id="nav6">06 · Blog</a>
   </nav>
 
   <header class="hero-banner">
@@ -1201,14 +1203,6 @@
               </svg>
               <span>LinkedIn</span>
             </a>
-
-            <a href="./blog/index.html" class="btn" id="blogLink">
-              <svg class="brand-ico ico-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-              <span id="blogBtnLabel">Blog</span>
-            </a>
           </div>
         </div>
       </dialog>
@@ -1334,6 +1328,25 @@
         </div>
       </dialog>
     </section>
+
+    <section class="band" id="blog" aria-labelledby="s6Title">
+      <article class="card">
+        <div>
+          <p class="band-num" id="s6Num">06 / BLOG PERSONAL</p>
+          <h2 class="band-title" id="s6Title">Blog</h2>
+          <p id="s6Desc"><span class="key-idea">Espacio personal y gratuito</span> donde publico mis artículos escritos por mí sobre comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.</p>
+        </div>
+        <div class="links-row">
+          <a href="./blog/index.html" class="btn btn-blue" id="blogLink">
+            <svg class="brand-ico ico-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span id="blogBtnLabel">Ir al blog</span>
+          </a>
+        </div>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1357,6 +1370,7 @@ var copyMap = {
     nav3: '03 · Trabajo y redes',
     nav4: '04 · Comentarios',
     nav5: '05 · Apoyar',
+    nav6: '06 · Blog',
     heroKicker: 'PERFIL PROFESIONAL',
     heroRole: 'Periodista, editora de textos, redactora, locutora y creadora de contenido.',
     heroDesc: '<span class="key-idea">Creo textos claros, SEO, audio, video y recursos accesibles</span> para todas las personas.',
@@ -1413,7 +1427,6 @@ var copyMap = {
     writingLabel: 'Escritura',
     modalSocTitle: 'Redes sociales',
     modalSocDesc: 'Canales profesionales y espacios abiertos:',
-    blogBtnLabel: 'Blog',
     modalServTitle: 'Productos y servicios',
     modalServDesc: 'Estoy aquí para ofrecerte y asesorarte en la adquisición de todos los productos y servicios digitales que necesites.',
     catalogBtnLabel: 'Catálogo',
@@ -1439,6 +1452,10 @@ var copyMap = {
     modalQrBinanceDesc: 'Escanea este código QR desde la aplicación de Binance para enviar tu apoyo.',
     modalQrBtcTitle: 'Código QR · Bitcoin (BTC)',
     modalQrBtcDesc: 'Escanea este código QR con tu billetera compatible y verifica siempre la red Bitcoin nativa antes de enviar.',
+    s6Num: '06 / BLOG PERSONAL',
+    s6Title: 'Blog',
+    s6Desc: '<span class="key-idea">Espacio personal y gratuito</span> donde publico mis artículos escritos por mí sobre comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.',
+    blogBtnLabel: 'Ir al blog',
     footerLicense: 'Materiales abiertos y en lectura fácil. Licencia CC BY-NC-SA 4.0: puedes compartirlos sin fines de lucro citando la fuente.',
     backTopBtn: 'Volver al inicio ↑'
   },
@@ -1450,6 +1467,7 @@ var copyMap = {
     nav3: '03 · Work & channels',
     nav4: '04 · Comments',
     nav5: '05 · Support',
+    nav6: '06 · Blog',
     heroKicker: 'PROFESSIONAL PROFILE',
     heroRole: 'Journalist, editor, writer, voice actor, and content creator.',
     heroDesc: '<span class="key-idea">I create clear texts, SEO, audio, video, and accessible resources</span> for everyone.',
@@ -1489,7 +1507,7 @@ var copyMap = {
     val5T: '05 · Sustainable economic growth',
     val5D: 'Create lasting opportunities without exhausting people or resources.',
     s3Num: '03 / WORK & PUBLICATIONS',
-    s3Title: 'Portfolios, services & channels',
+    s3Title: 'Portafolios, servicios y redes',
     s3Lead: 'Work samples, active channels, and direct contact options.',
     w1Title: 'Portfolios',
     w1Desc: 'Editing, press, creative writing, voiceover, and open projects.',
@@ -1506,7 +1524,6 @@ var copyMap = {
     writingLabel: 'Writing',
     modalSocTitle: 'Social channels',
     modalSocDesc: 'Professional channels and open spaces:',
-    blogBtnLabel: 'Blog',
     modalServTitle: 'Products & services',
     modalServDesc: "I'm here to offer guidance and help you get the digital products and services you need.",
     catalogBtnLabel: 'Catalog',
@@ -1532,6 +1549,10 @@ var copyMap = {
     modalQrBinanceDesc: 'Scan this QR code from the Binance app to send your support.',
     modalQrBtcTitle: 'QR Code · Bitcoin (BTC)',
     modalQrBtcDesc: 'Scan this QR code with a compatible wallet and always verify the native Bitcoin network before sending.',
+    s6Num: '06 / PERSONAL BLOG',
+    s6Title: 'Blog',
+    s6Desc: '<span class="key-idea">Personal, free space</span> where I publish articles I write on clear communication, digital accessibility, easy reading, and remote work.',
+    blogBtnLabel: 'Go to blog',
     footerLicense: 'Open, easy-to-read materials. CC BY-NC-SA 4.0 License: share non-commercially while citing the source.',
     backTopBtn: 'Back to top ↑'
   }
