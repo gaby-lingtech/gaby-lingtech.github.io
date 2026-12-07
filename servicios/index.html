@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light" data-easy-reading="false">
+<html lang="es" data-theme="light" data-easy-reading="false" data-highlight-ideas="false">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,6 +44,9 @@
       --svg-secondary: #1D39A8;
       --svg-stroke: #1A1A1A;
 
+      --highlight-bg: #F5D7A1;
+      --highlight-ink: #1A1A1A;
+
       --font-active: "Lexend", "Atkinson Hyperlegible", "Open Sans", "Verdana", "Arial", sans-serif;
       --line-height-base: 1.65;
     }
@@ -67,6 +70,9 @@
       --svg-secondary: #8CA8FF;
       --svg-stroke: #FFF8EB;
 
+      --highlight-bg: #7A004B;
+      --highlight-ink: #FFF8EB;
+
       --line-height-base: 1.65;
     }
 
@@ -74,11 +80,21 @@
       --line-height-base: 1.95;
     }
 
-    [data-highlight-ideas="true"] .hero p,
-    [data-highlight-ideas="true"] .service-card h2 {
-      background-color: var(--bg-soft);
-      padding: 0.25rem 0.5rem;
-      border-left: 4px solid var(--color-primary);
+    /* Resaltador de ideas (mismo criterio que la web principal) */
+    mark {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    [data-highlight-ideas="true"] .key-idea,
+    [data-highlight-ideas="true"] mark {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-ink);
+      padding: 2px 5px;
+      font-weight: 700;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -383,8 +399,8 @@
   <main id="contenido-principal" class="container">
     <section class="hero" aria-labelledby="titulo-catalogo">
       <h1 id="titulo-catalogo" data-i18n="heroTitle">Catálogo de Servicios</h1>
-      <p data-i18n="heroP1">Seis soluciones claras y accesibles para personas, equipos, marcas, empresas y ONGs.</p>
-      <p data-i18n="heroP2">Elige un servicio para ver su detalle o escríbeme directo por Telegram para comenzar.</p>
+      <p data-i18n="heroP1"><span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.</p>
+      <p data-i18n="heroP2">Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.</p>
     </section>
 
     <section aria-label="Listado de 6 servicios">
@@ -403,7 +419,7 @@
             </div>
             <h2 data-i18n="s1Title">Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA</h2>
             <p class="service-audience" data-i18n="s1Audience">Para personas, equipos, empresas y ONGs.</p>
-            <p data-i18n="s1Desc">Organización de tareas y rutinas, herramientas de IA, automatizaciones, bases de datos y chatbots personalizados.</p>
+            <p data-i18n="s1Desc">Organización de tareas y rutinas, <span class="key-idea">herramientas de IA, automatizaciones, bases de datos y chatbots personalizados</span>.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="./ia-automatizacion.html" data-i18n="viewDetail">Ver detalle</a>
@@ -425,7 +441,7 @@
             </div>
             <h2 data-i18n="s2Title">Redacción, edición de estilo y ortotipográfica</h2>
             <p class="service-audience" data-i18n="s2Audience">Para blogs, marcas, editoriales, medios y ONGs.</p>
-            <p data-i18n="s2Desc">Artículos periodísticos, redacción académica, copywriting, UX writing y edición cuidadosa de textos.</p>
+            <p data-i18n="s2Desc">Artículos periodísticos, redacción académica, <span class="key-idea">copywriting, UX writing y edición cuidadosa de textos</span>.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="./redaccion-edicion.html" data-i18n="viewDetail">Ver detalle</a>
@@ -446,7 +462,7 @@
             </div>
             <h2 data-i18n="s3Title">Marketing de contenidos</h2>
             <p class="service-audience" data-i18n="s3Audience">Para empresas, marcas personales y ONGs.</p>
-            <p data-i18n="s3Desc">Estrategias y contenidos personalizados para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.</p>
+            <p data-i18n="s3Desc"><span class="key-idea">Estrategias y contenidos personalizados</span> para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="./marketing-contenidos.html" data-i18n="viewDetail">Ver detalle</a>
@@ -467,7 +483,7 @@
             </div>
             <h2 data-i18n="s4Title">Optimización SEO, GEO y AEO</h2>
             <p class="service-audience" data-i18n="s4Audience">Para marcas, proyectos, sitios web, medios, empresas y ONGs.</p>
-            <p data-i18n="s4Desc">Visibilidad en buscadores y respuestas de IA mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.</p>
+            <p data-i18n="s4Desc"><span class="key-idea">Visibilidad en buscadores y respuestas de IA</span> mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="./seo-geo-aeo.html" data-i18n="viewDetail">Ver detalle</a>
@@ -490,7 +506,7 @@
             </div>
             <h2 data-i18n="s5Title">Elaboración y asesoría en políticas DEIA</h2>
             <p class="service-audience" data-i18n="s5Audience">Para RR. HH., organizaciones amplias o internacionales, empresas y ONGs.</p>
-            <p data-i18n="s5Desc">Diseño, redacción y asesoría para crear o fortalecer áreas DEIA bajo marcos y buenas prácticas internacionales.</p>
+            <p data-i18n="s5Desc"><span class="key-idea">Diseño, redacción y asesoría para crear o fortalecer áreas DEIA</span> bajo marcos y buenas prácticas internacionales.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="./politicas-deia.html" data-i18n="viewDetail">Ver detalle</a>
@@ -513,7 +529,7 @@
             </div>
             <h2 data-i18n="s6Title">Diseño</h2>
             <p class="service-audience" data-i18n="s6Audience">Para personas, marcas, proyectos digitales, medios, empresas y ONGs.</p>
-            <p data-i18n="s6Desc">Diseño UI/UX, diseño web responsive, edición de video para plataformas digitales, identidad visual y recursos accesibles.</p>
+            <p data-i18n="s6Desc"><span class="key-idea">Diseño UI/UX, diseño web responsive, edición de video</span> para plataformas digitales, identidad visual y recursos accesibles.</p>
           </div>
           <div class="card-actions">
             <a class="btn-primary" href="./diseno.html" data-i18n="viewDetail">Ver detalle</a>
@@ -555,26 +571,26 @@
           toggleHighlight: "Resaltar ideas",
           fontLabel: "Tipografía:",
           heroTitle: "Catálogo de Servicios",
-          heroP1: "Seis soluciones claras y accesibles para personas, equipos, marcas, empresas y ONGs.",
-          heroP2: "Elige un servicio para ver su detalle o escríbeme directo por Telegram para comenzar.",
+          heroP1: '<span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.',
+          heroP2: 'Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.',
           s1Title: "Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA",
           s1Audience: "Para personas, equipos, empresas y ONGs.",
-          s1Desc: "Organización de tareas y rutinas, herramientas de IA, automatizaciones, bases de datos y chatbots personalizados.",
+          s1Desc: 'Organización de tareas y rutinas, <span class="key-idea">herramientas de IA, automatizaciones, bases de datos y chatbots personalizados</span>.',
           s2Title: "Redacción, edición de estilo y ortotipográfica",
           s2Audience: "Para blogs, marcas, editoriales, medios y ONGs.",
-          s2Desc: "Artículos periodísticos, redacción académica, copywriting, UX writing y edición cuidadosa de textos.",
+          s2Desc: 'Artículos periodísticos, redacción académica, <span class="key-idea">copywriting, UX writing y edición cuidadosa de textos</span>.',
           s3Title: "Marketing de contenidos",
           s3Audience: "Para empresas, marcas personales y ONGs.",
-          s3Desc: "Estrategias y contenidos personalizados para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.",
+          s3Desc: '<span class="key-idea">Estrategias y contenidos personalizados</span> para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.',
           s4Title: "Optimización SEO, GEO y AEO",
           s4Audience: "Para marcas, proyectos, sitios web, medios, empresas y ONGs.",
-          s4Desc: "Visibilidad en buscadores y respuestas de IA mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.",
+          s4Desc: '<span class="key-idea">Visibilidad en buscadores y respuestas de IA</span> mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.',
           s5Title: "Elaboración y asesoría en políticas DEIA",
           s5Audience: "Para RR. HH., organizaciones amplias o internacionales, empresas y ONGs.",
-          s5Desc: "Diseño, redacción y asesoría para crear o fortalecer áreas DEIA bajo marcos y buenas prácticas internacionales.",
+          s5Desc: '<span class="key-idea">Diseño, redacción y asesoría para crear o fortalecer áreas DEIA</span> bajo marcos y buenas prácticas internacionales.',
           s6Title: "Diseño",
           s6Audience: "Para personas, marcas, proyectos digitales, medios, empresas y ONGs.",
-          s6Desc: "Diseño UI/UX, diseño web responsive, edición de video para plataformas digitales, identidad visual y recursos accesibles.",
+          s6Desc: '<span class="key-idea">Diseño UI/UX, diseño web responsive, edición de video</span> para plataformas digitales, identidad visual y recursos accesibles.',
           viewDetail: "Ver detalle",
           askTelegram: "Pedir por Telegram",
           footerCopy: "Neuroworkers · gaby-lingtech — Accesibilidad, claridad y diseño funcional."
@@ -589,26 +605,26 @@
           toggleHighlight: "Highlight ideas",
           fontLabel: "Font:",
           heroTitle: "Services Catalog",
-          heroP1: "Six clear, accessible solutions for individuals, teams, brands, companies, and NGOs.",
-          heroP2: "Select a service to view details or message me directly on Telegram to get started.",
+          heroP1: '<span class="key-idea">Six clear, accessible solutions</span> for individuals, teams, brands, companies, and NGOs.',
+          heroP2: 'Select a service to view details or <span class="key-idea">message me directly on Telegram</span> to get started.',
           s1Title: "Boosting Autonomy in Daily Life and Workflows with AI",
           s1Audience: "For individuals, teams, companies, and NGOs.",
-          s1Desc: "Task and routine organization, AI tools, automations, databases, and custom chatbots.",
+          s1Desc: 'Task and routine organization, <span class="key-idea">AI tools, automations, databases, and custom chatbots</span>.',
           s2Title: "Writing, Style Editing, and Ortotypography",
           s2Audience: "For blogs, brands, publishers, media, and NGOs.",
-          s2Desc: "Journalistic articles, academic writing, copywriting, UX writing, and careful text editing.",
+          s2Desc: 'Journalistic articles, academic writing, <span class="key-idea">copywriting, UX writing, and careful text editing</span>.',
           s3Title: "Content Marketing",
           s3Audience: "For companies, personal brands, and NGOs.",
-          s3Desc: "Tailored strategies and content to build loyalty, create social impact, and implement solutions across web, social, and mobile.",
+          s3Desc: '<span class="key-idea">Tailored strategies and content</span> to build loyalty, create social impact, and implement solutions across web, social, and mobile.',
           s4Title: "SEO, GEO, and AEO Optimization",
           s4Audience: "For brands, projects, websites, media, companies, and NGOs.",
-          s4Desc: "Visibility in search engines and AI answers through keywords, metadata, indexing structure, alt text, and inclusive content.",
+          s4Desc: '<span class="key-idea">Visibility in search engines and AI answers</span> through keywords, metadata, indexing structure, alt text, and inclusive content.',
           s5Title: "DEIA Policy Design and Advisory",
           s5Audience: "For HR teams, large or international organizations, companies, and NGOs.",
-          s5Desc: "Design, writing, and advisory to build or strengthen DEIA initiatives under international frameworks and best practices.",
+          s5Desc: '<span class="key-idea">Design, writing, and advisory to build or strengthen DEIA initiatives</span> under international frameworks and best practices.',
           s6Title: "Design",
           s6Audience: "For individuals, brands, digital projects, media, companies, and NGOs.",
-          s6Desc: "UI/UX design, responsive web design, video editing for digital platforms, visual identity, and accessible resources.",
+          s6Desc: '<span class="key-idea">UI/UX design, responsive web design, video editing</span> for digital platforms, visual identity, and accessible resources.',
           viewDetail: "View details",
           askTelegram: "Request on Telegram",
           footerCopy: "Neuroworkers · gaby-lingtech — Accessibility, clarity, and functional design."
@@ -624,7 +640,683 @@
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
           if (i18n[lang] && i18n[lang][key]) {
-            el.textContent = i18n[lang][key];
+            el.innerHTML = i18n[lang][key];
+          }
+        });
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", nextTheme);
+        themeBtn.setAttribute("aria-pressed", String(!isDark));
+      });
+
+      easyBtn.addEventListener("click", () => {
+        const isEasy = root.getAttribute("data-easy-reading") === "true";
+        root.setAttribute("data-easy-reading", String(!isEasy));
+        easyBtn.setAttribute("aria-pressed", String(!isEasy));
+      });
+
+      highlightBtn.addEventListener("click", () => {
+        const isHighlighted = root.getAttribute("data-highlight-ideas") === "true";
+        root.setAttribute("data-highlight-ideas", String(!isHighlighted));
+        highlightBtn.setAttribute("aria-pressed", String(!isHighlighted));
+      });
+
+      fontSelect.addEventListener("change", (e) => {
+        root.style.setProperty("--font-active", e.target.value);
+      });
+
+      langBtn.addEventListener("click", () => {
+        applyLang(currentLang === "es" ? "en" : "es");
+      });
+    })();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es" data-theme="light" data-easy-reading="false" data-highlight-ideas="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios y Catálogo | Neuroworkers — gaby-lingtech</title>
+  <meta name="description" content="Catálogo de 6 servicios accesibles en IA y automatización, redacción y edición, marketing de contenidos, SEO/GEO/AEO, políticas DEIA y diseño UI/UX y video." />
+  <link rel="canonical" href="https://gaby-lingtech.github.io/servicios/" />
+
+  <!-- Tipografías accesibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Datos estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Catálogo de Servicios — Neuroworkers",
+    "url": "https://gaby-lingtech.github.io/servicios/",
+    "inLanguage": ["es", "en"]
+  }
+  </script>
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-page: #FFF8EB;
+      --bg-surface: #FFF8EB;
+      --bg-soft: #F5D7A1;
+      --bg-card: #FFF8EB;
+      --bg-muted: #F5D7A1;
+      --color-primary: #7A004B;
+      --color-secondary: #1D39A8;
+      --color-ink: #1A1A1A;
+      --border-color: #1A1A1A;
+      --shadow-solid: 4px 4px 0 #1A1A1A;
+      --shadow-btn: 3px 3px 0 #1A1A1A;
+
+      --svg-surface: #FFF8EB;
+      --svg-soft: #F5D7A1;
+      --svg-primary: #7A004B;
+      --svg-secondary: #1D39A8;
+      --svg-stroke: #1A1A1A;
+
+      --highlight-bg: #F5D7A1;
+      --highlight-ink: #1A1A1A;
+
+      --font-active: "Lexend", "Atkinson Hyperlegible", "Open Sans", "Verdana", "Arial", sans-serif;
+      --line-height-base: 1.65;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #141414;
+      --bg-surface: #1F1F1F;
+      --bg-soft: #2A2A2A;
+      --bg-card: #1F1F1F;
+      --bg-muted: #2A2A2A;
+      --color-primary: #FF66B2;
+      --color-secondary: #8CA8FF;
+      --color-ink: #FFF8EB;
+      --border-color: #FF66B2;
+      --shadow-solid: 4px 4px 0 #FF66B2;
+      --shadow-btn: 3px 3px 0 #8CA8FF;
+
+      --svg-surface: #1F1F1F;
+      --svg-soft: #2A2A2A;
+      --svg-primary: #FF66B2;
+      --svg-secondary: #8CA8FF;
+      --svg-stroke: #FFF8EB;
+
+      --highlight-bg: #7A004B;
+      --highlight-ink: #FFF8EB;
+
+      --line-height-base: 1.65;
+    }
+
+    [data-easy-reading="true"] {
+      --line-height-base: 1.95;
+    }
+
+    /* Resaltador de ideas (mismo criterio que la web principal) */
+    mark {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    [data-highlight-ideas="true"] .key-idea,
+    [data-highlight-ideas="true"] mark {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-ink);
+      padding: 2px 5px;
+      font-weight: 700;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--color-ink);
+      font-family: var(--font-active);
+      font-size: 1.05rem;
+      line-height: var(--line-height-base);
+      text-align: left;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-secondary);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--color-primary);
+      color: #FFF8EB;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    header.site-header {
+      background: var(--bg-surface);
+      border-bottom: 3px solid var(--border-color);
+      padding: 1.25rem 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-link {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      border: 2px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--color-ink);
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--color-primary);
+      color: #FFF8EB;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .toolbar label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .toolbar select,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .toolbar button[aria-pressed="true"] {
+      background: var(--color-secondary);
+      color: #FFF8EB;
+    }
+
+    main {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .hero {
+      background: var(--bg-soft);
+      border: 3px solid var(--border-color);
+      box-shadow: var(--shadow-solid);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.25;
+      color: var(--color-primary);
+    }
+
+    .hero p {
+      margin: 0 0 0.75rem;
+      max-width: 68ch;
+    }
+
+    .hero p:last-child {
+      margin-bottom: 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 3px solid var(--border-color);
+      box-shadow: var(--shadow-solid);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .card-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .service-card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: var(--color-primary);
+    }
+
+    .service-card p {
+      margin: 0 0 0.6rem;
+    }
+
+    .service-audience {
+      font-size: 0.95rem;
+      color: var(--color-secondary);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-btn);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #FFF8EB;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--color-ink);
+    }
+
+    footer.site-footer {
+      border-top: 3px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 2rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--color-secondary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal" data-i18n="skip">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand-link" href="../index.html">Neuroworkers · gaby-lingtech</a>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a class="nav-btn" href="../index.html" data-i18n="navHome">Inicio</a>
+          <a class="nav-btn" href="./index.html" aria-current="page" data-i18n="navServices">Servicios</a>
+          <a class="nav-btn" href="../blog/index.html" data-i18n="navBlog">Blog</a>
+        </nav>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Ajustes de lectura y tema">
+        <button type="button" id="themeToggle" aria-pressed="false" data-i18n="toggleTheme">Modo oscuro</button>
+        <button type="button" id="easyReadingToggle" aria-pressed="false" data-i18n="toggleEasy">Lectura Fácil</button>
+        <button type="button" id="highlightIdeasToggle" aria-pressed="false" data-i18n="toggleHighlight">Resaltar ideas</button>
+        <label for="fontSelect" data-i18n="fontLabel">Tipografía:</label>
+        <select id="fontSelect">
+          <option value='"Lexend", "Atkinson Hyperlegible", sans-serif'>Lexend</option>
+          <option value='"Atkinson Hyperlegible", "Lexend", sans-serif'>Atkinson Hyperlegible</option>
+          <option value='"Open Sans", sans-serif'>Open Sans</option>
+          <option value='"Verdana", sans-serif'>Verdana</option>
+          <option value='"Arial", sans-serif'>Arial</option>
+        </select>
+        <button type="button" id="langToggle" aria-pressed="false">EN / ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero" aria-labelledby="titulo-catalogo">
+      <h1 id="titulo-catalogo" data-i18n="heroTitle">Catálogo de Servicios</h1>
+      <p data-i18n="heroP1"><span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.</p>
+      <p data-i18n="heroP2">Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.</p>
+    </section>
+
+    <section aria-label="Listado de 6 servicios">
+      <div class="services-grid">
+        <!-- 1. IA y Automatización -->
+        <article class="service-card">
+          <div>
+            <div class="card-icon">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="8" y="12" width="22" height="22" rx="4" fill="var(--svg-soft, #F5D7A1)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <rect x="42" y="38" width="22" height="22" rx="4" fill="var(--svg-primary, #7A004B)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <path d="M30 23H45V38" stroke="var(--svg-secondary, #1D39A8)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M39 32L45 38L51 32" stroke="var(--svg-secondary, #1D39A8)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 44L22.5 50.5L29 53L22.5 55.5L20 62L17.5 55.5L11 53L17.5 50.5L20 44Z" fill="var(--svg-secondary, #1D39A8)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 data-i18n="s1Title">Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA</h2>
+            <p class="service-audience" data-i18n="s1Audience">Para personas, equipos, empresas y ONGs.</p>
+            <p data-i18n="s1Desc">Organización de tareas y rutinas, <span class="key-idea">herramientas de IA, automatizaciones, bases de datos y chatbots personalizados</span>.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./ia-automatizacion.html" data-i18n="viewDetail">Ver detalle</a>
+            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%201%3A%20Potenciaci%C3%B3n%20de%20la%20autonom%C3%ADa%20en%20la%20vida%20diaria%20y%20el%20flujo%20de%20trabajo%20con%20IA." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+          </div>
+        </article>
+
+        <!-- 2. Redacción y Edición -->
+        <article class="service-card">
+          <div>
+            <div class="card-icon">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="12" y="10" width="38" height="52" rx="4" fill="var(--svg-surface, #FFF8EB)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <line x1="20" y1="22" x2="40" y2="22" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="20" y1="32" x2="42" y2="32" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linecap="round"/>
+                <line x1="20" y1="42" x2="34" y2="42" stroke="var(--svg-secondary, #1D39A8)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M40 48L56 32L63 39L47 55L37 58L40 48Z" fill="var(--svg-primary, #7A004B)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 data-i18n="s2Title">Redacción, edición de estilo y ortotipográfica</h2>
+            <p class="service-audience" data-i18n="s2Audience">Para blogs, marcas, editoriales, medios y ONGs.</p>
+            <p data-i18n="s2Desc">Artículos periodísticos, redacción académica, <span class="key-idea">copywriting, UX writing y edición cuidadosa de textos</span>.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./redaccion-edicion.html" data-i18n="viewDetail">Ver detalle</a>
+            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%202%3A%20Redacci%C3%B3n%2C%20edici%C3%B3n%20de%20estilo%20y%20ortotipogr%C3%A1fica." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+          </div>
+        </article>
+
+        <!-- 3. Marketing de Contenidos -->
+        <article class="service-card">
+          <div>
+            <div class="card-icon">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="10" y="12" width="52" height="48" rx="5" fill="var(--svg-soft, #F5D7A1)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <path d="M20 32H28L42 22V50L28 40H20V32Z" fill="var(--svg-primary, #7A004B)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M48 28C51 31 51 41 48 44" stroke="var(--svg-secondary, #1D39A8)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M53 23C58 29 58 43 53 49" stroke="var(--svg-secondary, #1D39A8)" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 data-i18n="s3Title">Marketing de contenidos</h2>
+            <p class="service-audience" data-i18n="s3Audience">Para empresas, marcas personales y ONGs.</p>
+            <p data-i18n="s3Desc"><span class="key-idea">Estrategias y contenidos personalizados</span> para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./marketing-contenidos.html" data-i18n="viewDetail">Ver detalle</a>
+            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%203%3A%20Marketing%20de%20contenidos." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+          </div>
+        </article>
+
+        <!-- 4. Optimización SEO, GEO y AEO -->
+        <article class="service-card">
+          <div>
+            <div class="card-icon">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="32" cy="32" r="20" fill="var(--svg-surface, #FFF8EB)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <line x1="47" y1="47" x2="61" y2="61" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M32 20L35.2 28.8L44 32L35.2 35.2L32 44L28.8 35.2L20 32L28.8 28.8L32 20Z" fill="var(--svg-secondary, #1D39A8)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="32" cy="32" r="3" fill="var(--svg-primary, #7A004B)"/>
+              </svg>
+            </div>
+            <h2 data-i18n="s4Title">Optimización SEO, GEO y AEO</h2>
+            <p class="service-audience" data-i18n="s4Audience">Para marcas, proyectos, sitios web, medios, empresas y ONGs.</p>
+            <p data-i18n="s4Desc"><span class="key-idea">Visibilidad en buscadores y respuestas de IA</span> mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./seo-geo-aeo.html" data-i18n="viewDetail">Ver detalle</a>
+            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%204%3A%20Optimizaci%C3%B3n%20SEO%2C%20GEO%20y%20AEO." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+          </div>
+        </article>
+
+        <!-- 5. Elaboración y asesoría en políticas DEIA -->
+        <article class="service-card">
+          <div>
+            <div class="card-icon">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="24" r="6" fill="var(--svg-secondary, #1D39A8)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <path d="M11 48C11 41 15 36 20 36C25 36 29 41 29 48H11Z" fill="var(--svg-secondary, #1D39A8)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="52" cy="24" r="6" fill="var(--svg-soft, #F5D7A1)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <path d="M43 48C43 41 47 36 52 36C57 36 61 41 61 48H43Z" fill="var(--svg-soft, #F5D7A1)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="36" cy="20" r="7" fill="var(--svg-primary, #7A004B)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <path d="M25 52C25 43.5 29.5 38 36 38C42.5 38 47 43.5 47 52H25Z" fill="var(--svg-primary, #7A004B)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 data-i18n="s5Title">Elaboración y asesoría en políticas DEIA</h2>
+            <p class="service-audience" data-i18n="s5Audience">Para RR. HH., organizaciones amplias o internacionales, empresas y ONGs.</p>
+            <p data-i18n="s5Desc"><span class="key-idea">Diseño, redacción y asesoría para crear o fortalecer áreas DEIA</span> bajo marcos y buenas prácticas internacionales.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./politicas-deia.html" data-i18n="viewDetail">Ver detalle</a>
+            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%205%3A%20Elaboraci%C3%B3n%20y%20asesor%C3%ADa%20en%20pol%C3%ADticas%20DEIA." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+          </div>
+        </article>
+
+        <!-- 6. Diseño -->
+        <article class="service-card">
+          <div>
+            <div class="card-icon">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="10" y="12" width="52" height="48" rx="4" fill="var(--svg-surface, #FFF8EB)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <rect x="10" y="12" width="52" height="12" rx="4" fill="var(--svg-soft, #F5D7A1)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3"/>
+                <circle cx="17" cy="18" r="2" fill="var(--svg-stroke, #1A1A1A)"/>
+                <circle cx="23" cy="18" r="2" fill="var(--svg-stroke, #1A1A1A)"/>
+                <rect x="16" y="30" width="14" height="24" rx="2" fill="var(--svg-secondary, #1D39A8)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="2.5"/>
+                <path d="M38 33L54 42L38 51V33Z" fill="var(--svg-primary, #7A004B)" stroke="var(--svg-stroke, #1A1A1A)" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 data-i18n="s6Title">Diseño</h2>
+            <p class="service-audience" data-i18n="s6Audience">Para personas, marcas, proyectos digitales, medios, empresas y ONGs.</p>
+            <p data-i18n="s6Desc"><span class="key-idea">Diseño UI/UX, diseño web responsive, edición de video</span> para plataformas digitales, identidad visual y recursos accesibles.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./diseno.html" data-i18n="viewDetail">Ver detalle</a>
+            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerCopy">Neuroworkers · gaby-lingtech — Accesibilidad, claridad y diseño funcional.</p>
+      <div class="footer-links">
+        <a href="../index.html" data-i18n="navHome">Inicio</a>
+        <a href="../blog/index.html" data-i18n="navBlog">Blog</a>
+        <a href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+      const easyBtn = document.getElementById("easyReadingToggle");
+      const highlightBtn = document.getElementById("highlightIdeasToggle");
+      const fontSelect = document.getElementById("fontSelect");
+      const langBtn = document.getElementById("langToggle");
+
+      const i18n = {
+        es: {
+          skip: "Saltar al contenido principal",
+          navHome: "Inicio",
+          navServices: "Servicios",
+          navBlog: "Blog",
+          toggleTheme: "Modo oscuro",
+          toggleEasy: "Lectura Fácil",
+          toggleHighlight: "Resaltar ideas",
+          fontLabel: "Tipografía:",
+          heroTitle: "Catálogo de Servicios",
+          heroP1: '<span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.',
+          heroP2: 'Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.',
+          s1Title: "Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA",
+          s1Audience: "Para personas, equipos, empresas y ONGs.",
+          s1Desc: 'Organización de tareas y rutinas, <span class="key-idea">herramientas de IA, automatizaciones, bases de datos y chatbots personalizados</span>.',
+          s2Title: "Redacción, edición de estilo y ortotipográfica",
+          s2Audience: "Para blogs, marcas, editoriales, medios y ONGs.",
+          s2Desc: 'Artículos periodísticos, redacción académica, <span class="key-idea">copywriting, UX writing y edición cuidadosa de textos</span>.',
+          s3Title: "Marketing de contenidos",
+          s3Audience: "Para empresas, marcas personales y ONGs.",
+          s3Desc: '<span class="key-idea">Estrategias y contenidos personalizados</span> para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.',
+          s4Title: "Optimización SEO, GEO y AEO",
+          s4Audience: "Para marcas, proyectos, sitios web, medios, empresas y ONGs.",
+          s4Desc: '<span class="key-idea">Visibilidad en buscadores y respuestas de IA</span> mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.',
+          s5Title: "Elaboración y asesoría en políticas DEIA",
+          s5Audience: "Para RR. HH., organizaciones amplias o internacionales, empresas y ONGs.",
+          s5Desc: '<span class="key-idea">Diseño, redacción y asesoría para crear o fortalecer áreas DEIA</span> bajo marcos y buenas prácticas internacionales.',
+          s6Title: "Diseño",
+          s6Audience: "Para personas, marcas, proyectos digitales, medios, empresas y ONGs.",
+          s6Desc: '<span class="key-idea">Diseño UI/UX, diseño web responsive, edición de video</span> para plataformas digitales, identidad visual y recursos accesibles.',
+          viewDetail: "Ver detalle",
+          askTelegram: "Pedir por Telegram",
+          footerCopy: "Neuroworkers · gaby-lingtech — Accesibilidad, claridad y diseño funcional."
+        },
+        en: {
+          skip: "Skip to main content",
+          navHome: "Home",
+          navServices: "Services",
+          navBlog: "Blog",
+          toggleTheme: "Dark mode",
+          toggleEasy: "Easy Reading",
+          toggleHighlight: "Highlight ideas",
+          fontLabel: "Font:",
+          heroTitle: "Services Catalog",
+          heroP1: '<span class="key-idea">Six clear, accessible solutions</span> for individuals, teams, brands, companies, and NGOs.',
+          heroP2: 'Select a service to view details or <span class="key-idea">message me directly on Telegram</span> to get started.',
+          s1Title: "Boosting Autonomy in Daily Life and Workflows with AI",
+          s1Audience: "For individuals, teams, companies, and NGOs.",
+          s1Desc: 'Task and routine organization, <span class="key-idea">AI tools, automations, databases, and custom chatbots</span>.',
+          s2Title: "Writing, Style Editing, and Ortotypography",
+          s2Audience: "For blogs, brands, publishers, media, and NGOs.",
+          s2Desc: 'Journalistic articles, academic writing, <span class="key-idea">copywriting, UX writing, and careful text editing</span>.',
+          s3Title: "Content Marketing",
+          s3Audience: "For companies, personal brands, and NGOs.",
+          s3Desc: '<span class="key-idea">Tailored strategies and content</span> to build loyalty, create social impact, and implement solutions across web, social, and mobile.',
+          s4Title: "SEO, GEO, and AEO Optimization",
+          s4Audience: "For brands, projects, websites, media, companies, and NGOs.",
+          s4Desc: '<span class="key-idea">Visibility in search engines and AI answers</span> through keywords, metadata, indexing structure, alt text, and inclusive content.',
+          s5Title: "DEIA Policy Design and Advisory",
+          s5Audience: "For HR teams, large or international organizations, companies, and NGOs.",
+          s5Desc: '<span class="key-idea">Design, writing, and advisory to build or strengthen DEIA initiatives</span> under international frameworks and best practices.',
+          s6Title: "Design",
+          s6Audience: "For individuals, brands, digital projects, media, companies, and NGOs.",
+          s6Desc: '<span class="key-idea">UI/UX design, responsive web design, video editing</span> for digital platforms, visual identity, and accessible resources.',
+          viewDetail: "View details",
+          askTelegram: "Request on Telegram",
+          footerCopy: "Neuroworkers · gaby-lingtech — Accessibility, clarity, and functional design."
+        }
+      };
+
+      let currentLang = "es";
+
+      function applyLang(lang) {
+        currentLang = lang;
+        root.setAttribute("lang", lang);
+        langBtn.setAttribute("aria-pressed", String(lang === "en"));
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[lang] && i18n[lang][key]) {
+            el.innerHTML = i18n[lang][key];
           }
         });
       }
