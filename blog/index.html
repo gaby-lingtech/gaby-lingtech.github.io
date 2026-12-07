@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-easy-reading="false" data-highlight-ideas="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Neuroworkers — gaby-lingtech</title>
+  <meta name="description" content="Artículos, guías y reflexiones sobre accesibilidad, IA aplicada, comunicación inclusiva, SEO/GEO/AEO, trabajo remoto y diseño funcional." />
+  <meta name="keywords" content="blog, freelancer, digital nomads, remote work, AI workflows, accessible design, inclusive communication, SEO, GEO, AEO, generative search" />
+  <link rel="canonical" href="https://gaby-lingtech.github.io/blog/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog | Neuroworkers — gaby-lingtech" />
+  <meta property="og:description" content="Artículos y recursos accesibles sobre IA, diseño, comunicación inclusiva, SEO/GEO/AEO y autonomía digital." />
+  <meta property="og:url" content="https://gaby-lingtech.github.io/blog/" />
+
+  <!-- Tipografías accesibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Datos estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Blog — Neuroworkers · gaby-lingtech",
+    "url": "https://gaby-lingtech.github.io/blog/",
+    "inLanguage": ["es", "en"]
+  }
+  </script>
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-page: #FFF8EB;
+      --bg-surface: #FFF8EB;
+      --bg-soft: #F5D7A1;
+      --bg-card: #FFF8EB;
+      --bg-muted: #F5D7A1;
+      --color-primary: #7A004B;
+      --color-secondary: #1D39A8;
+      --color-ink: #1A1A1A;
+      --border-color: #1A1A1A;
+      --shadow-solid: 4px 4px 0 #1A1A1A;
+      --shadow-btn: 3px 3px 0 #1A1A1A;
+
+      --highlight-bg: #F5D7A1;
+      --highlight-ink: #1A1A1A;
+
+      --font-active: "Lexend", "Atkinson Hyperlegible", "Open Sans", "Verdana", "Arial", sans-serif;
+      --line-height-base: 1.65;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #141414;
+      --bg-surface: #1F1F1F;
+      --bg-soft: #2A2A2A;
+      --bg-card: #1F1F1F;
+      --bg-muted: #2A2A2A;
+      --color-primary: #FF66B2;
+      --color-secondary: #8CA8FF;
+      --color-ink: #FFF8EB;
+      --border-color: #FF66B2;
+      --shadow-solid: 4px 4px 0 #FF66B2;
+      --shadow-btn: 3px 3px 0 #8CA8FF;
+
+      --highlight-bg: #7A004B;
+      --highlight-ink: #FFF8EB;
+
+      --line-height-base: 1.65;
+    }
+
+    [data-easy-reading="true"] {
+      --line-height-base: 1.95;
+    }
+
+    mark {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    [data-highlight-ideas="true"] .key-idea,
+    [data-highlight-ideas="true"] mark {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-ink);
+      padding: 2px 5px;
+      font-weight: 700;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--color-ink);
+      font-family: var(--font-active);
+      font-size: 1.05rem;
+      line-height: var(--line-height-base);
+      text-align: left;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-secondary);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--color-primary);
+      color: #FFF8EB;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    header.site-header {
+      background: var(--bg-surface);
+      border-bottom: 3px solid var(--border-color);
+      padding: 1.25rem 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-link {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      border: 2px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--color-ink);
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--color-primary);
+      color: #FFF8EB;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .toolbar label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .toolbar select,
+    .toolbar button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .toolbar button[aria-pressed="true"] {
+      background: var(--color-secondary);
+      color: #FFF8EB;
+    }
+
+    main {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .hero {
+      background: var(--bg-soft);
+      border: 3px solid var(--border-color);
+      box-shadow: var(--shadow-solid);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.25;
+      color: var(--color-primary);
+    }
+
+    .hero p {
+      margin: 0 0 0.75rem;
+      max-width: 68ch;
+    }
+
+    .hero p:last-child {
+      margin-bottom: 0;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 3px solid var(--border-color);
+      box-shadow: var(--shadow-solid);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .post-meta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin: 0;
+    }
+
+    .post-card h2 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: var(--color-primary);
+    }
+
+    .post-card p {
+      margin: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-btn);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #FFF8EB;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--color-ink);
+    }
+
+    .cta-box {
+      background: var(--bg-soft);
+      border: 3px solid var(--border-color);
+      box-shadow: var(--shadow-solid);
+      padding: 1.75rem;
+    }
+
+    .cta-box h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      color: var(--color-primary);
+    }
+
+    .cta-box p {
+      margin: 0 0 1rem;
+      max-width: 68ch;
+    }
+
+    footer.site-footer {
+      border-top: 3px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 2rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--color-secondary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal" data-i18n="skip">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand-link" href="../index.html">Neuroworkers · gaby-lingtech</a>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a class="nav-btn" href="../index.html" data-i18n="navHome">Inicio</a>
+          <a class="nav-btn" href="../servicios/index.html" data-i18n="navServices">Servicios</a>
+          <a class="nav-btn" href="./index.html" aria-current="page" data-i18n="navBlog">Blog</a>
+        </nav>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Ajustes de lectura y tema">
+        <button type="button" id="themeToggle" aria-pressed="false" data-i18n="toggleTheme">Modo oscuro</button>
+        <button type="button" id="easyReadingToggle" aria-pressed="false" data-i18n="toggleEasy">Lectura Fácil</button>
+        <button type="button" id="highlightIdeasToggle" aria-pressed="false" data-i18n="toggleHighlight">Resaltar ideas</button>
+        <label for="fontSelect" data-i18n="fontLabel">Tipografía:</label>
+        <select id="fontSelect">
+          <option value='"Lexend", "Atkinson Hyperlegible", sans-serif'>Lexend</option>
+          <option value='"Atkinson Hyperlegible", "Lexend", sans-serif'>Atkinson Hyperlegible</option>
+          <option value='"Open Sans", sans-serif'>Open Sans</option>
+          <option value='"Verdana", sans-serif'>Verdana</option>
+          <option value='"Arial", sans-serif'>Arial</option>
+        </select>
+        <button type="button" id="langToggle" aria-pressed="false">EN / ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero" aria-labelledby="titulo-blog">
+      <h1 id="titulo-blog" data-i18n="heroTitle">Blog de Neuroworkers</h1>
+      <p data-i18n="heroP1"><span class="key-idea">Notas prácticas, guías y reflexiones</span> sobre accesibilidad, IA aplicada, edición, diseño y trabajo digital.</p>
+      <p data-i18n="heroP2">Usa la barra superior para <span class="key-idea">ajustar tema, lectura o idioma</span> mientras exploras los contenidos.</p>
+    </section>
+
+    <section aria-label="Artículos y plantilla base">
+      <div class="posts-grid">
+        <article class="post-card">
+          <div>
+            <p class="post-meta" data-i18n="card1Meta">Base editorial · SEO / GEO / AEO</p>
+            <h2 data-i18n="card1Title">Plantilla base de artículo</h2>
+            <p data-i18n="card1Desc">Estructura lista para publicar nuevos artículos con <span class="key-idea">metadatos SEO, GEO y AEO editables</span>, JSON-LD, controles de lectura y cierre directo.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="./plantilla-articulo.html" data-i18n="openTemplate">Abrir plantilla</a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div>
+            <p class="post-meta" data-i18n="card2Meta">Próximas publicaciones · Freelancer &amp; AI</p>
+            <h2 data-i18n="card2Title">Flujos de trabajo accesibles y visibilidad</h2>
+            <p data-i18n="card2Desc">Espacio reservado para próximos artículos sobre <span class="key-idea">autonomía con IA, diseño inclusivo y posicionamiento en buscadores y respuestas de IA</span>.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="../servicios/index.html" data-i18n="viewServices">Ver servicios</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-box" aria-labelledby="titulo-cierre-blog">
+      <h2 id="titulo-cierre-blog" data-i18n="ctaTitle">¿Quieres aplicar estas soluciones a tu proyecto?</h2>
+      <p data-i18n="ctaDesc">Explora el <span class="key-idea">catálogo de servicios</span> o escríbeme directamente por Telegram para conversar sobre lo que necesitas.</p>
+      <div class="card-actions">
+        <a class="btn-primary" href="../servicios/index.html" data-i18n="viewServices">Ir a Servicios</a>
+        <a class="btn-secondary" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Escribir por Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerCopy">Neuroworkers · gaby-lingtech — Accesibilidad, claridad y diseño funcional.</p>
+      <div class="footer-links">
+        <a href="../index.html" data-i18n="navHome">Inicio</a>
+        <a href="../servicios/index.html" data-i18n="navServices">Servicios</a>
+        <a href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+      const easyBtn = document.getElementById("easyReadingToggle");
+      const highlightBtn = document.getElementById("highlightIdeasToggle");
+      const fontSelect = document.getElementById("fontSelect");
+      const langBtn = document.getElementById("langToggle");
+
+      const i18n = {
+        es: {
+          skip: "Saltar al contenido principal",
+          navHome: "Inicio",
+          navServices: "Servicios",
+          navBlog: "Blog",
+          toggleTheme: "Modo oscuro",
+          toggleEasy: "Lectura Fácil",
+          toggleHighlight: "Resaltar ideas",
+          fontLabel: "Tipografía:",
+          heroTitle: "Blog de Neuroworkers",
+          heroP1: '<span class="key-idea">Notas prácticas, guías y reflexiones</span> sobre accesibilidad, IA aplicada, edición, diseño y trabajo digital.',
+          heroP2: 'Usa la barra superior para <span class="key-idea">ajustar tema, lectura o idioma</span> mientras exploras los contenidos.',
+          card1Meta: "Base editorial · SEO / GEO / AEO",
+          card1Title: "Plantilla base de artículo",
+          card1Desc: 'Estructura lista para publicar nuevos artículos con <span class="key-idea">metadatos SEO, GEO y AEO editables</span>, JSON-LD, controles de lectura y cierre directo.',
+          openTemplate: "Abrir plantilla",
+          card2Meta: "Próximas publicaciones · Freelancer & AI",
+          card2Title: "Flujos de trabajo accesibles y visibilidad",
+          card2Desc: 'Espacio reservado para próximos artículos sobre <span class="key-idea">autonomía con IA, diseño inclusivo y posicionamiento en buscadores y respuestas de IA</span>.',
+          viewServices: "Ver servicios",
+          ctaTitle: "¿Quieres aplicar estas soluciones a tu proyecto?",
+          ctaDesc: 'Explora el <span class="key-idea">catálogo de servicios</span> o escríbeme directamente por Telegram para conversar sobre lo que necesitas.',
+          askTelegram: "Escribir por Telegram",
+          footerCopy: "Neuroworkers · gaby-lingtech — Accesibilidad, claridad y diseño funcional."
+        },
+        en: {
+          skip: "Skip to main content",
+          navHome: "Home",
+          navServices: "Services",
+          navBlog: "Blog",
+          toggleTheme: "Dark mode",
+          toggleEasy: "Easy Reading",
+          toggleHighlight: "Highlight ideas",
+          fontLabel: "Font:",
+          heroTitle: "Neuroworkers Blog",
+          heroP1: '<span class="key-idea">Practical notes, guides, and reflections</span> on accessibility, applied AI, editing, design, and digital work.',
+          heroP2: 'Use the top bar to <span class="key-idea">adjust theme, reading comfort, or language</span> while browsing.',
+          card1Meta: "Editorial base · SEO / GEO / AEO",
+          card1Title: "Article base template",
+          card1Desc: 'Ready-to-use structure for new posts with <span class="key-idea">editable SEO, GEO, and AEO metadata</span>, JSON-LD, reading controls, and direct CTA.',
+          openTemplate: "Open template",
+          card2Meta: "Upcoming posts · Freelancer & AI",
+          card2Title: "Accessible workflows and visibility",
+          card2Desc: 'Space reserved for upcoming posts on <span class="key-idea">autonomy with AI, inclusive design, and visibility in search and AI answers</span>.',
+          viewServices: "View services",
+          ctaTitle: "Want to apply these solutions to your project?",
+          ctaDesc: 'Explore the <span class="key-idea">services catalog</span> or message me directly on Telegram to discuss what you need.',
+          askTelegram: "Message on Telegram",
+          footerCopy: "Neuroworkers · gaby-lingtech — Accessibility, clarity, and functional design."
+        }
+      };
+
+      let currentLang = "es";
+
+      function applyLang(lang) {
+        currentLang = lang;
+        root.setAttribute("lang", lang);
+        langBtn.setAttribute("aria-pressed", String(lang === "en"));
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[lang] && i18n[lang][key]) {
+            el.innerHTML = i18n[lang][key];
+          }
+        });
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", nextTheme);
+        themeBtn.setAttribute("aria-pressed", String(!isDark));
+      });
+
+      easyBtn.addEventListener("click", () => {
+        const isEasy = root.getAttribute("data-easy-reading") === "true";
+        root.setAttribute("data-easy-reading", String(!isEasy));
+        easyBtn.setAttribute("aria-pressed", String(!isEasy));
+      });
+
+      highlightBtn.addEventListener("click", () => {
+        const isHighlighted = root.getAttribute("data-highlight-ideas") === "true";
+        root.setAttribute("data-highlight-ideas", String(!isHighlighted));
+        highlightBtn.setAttribute("aria-pressed", String(!isHighlighted));
+      });
+
+      fontSelect.addEventListener("change", (e) => {
+        root.style.setProperty("--font-active", e.target.value);
+      });
+
+      langBtn.addEventListener("click", () => {
+        applyLang(currentLang === "es" ? "en" : "es");
+      });
+    })();
+  </script>
+</body>
+</html>
