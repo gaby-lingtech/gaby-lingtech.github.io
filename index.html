@@ -1441,7 +1441,7 @@ var copyMap = {
     blogBtnLabel: 'Blog (próximamente)',
     modalServTitle: 'Productos y servicios',
     modalServDesc: 'Estoy aquí para ofrecerte y asesorarte en la adquisición de todos los productos y servicios digitales que necesites.',
-    catalogBtnLabel: 'Catálogo (próximamente)',
+    catalogBtnLabel: 'Catálogo',
     advisoryBtnLabel: 'Asesoría (Telegram)',
     accSocSummaryLabel: 'Contacto directo y correo electrónico',
     revealEmailLabel: 'Ver correo electrónico',
@@ -1534,7 +1534,7 @@ var copyMap = {
     blogBtnLabel: 'Blog (coming soon)',
     modalServTitle: 'Products & services',
     modalServDesc: "I'm here to offer guidance and help you get the digital products and services you need.",
-    catalogBtnLabel: 'Catalog (coming soon)',
+    catalogBtnLabel: 'Catalog',
     advisoryBtnLabel: 'Advisory (Telegram)',
     accSocSummaryLabel: 'Direct contact & email address',
     revealEmailLabel: 'Show email address',
@@ -1687,13 +1687,6 @@ document.getElementById('blogBtn').addEventListener('click', function() {
   var msg = currentLang === 'es'
     ? 'El blog estará disponible próximamente.'
     : 'The blog will be available soon.';
-  alert(msg);
-});
-
-document.getElementById('catalogBtn').addEventListener('click', function() {
-  var msg = currentLang === 'es'
-    ? 'El catálogo estará disponible próximamente. Mientras tanto, puedes escribirme por Asesoría (Telegram).'
-    : 'The catalog will be available soon. Meanwhile, you can reach out via Advisory (Telegram).';
   alert(msg);
 });
 
