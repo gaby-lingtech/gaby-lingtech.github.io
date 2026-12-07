@@ -29,6 +29,7 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          model: gemini-2.5-flash
           prompt: |
             Lee el archivo GEMINI.md en la raíz del repositorio y cumple estrictamente el 100% de las reglas de identidad visual, accesibilidad, SEO y contenido.
             Realiza únicamente los cambios solicitados en el mensaje de forma modular y limpia, sin tocar archivos no relacionados.
