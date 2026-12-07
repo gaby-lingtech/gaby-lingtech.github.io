@@ -71,13 +71,14 @@
     }
 
     [data-easy-reading="true"] {
-      [data-highlight-ideas="true"] .hero p,
-[data-highlight-ideas="true"] .service-card h2 {
-  background-color: var(--bg-soft);
-  padding: 0.25rem 0.5rem;
-  border-left: 4px solid var(--color-primary);
-}
       --line-height-base: 1.95;
+    }
+
+    [data-highlight-ideas="true"] .hero p,
+    [data-highlight-ideas="true"] .service-card h2 {
+      background-color: var(--bg-soft);
+      padding: 0.25rem 0.5rem;
+      border-left: 4px solid var(--color-primary);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -539,6 +540,7 @@
       const root = document.documentElement;
       const themeBtn = document.getElementById("themeToggle");
       const easyBtn = document.getElementById("easyReadingToggle");
+      const highlightBtn = document.getElementById("highlightIdeasToggle");
       const fontSelect = document.getElementById("fontSelect");
       const langBtn = document.getElementById("langToggle");
 
@@ -550,7 +552,7 @@
           navBlog: "Blog",
           toggleTheme: "Modo oscuro",
           toggleEasy: "Lectura Fácil",
-          toggleHighlight: "Resaltar ideas"
+          toggleHighlight: "Resaltar ideas",
           fontLabel: "Tipografía:",
           heroTitle: "Catálogo de Servicios",
           heroP1: "Seis soluciones claras y accesibles para personas, equipos, marcas, empresas y ONGs.",
@@ -584,6 +586,7 @@
           navBlog: "Blog",
           toggleTheme: "Dark mode",
           toggleEasy: "Easy Reading",
+          toggleHighlight: "Highlight ideas",
           fontLabel: "Font:",
           heroTitle: "Services Catalog",
           heroP1: "Six clear, accessible solutions for individuals, teams, brands, companies, and NGOs.",
@@ -638,16 +641,17 @@
         root.setAttribute("data-easy-reading", String(!isEasy));
         easyBtn.setAttribute("aria-pressed", String(!isEasy));
       });
-const highlightBtn = document.getElementById("highlightIdeasToggle");
 
-highlightBtn.addEventListener("click", () => {
-  const isHighlighted = root.getAttribute("data-highlight-ideas") === "true";
-  root.setAttribute("data-highlight-ideas", String(!isHighlighted));
-  highlightBtn.setAttribute("aria-pressed", String(!isHighlighted));
-});
+      highlightBtn.addEventListener("click", () => {
+        const isHighlighted = root.getAttribute("data-highlight-ideas") === "true";
+        root.setAttribute("data-highlight-ideas", String(!isHighlighted));
+        highlightBtn.setAttribute("aria-pressed", String(!isHighlighted));
+      });
+
       fontSelect.addEventListener("change", (e) => {
         root.style.setProperty("--font-active", e.target.value);
       });
+
       langBtn.addEventListener("click", () => {
         applyLang(currentLang === "es" ? "en" : "es");
       });
