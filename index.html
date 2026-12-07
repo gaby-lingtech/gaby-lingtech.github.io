@@ -236,31 +236,6 @@
     color: #1A1A1A;
   }
 
-  .btn-disabled {
-    opacity: 0.95;
-    cursor: not-allowed;
-    background: #F5D7A1;
-    color: #1A1A1A;
-  }
-
-  .btn-disabled:hover {
-    transform: none;
-    background: #F5D7A1;
-    color: #1A1A1A;
-  }
-
-  body.dark-mode .btn-disabled {
-    background: #242424;
-    color: #D4CCC0;
-    border-color: #FF66B2;
-    box-shadow: 2px 2px 0 #FF66B2;
-  }
-
-  body.dark-mode .btn-disabled:hover {
-    background: #242424;
-    color: #D4CCC0;
-  }
-
   .plus-badge {
     display: inline-flex;
     align-items: center;
@@ -984,6 +959,7 @@
     <a href="#trabajo" id="nav3">03 · Trabajo y redes</a>
     <a href="#participacion" id="nav4">04 · Comentarios</a>
     <a href="#apoyo" id="nav5">05 · Apoyar</a>
+    <a href="./blog/index.html" id="nav6">06 · Blog</a>
   </nav>
 
   <header class="hero-banner">
@@ -1127,7 +1103,7 @@
         <article class="card card-compact">
           <div>
             <h3 id="w2Title">Redes sociales</h3>
-            <p id="w2Desc">Canales profesionales y próximos espacios abiertos.</p>
+            <p id="w2Desc">Canales profesionales, blog y espacios abiertos.</p>
           </div>
           <div class="links-row">
             <button type="button" class="btn btn-blue" id="openSocialsBtn" aria-haspopup="dialog" aria-controls="socialsModal">
@@ -1215,7 +1191,7 @@
           <button type="button" class="modal-close" id="closeSocialsBtn" aria-label="Cerrar ventana">X</button>
         </div>
         <div class="modal-body">
-          <p id="modalSocDesc">Canales profesionales y próximos espacios abiertos:</p>
+          <p id="modalSocDesc">Canales profesionales, blog y espacios abiertos:</p>
           <div class="links-row">
             <a href="https://www.linkedin.com/in/gabriela-castelli-romero-3745bb101" target="_blank" rel="noopener" class="btn">
               <svg class="brand-ico ico-royal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1227,13 +1203,13 @@
               <span>LinkedIn</span>
             </a>
 
-            <button type="button" class="btn btn-disabled" id="blogBtn" aria-disabled="true">
+            <a href="./blog/index.html" class="btn" id="blogLink">
               <svg class="brand-ico ico-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
               </svg>
-              <span id="blogBtnLabel">Blog (próximamente)</span>
-            </button>
+              <span id="blogBtnLabel">Blog</span>
+            </a>
           </div>
         </div>
       </dialog>
@@ -1382,6 +1358,7 @@ var copyMap = {
     nav3: '03 · Trabajo y redes',
     nav4: '04 · Comentarios',
     nav5: '05 · Apoyar',
+    nav6: '06 · Blog',
     heroKicker: 'PERFIL PROFESIONAL',
     heroRole: 'Periodista, editora de textos, redactora, locutora y creadora de contenido.',
     heroDesc: '<span class="key-idea">Creo textos claros, SEO, audio, video y recursos accesibles</span> para todas las personas.',
@@ -1427,7 +1404,7 @@ var copyMap = {
     w1Desc: 'Edición, prensa, escritura creativa, locución y proyectos abiertos.',
     openPortfoliosLabel: 'Ver portafolios',
     w2Title: 'Redes sociales',
-    w2Desc: 'Canales profesionales y próximos espacios abiertos.',
+    w2Desc: 'Canales profesionales, blog y espacios abiertos.',
     openSocialsLabel: 'Ver redes sociales',
     w3Title: 'Productos y servicios',
     w3Desc: 'Productos digitales y asesoría personalizada a medida.',
@@ -1437,8 +1414,8 @@ var copyMap = {
     dbLabel: 'Diario Bitcoin',
     writingLabel: 'Escritura',
     modalSocTitle: 'Redes sociales',
-    modalSocDesc: 'Canales profesionales y próximos espacios abiertos:',
-    blogBtnLabel: 'Blog (próximamente)',
+    modalSocDesc: 'Canales profesionales, blog y espacios abiertos:',
+    blogBtnLabel: 'Blog',
     modalServTitle: 'Productos y servicios',
     modalServDesc: 'Estoy aquí para ofrecerte y asesorarte en la adquisición de todos los productos y servicios digitales que necesites.',
     catalogBtnLabel: 'Catálogo',
@@ -1475,6 +1452,7 @@ var copyMap = {
     nav3: '03 · Work & channels',
     nav4: '04 · Comments',
     nav5: '05 · Support',
+    nav6: '06 · Blog',
     heroKicker: 'PROFESSIONAL PROFILE',
     heroRole: 'Journalist, editor, writer, voice actor, and content creator.',
     heroDesc: '<span class="key-idea">I create clear texts, SEO, audio, video, and accessible resources</span> for everyone.',
@@ -1520,7 +1498,7 @@ var copyMap = {
     w1Desc: 'Editing, press, creative writing, voiceover, and open projects.',
     openPortfoliosLabel: 'View portfolios',
     w2Title: 'Social channels',
-    w2Desc: 'Professional channels and upcoming open spaces.',
+    w2Desc: 'Professional channels, blog, and open spaces.',
     openSocialsLabel: 'View social channels',
     w3Title: 'Products & services',
     w3Desc: 'Digital products and tailored guidance for your needs.',
@@ -1530,8 +1508,8 @@ var copyMap = {
     dbLabel: 'Diario Bitcoin',
     writingLabel: 'Writing',
     modalSocTitle: 'Social channels',
-    modalSocDesc: 'Professional channels and upcoming open spaces:',
-    blogBtnLabel: 'Blog (coming soon)',
+    modalSocDesc: 'Professional channels, blog, and open spaces:',
+    blogBtnLabel: 'Blog',
     modalServTitle: 'Products & services',
     modalServDesc: "I'm here to offer guidance and help you get the digital products and services you need.",
     catalogBtnLabel: 'Catalog',
@@ -1682,13 +1660,6 @@ bindModal('openSocialsBtn', 'socialsModal', 'closeSocialsBtn');
 bindModal('openServicesBtn', 'servicesModal', 'closeServicesBtn');
 bindModal('openQrBinanceBtn', 'qrBinanceModal', 'closeQrBinanceBtn');
 bindModal('openQrBtcBtn', 'qrBtcModal', 'closeQrBtcBtn');
-
-document.getElementById('blogBtn').addEventListener('click', function() {
-  var msg = currentLang === 'es'
-    ? 'El blog estará disponible próximamente.'
-    : 'The blog will be available soon.';
-  alert(msg);
-});
 
 document.getElementById('revealEmailBtn').addEventListener('click', function() {
   var box = document.getElementById('safeEmailBox');
