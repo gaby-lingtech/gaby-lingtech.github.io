@@ -404,6 +404,35 @@
       margin-bottom: 0.4rem;
     }
 
+    .modal-copy-box {
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-copy-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--color-secondary);
+    }
+
+    .modal-copy-text {
+      margin: 0;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .modal-copy-status {
+      margin: 0.45rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      min-height: 1.2em;
+    }
+
     footer.site-footer {
       border-top: 3px solid var(--border-color);
       background: var(--bg-surface);
@@ -485,7 +514,7 @@
     <section aria-label="Listado de 6 servicios">
       <div class="services-grid">
         <!-- 1. IA y Automatización -->
-        <article class="service-card">
+        <article class="service-card" data-service-card="s1">
           <div>
             <div class="card-icon">
               <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -502,12 +531,12 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-primary" data-open-detail="s1" aria-haspopup="dialog" aria-controls="serviceDetailModal" data-i18n="viewDetail">Ver detalle</button>
-            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%201%3A%20Potenciaci%C3%B3n%20de%20la%20autonom%C3%ADa%20en%20la%20vida%20diaria%20y%20el%20flujo%20de%20trabajo%20con%20IA." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+            <a class="btn-secondary" data-telegram-card="s1" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
           </div>
         </article>
 
         <!-- 2. Redacción y Edición -->
-        <article class="service-card">
+        <article class="service-card" data-service-card="s2">
           <div>
             <div class="card-icon">
               <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -524,12 +553,12 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-primary" data-open-detail="s2" aria-haspopup="dialog" aria-controls="serviceDetailModal" data-i18n="viewDetail">Ver detalle</button>
-            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%202%3A%20Redacci%C3%B3n%2C%20edici%C3%B3n%20de%20estilo%20y%20ortotipogr%C3%A1fica." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+            <a class="btn-secondary" data-telegram-card="s2" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
           </div>
         </article>
 
         <!-- 3. Marketing de Contenidos -->
-        <article class="service-card">
+        <article class="service-card" data-service-card="s3">
           <div>
             <div class="card-icon">
               <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -545,12 +574,12 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-primary" data-open-detail="s3" aria-haspopup="dialog" aria-controls="serviceDetailModal" data-i18n="viewDetail">Ver detalle</button>
-            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%203%3A%20Marketing%20de%20contenidos." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+            <a class="btn-secondary" data-telegram-card="s3" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
           </div>
         </article>
 
         <!-- 4. Optimización SEO, GEO y AEO -->
-        <article class="service-card">
+        <article class="service-card" data-service-card="s4">
           <div>
             <div class="card-icon">
               <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -566,12 +595,12 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-primary" data-open-detail="s4" aria-haspopup="dialog" aria-controls="serviceDetailModal" data-i18n="viewDetail">Ver detalle</button>
-            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%204%3A%20Optimizaci%C3%B3n%20SEO%2C%20GEO%20y%20AEO." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+            <a class="btn-secondary" data-telegram-card="s4" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
           </div>
         </article>
 
         <!-- 5. Elaboración y asesoría en políticas DEIA -->
-        <article class="service-card">
+        <article class="service-card" data-service-card="s5">
           <div>
             <div class="card-icon">
               <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -589,12 +618,12 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-primary" data-open-detail="s5" aria-haspopup="dialog" aria-controls="serviceDetailModal" data-i18n="viewDetail">Ver detalle</button>
-            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%205%3A%20Elaboraci%C3%B3n%20y%20asesor%C3%ADa%20en%20pol%C3%ADticas%20DEIA." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+            <a class="btn-secondary" data-telegram-card="s5" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
           </div>
         </article>
 
         <!-- 6. Diseño -->
-        <article class="service-card">
+        <article class="service-card" data-service-card="s6">
           <div>
             <div class="card-icon">
               <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -612,7 +641,7 @@
           </div>
           <div class="card-actions">
             <button type="button" class="btn-primary" data-open-detail="s6" aria-haspopup="dialog" aria-controls="serviceDetailModal" data-i18n="viewDetail">Ver detalle</button>
-            <a class="btn-secondary" href="https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o." target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
+            <a class="btn-secondary" data-telegram-card="s6" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer" data-i18n="askTelegram">Pedir por Telegram</a>
           </div>
         </article>
       </div>
@@ -629,8 +658,16 @@
         <p class="modal-desc" id="modalServiceDesc"></p>
         <h4 class="modal-deliverables-title" id="modalDeliverablesHeading">Qué incluye</h4>
         <ul class="modal-deliverables" id="modalServiceDeliverables"></ul>
+
+        <div class="modal-copy-box">
+          <span class="modal-copy-label" id="modalCopyLabel">Mensaje listo para Telegram (por si la app móvil abre vacío):</span>
+          <p class="modal-copy-text" id="modalTelegramPreviewText"></p>
+          <p class="modal-copy-status" id="modalCopyStatus" role="status" aria-live="polite"></p>
+        </div>
+
         <div class="card-actions">
           <a class="btn-primary" id="modalTelegramLink" href="https://t.me/respiraunminuto" target="_blank" rel="noopener noreferrer">Pedir por Telegram</a>
+          <button type="button" class="btn-secondary" id="modalCopyBtn">Copiar mensaje</button>
           <button type="button" class="btn-secondary" id="modalSecondaryCloseBtn">Volver al catálogo</button>
         </div>
       </div>
@@ -731,6 +768,11 @@
       const serviceDetails = {
         es: {
           deliverablesHeading: "Qué incluye",
+          copyLabel: "Mensaje listo para Telegram (por si la app móvil abre vacío):",
+          copyBtn: "Copiar mensaje",
+          copiedBtn: "Copiado ✓",
+          copiedStatus: "Mensaje copiado al portapapeles.",
+          copyFallbackStatus: "Selecciona y copia el texto de arriba.",
           backCatalog: "Volver al catálogo",
           closeAria: "Cerrar ventana",
           s1: {
@@ -742,7 +784,7 @@
               'Prompts, flujos y automatizaciones prácticas con inteligencia artificial.',
               'Bases de datos ordenadas y <span class="key-idea">asistentes o chatbots personalizados</span>.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%201%3A%20Potenciaci%C3%B3n%20de%20la%20autonom%C3%ADa%20en%20la%20vida%20diaria%20y%20el%20flujo%20de%20trabajo%20con%20IA."
+            telegramMessage: "Hola, vengo de tu website y quiero adquirir la Opción 1: Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA."
           },
           s2: {
             title: "Redacción, edición de estilo y ortotipográfica",
@@ -753,7 +795,7 @@
               '<span class="key-idea">Copywriting y UX writing</span> orientados a la acción y la claridad.',
               'Corrección de estilo, gramática y ortotipografía para publicaciones digitales e impresas.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%202%3A%20Redacci%C3%B3n%2C%20edici%C3%B3n%20de%20estilo%20y%20ortotipogr%C3%A1fica."
+            telegramMessage: "Hola, vengo de tu website y quiero adquirir la Opción 2: Redacción, edición de estilo y ortotipográfica."
           },
           s3: {
             title: "Marketing de contenidos",
@@ -764,7 +806,7 @@
               'Piezas adaptadas a sitios web, redes sociales, boletines y aplicaciones.',
               'Enfoque humano, claro y con impacto social o de marca.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%203%3A%20Marketing%20de%20contenidos."
+            telegramMessage: "Hola, vengo de tu website y quiero adquirir la Opción 3: Marketing de contenidos."
           },
           s4: {
             title: "Optimización SEO, GEO y AEO",
@@ -775,7 +817,7 @@
               '<span class="key-idea">Metadatos, estructura semántica, alt text</span> y organización clara de contenidos.',
               'Redacción optimizada para respuestas directas y generativas.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%204%3A%20Optimizaci%C3%B3n%20SEO%2C%20GEO%20y%20AEO."
+            telegramMessage: "Hola, vengo de tu website y quiero adquirir la Opción 4: Optimización SEO, GEO y AEO."
           },
           s5: {
             title: "Elaboración y asesoría en políticas DEIA",
@@ -786,7 +828,7 @@
               '<span class="key-idea">Acompañamiento a equipos de RR. HH. y liderazgo</span> en prácticas inclusivas.',
               'Adaptación a contextos organizacionales diversos y estándares internacionales.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%205%3A%20Elaboraci%C3%B3n%20y%20asesor%C3%ADa%20en%20pol%C3%ADticas%20DEIA."
+            telegramMessage: "Hola, vengo de tu website y quiero adquirir la Opción 5: Elaboración y asesoría en políticas DEIA."
           },
           s6: {
             title: "Diseño",
@@ -797,11 +839,16 @@
               'Edición de video para redes, presentaciones y plataformas digitales.',
               'Sistemas visuales coherentes y recursos accesibles.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o."
+            telegramMessage: "Hola, vengo de tu website y quiero adquirir la Opción 6: Diseño."
           }
         },
         en: {
           deliverablesHeading: "What's included",
+          copyLabel: "Message ready for Telegram (in case the mobile app opens blank):",
+          copyBtn: "Copy message",
+          copiedBtn: "Copied ✓",
+          copiedStatus: "Message copied to clipboard.",
+          copyFallbackStatus: "Select and copy the text above.",
           backCatalog: "Back to catalog",
           closeAria: "Close dialog",
           s1: {
@@ -813,7 +860,7 @@
               'Practical AI prompts, workflows, and automations.',
               'Organized databases and <span class="key-idea">custom assistants or chatbots</span>.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%201%3A%20Potenciaci%C3%B3n%20de%20la%20autonom%C3%ADa%20en%20la%20vida%20diaria%20y%20el%20flujo%20de%20trabajo%20con%20IA."
+            telegramMessage: "Hi, I'm coming from your website and would like to request Option 1: Boosting Autonomy in Daily Life and Workflows with AI."
           },
           s2: {
             title: "Writing, Style Editing, and Ortotypography",
@@ -824,7 +871,7 @@
               '<span class="key-idea">Copywriting and UX writing</span> focused on clarity and action.',
               'Style, grammar, and ortotypographic editing for digital and print.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%202%3A%20Redacci%C3%B3n%2C%20edici%C3%B3n%20de%20estilo%20y%20ortotipogr%C3%A1fica."
+            telegramMessage: "Hi, I'm coming from your website and would like to request Option 2: Writing, Style Editing, and Ortotypography."
           },
           s3: {
             title: "Content Marketing",
@@ -835,7 +882,7 @@
               'Assets tailored for websites, social media, newsletters, and apps.',
               'Clear, human-centered approach with brand or social impact.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%203%3A%20Marketing%20de%20contenidos."
+            telegramMessage: "Hi, I'm coming from your website and would like to request Option 3: Content Marketing."
           },
           s4: {
             title: "SEO, GEO, and AEO Optimization",
@@ -846,7 +893,7 @@
               '<span class="key-idea">Metadata, semantic structure, alt text</span>, and clear content organization.',
               'Copy structured for direct and generative answers.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%204%3A%20Optimizaci%C3%B3n%20SEO%2C%20GEO%20y%20AEO."
+            telegramMessage: "Hi, I'm coming from your website and would like to request Option 4: SEO, GEO, and AEO Optimization."
           },
           s5: {
             title: "DEIA Policy Design and Advisory",
@@ -857,7 +904,7 @@
               '<span class="key-idea">Support for HR and leadership teams</span> on inclusive practices.',
               'Alignment with diverse organizational contexts and international standards.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%205%3A%20Elaboraci%C3%B3n%20y%20asesor%C3%ADa%20en%20pol%C3%ADticas%20DEIA."
+            telegramMessage: "Hi, I'm coming from your website and would like to request Option 5: DEIA Policy Design and Advisory."
           },
           s6: {
             title: "Design",
@@ -868,7 +915,7 @@
               'Video editing for social channels, decks, and digital platforms.',
               'Cohesive visual systems and accessible resources.'
             ],
-            telegramUrl: "https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o."
+            telegramMessage: "Hi, I'm coming from your website and would like to request Option 6: Design."
           }
         }
       };
@@ -876,6 +923,7 @@
       let currentLang = "es";
       let activeServiceKey = null;
       let lastTriggerBtn = null;
+      let copyResetTimer = null;
 
       const modal = document.getElementById("serviceDetailModal");
       const modalTitle = document.getElementById("modalServiceTitle");
@@ -883,11 +931,39 @@
       const modalDesc = document.getElementById("modalServiceDesc");
       const modalDeliverablesHeading = document.getElementById("modalDeliverablesHeading");
       const modalDeliverables = document.getElementById("modalServiceDeliverables");
+      const modalCopyLabel = document.getElementById("modalCopyLabel");
+      const modalTelegramPreviewText = document.getElementById("modalTelegramPreviewText");
+      const modalCopyStatus = document.getElementById("modalCopyStatus");
       const modalTelegramLink = document.getElementById("modalTelegramLink");
+      const modalCopyBtn = document.getElementById("modalCopyBtn");
       const closeServiceModalBtn = document.getElementById("closeServiceModalBtn");
       const modalSecondaryCloseBtn = document.getElementById("modalSecondaryCloseBtn");
 
-      function renderModalContent(serviceKey) {
+      function buildTelegramUrl(messageText) {
+        return "https://t.me/respiraunminuto?text=" + encodeURIComponent(messageText);
+      }
+
+      function syncCardTelegramLinks(lang) {
+        const langPack = serviceDetails[lang] || serviceDetails.es;
+        document.querySelectorAll("[data-telegram-card]").forEach((link) => {
+          const key = link.getAttribute("data-telegram-card");
+          if (langPack[key] && langPack[key].telegramMessage) {
+            link.href = buildTelegramUrl(langPack[key].telegramMessage);
+          }
+        });
+      }
+
+      function resetCopyFeedback() {
+        const langPack = serviceDetails[currentLang] || serviceDetails.es;
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+          copyResetTimer = null;
+        }
+        modalCopyBtn.textContent = langPack.copyBtn;
+        modalCopyStatus.textContent = "";
+      }
+
+      function renderModalContent(serviceKey, preserveStatus) {
         const langPack = serviceDetails[currentLang] || serviceDetails.es;
         const item = langPack[serviceKey];
         if (!item) return;
@@ -896,10 +972,21 @@
         modalAudience.innerHTML = item.audience;
         modalDesc.innerHTML = item.desc;
         modalDeliverablesHeading.textContent = langPack.deliverablesHeading;
+        modalCopyLabel.textContent = langPack.copyLabel;
+        modalTelegramPreviewText.textContent = item.telegramMessage;
         modalSecondaryCloseBtn.textContent = langPack.backCatalog;
         closeServiceModalBtn.setAttribute("aria-label", langPack.closeAria);
         modalTelegramLink.textContent = i18n[currentLang].askTelegram;
-        modalTelegramLink.href = item.telegramUrl;
+        modalTelegramLink.href = buildTelegramUrl(item.telegramMessage);
+
+        if (!preserveStatus) {
+          modalCopyBtn.textContent = langPack.copyBtn;
+          modalCopyStatus.textContent = "";
+        } else if (modalCopyStatus.textContent) {
+          modalCopyBtn.textContent = langPack.copiedBtn;
+        } else {
+          modalCopyBtn.textContent = langPack.copyBtn;
+        }
 
         modalDeliverables.innerHTML = "";
         item.items.forEach((bulletHtml) => {
@@ -909,10 +996,15 @@
         });
       }
 
+      function isModalOpen() {
+        return Boolean(modal.open || modal.hasAttribute("open"));
+      }
+
       function openServiceModal(serviceKey, triggerEl) {
         activeServiceKey = serviceKey;
         lastTriggerBtn = triggerEl || null;
-        renderModalContent(serviceKey);
+        resetCopyFeedback();
+        renderModalContent(serviceKey, false);
 
         if (typeof modal.showModal === "function") {
           modal.showModal();
@@ -923,6 +1015,7 @@
       }
 
       function closeServiceModal() {
+        resetCopyFeedback();
         if (typeof modal.close === "function") {
           modal.close();
         } else {
@@ -940,8 +1033,61 @@
         });
       });
 
+      modalCopyBtn.addEventListener("click", async () => {
+        const langPack = serviceDetails[currentLang] || serviceDetails.es;
+        const textToCopy = modalTelegramPreviewText.textContent || "";
+        if (!textToCopy) return;
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textToCopy);
+            copied = true;
+          }
+        } catch (_) {
+          copied = false;
+        }
+
+        if (!copied) {
+          const helper = document.createElement("textarea");
+          helper.value = textToCopy;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.left = "-9999px";
+          document.body.appendChild(helper);
+          helper.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch (_) {
+            copied = false;
+          }
+          document.body.removeChild(helper);
+        }
+
+        if (copyResetTimer) {
+          clearTimeout(copyResetTimer);
+        }
+
+        if (copied) {
+          modalCopyBtn.textContent = langPack.copiedBtn;
+          modalCopyStatus.textContent = langPack.copiedStatus;
+          copyResetTimer = setTimeout(() => {
+            modalCopyBtn.textContent = (serviceDetails[currentLang] || serviceDetails.es).copyBtn;
+          }, 2500);
+        } else {
+          modalCopyStatus.textContent = langPack.copyFallbackStatus;
+        }
+      });
+
       closeServiceModalBtn.addEventListener("click", closeServiceModal);
       modalSecondaryCloseBtn.addEventListener("click", closeServiceModal);
+
+      modal.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isModalOpen()) {
+          e.preventDefault();
+          closeServiceModal();
+        }
+      });
 
       modal.addEventListener("click", (e) => {
         const rect = modal.getBoundingClientRect();
@@ -965,8 +1111,9 @@
             el.innerHTML = i18n[lang][key];
           }
         });
-        if (activeServiceKey && (modal.open || modal.hasAttribute("open"))) {
-          renderModalContent(activeServiceKey);
+        syncCardTelegramLinks(lang);
+        if (activeServiceKey && isModalOpen()) {
+          renderModalContent(activeServiceKey, true);
         }
       }
 
@@ -996,6 +1143,8 @@
       langBtn.addEventListener("click", () => {
         applyLang(currentLang === "es" ? "en" : "es");
       });
+
+      syncCardTelegramLinks(currentLang);
     })();
   </script>
 </body>
