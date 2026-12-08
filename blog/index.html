@@ -848,7 +848,7 @@ function coverMarkup(article, eager) {
     return (
       '<div class="cover-wrap">' +
         '<div class="cover-frame">' +
-          '<img src="' + article.image + '" alt="' + altText.replace(/"/g, '&quot;') + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">' +
+          '<img src="' + article.image + '" alt="' + altText.replace(/"/g, '&quot;') + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
           '<div class="cover-fallback" style="display:none;"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
         '</div>' +
       '</div>'
