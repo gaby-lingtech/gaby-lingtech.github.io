@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+exec pnpm dlx vite@^8.3.7 --config .figma/make/vite.config.mjs --host 0.0.0.0 --strictPort --port "$PORT"

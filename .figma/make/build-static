@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+# GitHub Pages serves these files directly. Preserve their relative URLs.
+rm -rf dist
+mkdir -p dist/blog dist/servicios dist/QRs
+cp index.html logo-gc.jpeg cv-es.pdf cv-en.pdf dist/
+cp blog/index.html dist/blog/
+cp servicios/index.html dist/servicios/
+cp QRs/BTC.jpeg QRs/Binance.jpeg dist/QRs/
