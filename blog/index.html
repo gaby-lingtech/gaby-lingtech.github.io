@@ -1038,8 +1038,12 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
 </section>
 
 <style>
-  #comentarios .comments-heading {
+  #comentarios,
+  #comentarios * {
     font-family: inherit;
+  }
+
+  #comentarios .comments-heading {
     font-size: clamp(1.45rem, 2.8vw, 1.85rem);
     font-weight: 700;
     line-height: 1.2;
@@ -1048,22 +1052,22 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
   }
 
   #comentarios .comments-note {
-    font-family: inherit;
     color: var(--ink);
     margin: 0 0 18px;
   }
 
   #comentarios mark {
-    font-family: inherit;
     background: var(--surface);
     color: var(--ink);
-    padding: 1px 5px;
+    padding: 1px 6px;
+    border: 1px solid var(--rule);
     font-weight: 600;
   }
 
   .blog-theme[data-highlight="true"] #comentarios mark {
     background: var(--primary);
     color: var(--on-action);
+    border-color: var(--primary);
     font-weight: 700;
   }
 
