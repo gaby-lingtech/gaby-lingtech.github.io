@@ -1,3 +1,4 @@
-#!/bin/sh
-# The site has no application dependencies.
-exit 0
+#!/usr/bin/env bash
+set -euo pipefail
+
+pnpm install --no-frozen-lockfile
