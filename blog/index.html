@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog · Gabriela Castelli</title>
+<title id="pageTitle">Blog · Gabriela Castelli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FFF8EB;
@@ -15,9 +15,10 @@
     --secondary: #1D39A8;
     --ink: #1A1A1A;
     --card: #FFF8EB;
-    --font-ui: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', sans-serif;
+    --font-ui: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif;
     --line-h: 1.65;
   }
+
   body.dark-mode {
     --bg: #141414;
     --surface: #2A2A2A;
@@ -26,77 +27,330 @@
     --ink: #FFF8EB;
     --card: #1F1F1F;
   }
-  body.easy-read { --line-h: 1.95; }
-  body.easy-read p { max-width: 54ch; letter-spacing: 0.015em; }
-  body.highlight-ideas mark { background: var(--surface); color: var(--ink); font-weight: 700; padding: 2px 5px; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body.easy-read {
+    --line-h: 1.95;
+  }
+
+  body.easy-read p,
+  body.easy-read li {
+    max-width: 54ch;
+    letter-spacing: 0.015em;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-ui);
     line-height: var(--line-h);
     padding: 20px;
+    overflow-x: hidden;
+    transition: background-color 0.2s, color 0.2s;
   }
-  .page { max-width: 960px; margin: 0 auto; }
-  .bar, .header, .card {
-    border: 2px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
+
+  .page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .bar {
+    background: #F5D7A1;
+    color: #1A1A1A;
+    border: 2px solid #1A1A1A;
+    box-shadow: 4px 4px 0 #1A1A1A;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  body.dark-mode .bar {
+    background: #1F1F1F;
+    color: #FFF8EB;
+    border-color: #FF66B2;
+    box-shadow: 4px 4px 0 #FF66B2;
+  }
+
+  .header,
+  .card {
+    border: 2px solid #1A1A1A;
+    box-shadow: 4px 4px 0 #1A1A1A;
     background: var(--card);
-    padding: 18px;
+    padding: 20px;
     margin-bottom: 20px;
   }
-  body.dark-mode .bar,
+
   body.dark-mode .header,
   body.dark-mode .card {
-    border-color: var(--primary);
-    box-shadow: 4px 4px 0 var(--primary);
+    border-color: #FF66B2;
+    box-shadow: 4px 4px 0 #FF66B2;
   }
-  .bar { background: var(--surface); color: #1A1A1A; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .header { background: var(--primary); color: #FFF8EB; border-left: 7px solid var(--secondary); }
-  body.dark-mode .header { background: var(--card); color: var(--ink); border-left-color: var(--secondary); }
-  .btn, select {
-    background: #FFF8EB; color: #1A1A1A; border: 2px solid #1A1A1A;
-    box-shadow: 2px 2px 0 #1A1A1A; padding: 7px 12px; font-family: inherit;
-    font-weight: 700; text-decoration: none; cursor: pointer; display: inline-block;
+
+  .header {
+    background: #7A004B;
+    color: #FFF8EB;
+    border-left: 7px solid #1D39A8;
+    padding: 26px;
   }
-  .btn-blue { background: var(--secondary); color: #FFF8EB; }
-  h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 8px; }
-  h2 { color: var(--primary); margin-bottom: 8px; font-size: 1.35rem; }
-  p { margin-bottom: 12px; }
+
+  body.dark-mode .header {
+    background: #1F1F1F;
+    color: #FFF8EB;
+    border-left-color: #8CA8FF;
+  }
+
+  .btn,
+  .font-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #FFF8EB;
+    color: #1A1A1A;
+    border: 2px solid #1A1A1A;
+    box-shadow: 2px 2px 0 #1A1A1A;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 36px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.15s;
+  }
+
+  .btn:hover,
+  .font-select:hover {
+    background: #F5D7A1;
+    color: #1A1A1A;
+    transform: translate(-1px, -1px);
+  }
+
+  body.dark-mode .btn,
+  body.dark-mode .font-select {
+    background: #2A2A2A;
+    color: #FFF8EB;
+    border-color: #FF66B2;
+    box-shadow: 2px 2px 0 #FF66B2;
+  }
+
+  body.dark-mode .btn:hover,
+  body.dark-mode .font-select:hover {
+    background: #2F2429;
+    color: #F5D7A1;
+  }
+
+  .btn.active,
+  .btn[aria-pressed="true"] {
+    background: #7A004B;
+    color: #FFF8EB;
+  }
+
+  body.dark-mode .btn.active,
+  body.dark-mode .btn[aria-pressed="true"] {
+    background: #FF66B2;
+    color: #141414;
+  }
+
+  .btn-blue {
+    background: #1D39A8;
+    color: #FFF8EB;
+  }
+
+  body.dark-mode .btn-blue {
+    background: #2A2A2A;
+    color: #8CA8FF;
+    border-color: #8CA8FF;
+    box-shadow: 2px 2px 0 #8CA8FF;
+  }
+
+  mark {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  body.highlight-ideas mark {
+    background: #F5D7A1;
+    color: #1A1A1A;
+    font-weight: 700;
+    padding: 2px 5px;
+  }
+
+  body.dark-mode.highlight-ideas mark {
+    background: #7A004B;
+    color: #FFF8EB;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #1D39A8;
+    outline-offset: 2px;
+  }
+
+  body.dark-mode a:focus-visible,
+  body.dark-mode button:focus-visible,
+  body.dark-mode select:focus-visible {
+    outline: 3px solid #8CA8FF;
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  body.dark-mode h1 {
+    color: #FF66B2;
+  }
+
+  h2 {
+    color: #7A004B;
+    margin-bottom: 8px;
+    font-size: 1.35rem;
+  }
+
+  body.dark-mode h2 {
+    color: #FF66B2;
+  }
+
+  p {
+    margin-bottom: 12px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="bar">
-    <a href="../index.html" class="btn">← Inicio</a>
-    <button type="button" class="btn" id="easyBtn">Lectura fácil</button>
-    <button type="button" class="btn" id="markBtn">Resaltar ideas</button>
-    <button type="button" class="btn" id="darkBtn">Modo oscuro</button>
-    <select id="fontSel" aria-label="Tipo de letra">
-      <option value="'Lexend', sans-serif">Lexend</option>
-      <option value="'Atkinson Hyperlegible', sans-serif">Atkinson</option>
-      <option value="'Open Sans', sans-serif">Open Sans</option>
+  <div class="bar" role="region" aria-label="Preferencias de lectura">
+    <a href="../index.html" class="btn" id="homeBtn">← Inicio</a>
+    <button type="button" class="btn btn-blue" id="langBtn">ES / EN</button>
+    <button type="button" class="btn" id="easyBtn" aria-pressed="false">Lectura fácil</button>
+    <button type="button" class="btn" id="markBtn" aria-pressed="false">Resaltar ideas</button>
+    <button type="button" class="btn" id="darkBtn" aria-pressed="false">Modo oscuro</button>
+    <select class="font-select" id="fontSel" aria-label="Tipo de letra">
+      <option value="'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif">Letra: Lexend</option>
+      <option value="'Atkinson Hyperlegible', 'Lexend', 'Open Sans', Verdana, Arial, sans-serif">Letra: Atkinson</option>
+      <option value="'Open Sans', 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif">Letra: Open Sans</option>
+      <option value="Verdana, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', sans-serif">Letra: Verdana</option>
+      <option value="Arial, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', sans-serif">Letra: Arial</option>
     </select>
   </div>
 
   <header class="header">
-    <h1>Blog de Gabriela Castelli</h1>
-    <p>Comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.</p>
+    <h1 id="blogTitle">Blog de Gabriela Castelli</h1>
+    <p id="blogSubtitle">Comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.</p>
   </header>
 
   <main>
     <article class="card">
-      <h2>Primer artículo</h2>
-      <p><mark>Escribe aquí tu artículo cuando quieras.</mark> Puedes copiar este bloque y pegarlo debajo para añadir más entradas.</p>
+      <h2 id="postTitle">Primer artículo</h2>
+      <p id="postBody"><mark>Escribe aquí tu artículo cuando quieras.</mark> Puedes copiar este bloque y pegarlo debajo para añadir más entradas.</p>
     </article>
   </main>
 </div>
 
 <script>
-  document.getElementById('easyBtn').onclick = () => document.body.classList.toggle('easy-read');
-  document.getElementById('markBtn').onclick = () => document.body.classList.toggle('highlight-ideas');
-  document.getElementById('darkBtn').onclick = () => document.body.classList.toggle('dark-mode');
-  document.getElementById('fontSel').onchange = (e) => document.body.style.fontFamily = e.target.value;
+var currentLang = 'es';
+
+var blogCopy = {
+  es: {
+    pageTitle: 'Blog · Gabriela Castelli',
+    homeBtn: '← Inicio',
+    blogTitle: 'Blog de Gabriela Castelli',
+    blogSubtitle: 'Comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.',
+    postTitle: 'Primer artículo',
+    postBody: '<mark>Escribe aquí tu artículo cuando quieras.</mark> Puedes copiar este bloque y pegarlo debajo para añadir más entradas.'
+  },
+  en: {
+    pageTitle: 'Blog · Gabriela Castelli',
+    homeBtn: '← Home',
+    blogTitle: "Gabriela Castelli's Blog",
+    blogSubtitle: 'Clear communication, digital accessibility, easy reading, and remote work.',
+    postTitle: 'First post',
+    postBody: '<mark>Write your article here whenever you want.</mark> You can copy this block and paste it below to add more posts.'
+  }
+};
+
+function syncLabels() {
+  var isDark = document.body.classList.contains('dark-mode');
+  var isEasy = document.body.classList.contains('easy-read');
+  var isHigh = document.body.classList.contains('highlight-ideas');
+
+  document.getElementById('easyBtn').textContent = currentLang === 'es'
+    ? (isEasy ? 'Lectura fácil ✓' : 'Lectura fácil')
+    : (isEasy ? 'Easy read ✓' : 'Easy read');
+
+  document.getElementById('markBtn').textContent = currentLang === 'es'
+    ? (isHigh ? 'Resaltar ideas ✓' : 'Resaltar ideas')
+    : (isHigh ? 'Highlight ideas ✓' : 'Highlight ideas');
+
+  document.getElementById('darkBtn').textContent = currentLang === 'es'
+    ? (isDark ? 'Modo claro' : 'Modo oscuro')
+    : (isDark ? 'Light mode' : 'Dark mode');
+}
+
+document.getElementById('easyBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('easy-read');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncLabels();
+});
+
+document.getElementById('markBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('highlight-ideas');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncLabels();
+});
+
+document.getElementById('darkBtn').addEventListener('click', function() {
+  var active = document.body.classList.toggle('dark-mode');
+  this.setAttribute('aria-pressed', String(active));
+  this.classList.toggle('active', active);
+  syncLabels();
+});
+
+document.getElementById('fontSel').addEventListener('change', function(e) {
+  document.body.style.fontFamily = e.target.value;
+});
+
+document.getElementById('langBtn').addEventListener('click', function() {
+  currentLang = currentLang === 'es' ? 'en' : 'es';
+  document.documentElement.lang = currentLang;
+  var dict = blogCopy[currentLang];
+  Object.keys(dict).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = dict[id];
+  });
+  syncLabels();
+});
 </script>
 </body>
 </html>
