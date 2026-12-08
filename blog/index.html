@@ -1012,13 +1012,13 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
   renderArchive();
 });
 </script>
-  <section id="comentarios" aria-labelledby="commentsHeading" class="panel full-article" style="margin-top:28px;">
+ <section id="comentarios" aria-labelledby="commentsHeading" class="panel full-article" style="margin-top:28px;">
   <h2 id="commentsHeading">Comentarios</h2>
   <p id="commentsPrivacyNote" class="article-text" style="margin-bottom:16px;">
-    <mark>No compartas datos privados</mark> (como teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos en GitHub.
+    Para comentar necesitas una cuenta gratuita de GitHub. <mark>No compartas datos privados</mark> (teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos.
   </p>
 
-  <div class="giscus-wrapper">
+  <div id="giscusBox" class="giscus-wrapper">
     <script id="giscusScript" src="https://giscus.app/client.js"
       data-repo="gaby-lingtech/gaby-lingtech.github.io"
       data-repo-id="R_kgDOWDnINw"
@@ -1029,7 +1029,7 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
       data-reactions-enabled="1"
       data-emit-metadata="1"
       data-input-position="top"
-      data-theme="light_high_contrast"
+      data-theme="noborder_light"
       data-lang="es"
       crossorigin="anonymous"
       async>
@@ -1038,14 +1038,23 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
 </section>
 
 <style>
-  .giscus,
-  .giscus-frame {
+  .giscus-wrapper {
     width: 100%;
-    min-height: 260px;
+    min-height: 240px;
     border: 2px solid var(--rule);
     background: var(--card);
     box-shadow: 4px 4px 0 var(--rule);
-    padding: 12px;
+    padding: 16px;
+    overflow: hidden;
+  }
+
+  .giscus,
+  .giscus-frame {
+    width: 100%;
+    min-height: 220px;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
     display: block;
   }
 
@@ -1057,9 +1066,9 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
 <script>
 (function() {
   function syncGiscusWithBlog() {
-    var lang = prefs && prefs.language === 'en' ? 'en' : 'es';
-    var isDark = Boolean(prefs && prefs.dark);
-    var theme = isDark ? 'dark_high_contrast' : 'light_high_contrast';
+    var lang = typeof prefs !== 'undefined' && prefs.language === 'en' ? 'en' : 'es';
+    var isDark = Boolean(typeof prefs !== 'undefined' && prefs.dark);
+    var theme = isDark ? 'noborder_dark' : 'noborder_light';
 
     var heading = document.getElementById('commentsHeading');
     var note = document.getElementById('commentsPrivacyNote');
@@ -1068,8 +1077,8 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
     }
     if (note) {
       note.innerHTML = lang === 'en'
-        ? '<mark>Do not share private information</mark> (such as phone numbers, emails, addresses, or passwords). Comments are public on GitHub.'
-        : '<mark>No compartas datos privados</mark> (como teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos en GitHub.';
+        ? 'To comment, you need a free GitHub account. <mark>Do not share private information</mark> (phone numbers, emails, addresses, or passwords). Comments are public.'
+        : 'Para comentar necesitas una cuenta gratuita de GitHub. <mark>No compartas datos privados</mark> (teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos.';
     }
 
     var scriptTag = document.getElementById('giscusScript');
