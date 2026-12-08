@@ -1012,5 +1012,98 @@ document.getElementById('categoryFilter').addEventListener('change', function(e)
   renderArchive();
 });
 </script>
+  <section id="comentarios" aria-labelledby="commentsHeading" class="panel full-article" style="margin-top:28px;">
+  <h2 id="commentsHeading">Comentarios</h2>
+  <p id="commentsPrivacyNote" class="article-text" style="margin-bottom:16px;">
+    <mark>No compartas datos privados</mark> (como teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos en GitHub.
+  </p>
+
+  <div class="giscus-wrapper">
+    <script id="giscusScript" src="https://giscus.app/client.js"
+      data-repo="gaby-lingtech/gaby-lingtech.github.io"
+      data-repo-id="R_kgDOWDnINw"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOWDnIN84DNAUS"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="1"
+      data-input-position="top"
+      data-theme="light_high_contrast"
+      data-lang="es"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+</section>
+
+<style>
+  .giscus,
+  .giscus-frame {
+    width: 100%;
+    min-height: 260px;
+    border: 2px solid var(--rule);
+    background: var(--card);
+    box-shadow: 4px 4px 0 var(--rule);
+    padding: 12px;
+    display: block;
+  }
+
+  .blog-theme[data-easy="true"] .giscus-wrapper {
+    max-width: 78ch;
+  }
+</style>
+
+<script>
+(function() {
+  function syncGiscusWithBlog() {
+    var lang = prefs && prefs.language === 'en' ? 'en' : 'es';
+    var isDark = Boolean(prefs && prefs.dark);
+    var theme = isDark ? 'dark_high_contrast' : 'light_high_contrast';
+
+    var heading = document.getElementById('commentsHeading');
+    var note = document.getElementById('commentsPrivacyNote');
+    if (heading) {
+      heading.textContent = lang === 'en' ? 'Comments' : 'Comentarios';
+    }
+    if (note) {
+      note.innerHTML = lang === 'en'
+        ? '<mark>Do not share private information</mark> (such as phone numbers, emails, addresses, or passwords). Comments are public on GitHub.'
+        : '<mark>No compartas datos privados</mark> (como teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos en GitHub.';
+    }
+
+    var scriptTag = document.getElementById('giscusScript');
+    if (scriptTag) {
+      scriptTag.setAttribute('data-theme', theme);
+      scriptTag.setAttribute('data-lang', lang);
+    }
+
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(
+        {
+          giscus: {
+            setConfig: {
+              theme: theme,
+              lang: lang
+            }
+          }
+        },
+        'https://giscus.app'
+      );
+    }
+  }
+
+  var origApplyUI = window.applyUI;
+  if (typeof origApplyUI === 'function') {
+    window.applyUI = function() {
+      origApplyUI();
+      syncGiscusWithBlog();
+    };
+  }
+
+  window.addEventListener('load', syncGiscusWithBlog);
+})();
+</script>
 </body>
 </html>
