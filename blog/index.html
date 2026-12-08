@@ -4,38 +4,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Blog · Gabriela Castelli</title>
+<meta name="description" content="Artículos sobre comunicación clara, accesibilidad, lectura fácil y trabajo digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
+  .blog-theme {
     --bg: #FFF8EB;
     --surface: #F5D7A1;
     --primary: #7A004B;
     --secondary: #1D39A8;
     --ink: #1A1A1A;
     --card: #FFF8EB;
-    --font-ui: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif;
-    --line-h: 1.65;
+    --rule: #1A1A1A;
+    --on-action: #FFF8EB;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
   }
 
-  body.dark-mode {
+  .blog-theme[data-dark="true"] {
+    color-scheme: dark;
     --bg: #141414;
     --surface: #2A2A2A;
     --primary: #FF66B2;
     --secondary: #8CA8FF;
     --ink: #FFF8EB;
     --card: #1F1F1F;
+    --rule: #FF66B2;
+    --on-action: #141414;
   }
 
-  body.easy-read {
-    --line-h: 1.95;
+  .blog-theme[data-font="atkinson"] {
+    font-family: 'Atkinson Hyperlegible', Verdana, sans-serif;
   }
 
-  body.easy-read p,
-  body.easy-read li {
+  .blog-theme[data-font="opensans"] {
+    font-family: 'Open Sans', Verdana, sans-serif;
+  }
+
+  .blog-theme[data-font="verdana"] {
+    font-family: Verdana, sans-serif;
+  }
+
+  .blog-theme[data-font="arial"] {
+    font-family: Arial, sans-serif;
+  }
+
+  .blog-theme[data-easy="true"] :is(p, .article-text, li) {
+    line-height: 1.95;
     max-width: 54ch;
     letter-spacing: 0.015em;
+  }
+
+  .blog-theme mark {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+  }
+
+  .blog-theme[data-highlight="true"] mark {
+    color: var(--on-action);
+    background: var(--primary);
+    padding: 2px 5px;
+    font-weight: 700;
+  }
+
+  .blog-theme :focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
   }
 
   * {
@@ -46,310 +85,899 @@
 
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-ui);
-    line-height: var(--line-h);
-    padding: 20px;
-    overflow-x: hidden;
-    transition: background-color 0.2s, color 0.2s;
-  }
-
-  .page {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .bar {
-    background: #F5D7A1;
-    color: #1A1A1A;
-    border: 2px solid #1A1A1A;
-    box-shadow: 4px 4px 0 #1A1A1A;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  body.dark-mode .bar {
-    background: #1F1F1F;
-    color: #FFF8EB;
-    border-color: #FF66B2;
-    box-shadow: 4px 4px 0 #FF66B2;
-  }
-
-  .header,
-  .card {
-    border: 2px solid #1A1A1A;
-    box-shadow: 4px 4px 0 #1A1A1A;
-    background: var(--card);
-    padding: 20px;
-    margin-bottom: 20px;
-  }
-
-  body.dark-mode .header,
-  body.dark-mode .card {
-    border-color: #FF66B2;
-    box-shadow: 4px 4px 0 #FF66B2;
-  }
-
-  .header {
-    background: #7A004B;
-    color: #FFF8EB;
-    border-left: 7px solid #1D39A8;
-    padding: 26px;
-  }
-
-  body.dark-mode .header {
-    background: #1F1F1F;
-    color: #FFF8EB;
-    border-left-color: #8CA8FF;
-  }
-
-  .btn,
-  .font-select {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
     background: #FFF8EB;
     color: #1A1A1A;
-    border: 2px solid #1A1A1A;
-    box-shadow: 2px 2px 0 #1A1A1A;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 16px 44px;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding: 28px 28px 48px;
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .skip-link:focus {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    z-index: 100;
+  }
+
+  .panel {
+    border: 2px solid var(--rule);
+    background: var(--card);
+    box-shadow: 4px 4px 0 var(--rule);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 2px solid var(--rule);
+    background: var(--card);
+    padding: 8px 14px;
     font-family: inherit;
-    font-size: 0.88rem;
-    font-weight: 700;
-    padding: 7px 12px;
-    min-height: 36px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
     text-decoration: none;
+    box-shadow: 2px 2px 0 var(--rule);
     cursor: pointer;
-    transition: transform 0.1s, background-color 0.15s;
+    transition: background-color 0.15s, transform 0.1s;
   }
 
   .btn:hover,
-  .font-select:hover {
-    background: #F5D7A1;
-    color: #1A1A1A;
-    transform: translate(-1px, -1px);
+  select.btn:hover {
+    background: var(--surface);
   }
 
-  body.dark-mode .btn,
-  body.dark-mode .font-select {
-    background: #2A2A2A;
-    color: #FFF8EB;
-    border-color: #FF66B2;
-    box-shadow: 2px 2px 0 #FF66B2;
-  }
-
-  body.dark-mode .btn:hover,
-  body.dark-mode .font-select:hover {
-    background: #2F2429;
-    color: #F5D7A1;
-  }
-
-  .btn.active,
   .btn[aria-pressed="true"] {
-    background: #7A004B;
-    color: #FFF8EB;
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-action);
   }
 
-  body.dark-mode .btn.active,
-  body.dark-mode .btn[aria-pressed="true"] {
-    background: #FF66B2;
-    color: #141414;
+  .btn-secondary {
+    border-color: var(--secondary);
+    background: var(--secondary);
+    color: var(--on-action);
   }
 
-  .btn-blue {
-    background: #1D39A8;
-    color: #FFF8EB;
+  .btn-secondary:hover {
+    background: var(--secondary);
+    opacity: 0.92;
   }
 
-  body.dark-mode .btn-blue {
-    background: #2A2A2A;
-    color: #8CA8FF;
-    border-color: #8CA8FF;
-    box-shadow: 2px 2px 0 #8CA8FF;
+  .btn-outline-secondary {
+    border-color: var(--secondary);
+    color: var(--secondary);
+    background: var(--card);
   }
 
-  mark {
-    background: transparent;
-    color: inherit;
-    padding: 0;
+  .prefs-bar {
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    padding: 12px 16px;
   }
 
-  body.highlight-ideas mark {
-    background: #F5D7A1;
-    color: #1A1A1A;
+  .prefs-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-box {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .hero-box {
+      padding: 32px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero-box {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr);
+      align-items: center;
+    }
+  }
+
+  .hero-art {
+    display: none;
+    overflow: hidden;
+    border: 2px solid var(--rule);
+    background: var(--surface);
+    color: var(--primary);
+  }
+
+  @media (min-width: 768px) {
+    .hero-art {
+      display: block;
+    }
+  }
+
+  .kicker {
+    margin-bottom: 10px;
+    font-size: 0.85rem;
     font-weight: 700;
-    padding: 2px 5px;
-  }
-
-  body.dark-mode.highlight-ideas mark {
-    background: #7A004B;
-    color: #FFF8EB;
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  select:focus-visible {
-    outline: 3px solid #1D39A8;
-    outline-offset: 2px;
-  }
-
-  body.dark-mode a:focus-visible,
-  body.dark-mode button:focus-visible,
-  body.dark-mode select:focus-visible {
-    outline: 3px solid #8CA8FF;
-    outline-offset: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--secondary);
   }
 
   h1 {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    line-height: 1.15;
-    margin-bottom: 8px;
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--primary);
   }
 
-  body.dark-mode h1 {
-    color: #FF66B2;
+  .hero-lead {
+    max-width: 58ch;
+    font-size: 1rem;
   }
 
-  h2 {
-    color: #7A004B;
-    margin-bottom: 8px;
-    font-size: 1.35rem;
-  }
-
-  body.dark-mode h2 {
-    color: #FF66B2;
-  }
-
-  p {
-    margin-bottom: 12px;
-  }
-
-  p:last-child {
-    margin-bottom: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      transition: none !important;
-      animation: none !important;
+  @media (min-width: 640px) {
+    .hero-lead {
+      font-size: 1.125rem;
     }
+  }
+
+  .hero-nav {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-block {
+    margin-top: 38px;
+    scroll-margin-top: 24px;
+  }
+
+  .featured-head {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 2px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+    padding: 12px 0;
+  }
+
+  .archive-head {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .editorial-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--secondary);
+  }
+
+  .featured-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    .featured-grid.has-sides {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+
+  .side-stack {
+    display: grid;
+    gap: 20px;
+  }
+
+  .archive-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .archive-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .archive-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .post-card {
+    display: flex;
+    height: 100%;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .post-card.is-compact {
+    display: grid;
+  }
+
+  @media (min-width: 640px) {
+    .post-card.is-compact {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+
+  .cover-wrap {
+    border-bottom: 2px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .post-card.is-compact .cover-wrap {
+    border-bottom: 2px solid var(--rule);
+  }
+
+  @media (min-width: 640px) {
+    .post-card.is-compact .cover-wrap {
+      display: grid;
+      align-content: center;
+      border-right: 2px solid var(--rule);
+      border-bottom: none;
+    }
+  }
+
+  .cover-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--surface);
+  }
+
+  .cover-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cover-fallback {
+    height: 100%;
+    min-height: 150px;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+  }
+
+  .cover-fallback span {
+    border: 2px solid var(--rule);
+    background: var(--card);
+    padding: 4px 12px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .card-body.is-main {
+    padding: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .card-body.is-main {
+      padding: 24px;
+    }
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 0.88rem;
+  }
+
+  .cat-badge {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    padding: 2px 8px;
+    font-weight: 600;
+  }
+
+  .card-title {
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--primary);
+    font-size: 1.25rem;
+  }
+
+  .card-title.is-main {
+    font-size: 1.65rem;
+  }
+
+  @media (min-width: 640px) {
+    .card-title.is-main {
+      font-size: 1.9rem;
+    }
+  }
+
+  .card-summary {
+    margin-bottom: 4px;
+  }
+
+  .card-link {
+    margin-top: auto;
+  }
+
+  .full-article {
+    padding: 24px;
+    margin-top: 24px;
+    scroll-margin-top: 24px;
+  }
+
+  .full-article h2 {
+    margin: 10px 0 12px;
+    color: var(--primary);
+    font-size: 1.65rem;
+  }
+
+  .full-article p + p {
+    margin-top: 12px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .site-footer {
+    margin-top: 38px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 2px solid var(--rule);
+    padding-top: 20px;
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="bar" role="region" aria-label="Preferencias de lectura">
-    <a href="../index.html" class="btn" id="homeBtn">← Inicio</a>
-    <button type="button" class="btn btn-blue" id="langBtn">ES / EN</button>
-    <button type="button" class="btn" id="easyBtn" aria-pressed="false">Lectura fácil</button>
-    <button type="button" class="btn" id="markBtn" aria-pressed="false">Resaltar ideas</button>
-    <button type="button" class="btn" id="darkBtn" aria-pressed="false">Modo oscuro</button>
-    <select class="font-select" id="fontSel" aria-label="Tipo de letra">
-      <option value="'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif">Letra: Lexend</option>
-      <option value="'Atkinson Hyperlegible', 'Lexend', 'Open Sans', Verdana, Arial, sans-serif">Letra: Atkinson</option>
-      <option value="'Open Sans', 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif">Letra: Open Sans</option>
-      <option value="Verdana, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', sans-serif">Letra: Verdana</option>
-      <option value="Arial, 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', sans-serif">Letra: Arial</option>
-    </select>
+<div id="blog-top" lang="es" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend" class="blog-theme">
+  <div class="container">
+    <a href="#blog-content" class="btn skip-link" id="skipLink">Saltar al contenido</a>
+
+    <section aria-label="Preferencias de lectura" id="prefsRegion" class="panel prefs-bar">
+      <p id="prefLabel" style="font-weight:700;">Personaliza tu lectura</p>
+      <div class="prefs-controls">
+        <button type="button" class="btn btn-secondary" id="langBtn" aria-label="Switch to English">ES / EN</button>
+        <button type="button" class="btn" id="easyBtn" aria-pressed="false">Lectura fácil</button>
+        <button type="button" class="btn" id="highlightBtn" aria-pressed="false">Resaltar ideas</button>
+        <button type="button" class="btn" id="darkBtn" aria-pressed="false">Modo oscuro</button>
+        <select class="btn" id="fontSelect" aria-label="Tipo de letra">
+          <option value="lexend">Letra: Lexend</option>
+          <option value="atkinson">Letra: Atkinson Hyperlegible</option>
+          <option value="opensans">Letra: Open Sans</option>
+          <option value="verdana">Letra: Verdana</option>
+          <option value="arial">Letra: Arial</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="blog-content" tabindex="-1">
+      <header class="panel hero-box">
+        <div>
+          <p class="kicker" id="heroKicker">Neuroworkers · Blog personal</p>
+          <h1>Blog · Gabriela Castelli</h1>
+          <p class="hero-lead" id="heroLead">
+            <mark>Un espacio personal y gratuito</mark> para hablar de comunicación clara, accesibilidad, lectura fácil y trabajo digital.
+          </p>
+          <nav aria-label="Blog" class="hero-nav">
+            <a href="../index.html" class="btn" id="backHomeLink">← Volver al inicio</a>
+            <a href="#articulos" class="btn btn-secondary" id="browseArticlesLink">Ver todos los artículos ↓</a>
+          </nav>
+        </div>
+        <div class="hero-art">
+          <svg aria-hidden="true" viewBox="0 0 360 190" style="display:block;width:100%;" fill="none">
+            <defs>
+              <pattern id="editorial-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.5" fill="currentColor" opacity=".38" />
+              </pattern>
+            </defs>
+            <path d="M0 0h360v190H0z" fill="url(#editorial-dots)" />
+            <path d="M56 151h250m-230 12h207" stroke="var(--rule)" stroke-width="2" />
+            <path d="M237 48l47-22 36 92-50 21z" fill="var(--secondary)" stroke="var(--rule)" stroke-width="3" />
+            <path d="M73 45h172v101H73z" fill="var(--primary)" stroke="var(--rule)" stroke-width="3" />
+            <path d="M64 36h172v101H64z" fill="var(--card)" stroke="var(--rule)" stroke-width="3" />
+            <path d="M78 51h144m-144 14h144m-70 17h70m-70 12h70m-70 12h70m-70 12h53" stroke="var(--rule)" stroke-width="3" />
+            <path d="M78 79h61v43H78z" fill="var(--surface)" stroke="var(--rule)" stroke-width="3" />
+            <path d="m87 115 13-14 7 7 10-15 13 22" stroke="var(--primary)" stroke-width="3" />
+            <path d="M253 151l4-25 52-56 15 14-53 56z" fill="var(--surface)" stroke="var(--rule)" stroke-width="3" />
+            <path d="m257 126 14 14m31-62 15 14M36 79v20m-10-10h20m278-54v20m-10-10h20" stroke="var(--rule)" stroke-width="3" />
+          </svg>
+        </div>
+      </header>
+
+      <section aria-labelledby="featured-heading" class="section-block">
+        <div class="featured-head">
+          <h2 id="featured-heading" class="section-title">
+            <span aria-hidden="true" style="margin-right:10px;color:var(--secondary);">✦</span><span id="featuredTitleText">En portada</span>
+          </h2>
+          <span class="editorial-tag" id="editorialPicksText">Selección editorial</span>
+        </div>
+        <div id="featuredContainer"></div>
+      </section>
+
+      <section id="articulos" aria-labelledby="archive-heading" class="section-block">
+        <div class="archive-head">
+          <h2 id="archive-heading" class="section-title"><span id="archiveTitleText">Todos los artículos</span></h2>
+          <label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0.9rem;font-weight:600;">
+            <span id="categoryLabelText">Categoría</span>
+            <select class="btn" id="categoryFilter"></select>
+          </label>
+        </div>
+        <p role="status" id="articleCountStatus" style="margin-bottom:16px;font-size:0.9rem;"></p>
+        <div id="archiveContainer"></div>
+      </section>
+
+      <section id="lectura-articulos" aria-label="Lectura de artículos" class="section-block">
+        <div id="fullArticlesContainer"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Gabriela Castelli · Neuroworkers</strong><br>
+        <span id="footerNoteText">Contenido gratuito y accesible.</span>
+      </p>
+      <a href="#blog-top" class="btn" id="backTopLink">Volver arriba ↑</a>
+    </footer>
   </div>
-
-  <header class="header">
-    <h1 id="blogTitle">Blog de Gabriela Castelli</h1>
-    <p id="blogSubtitle">Comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.</p>
-  </header>
-
-  <main>
-    <article class="card">
-      <h2 id="postTitle">Primer artículo</h2>
-      <p id="postBody"><mark>Escribe aquí tu artículo cuando quieras.</mark> Puedes copiar este bloque y pegarlo debajo para añadir más entradas.</p>
-    </article>
-  </main>
 </div>
 
 <script>
-var currentLang = 'es';
-
-var blogCopy = {
-  es: {
-    pageTitle: 'Blog · Gabriela Castelli',
-    homeBtn: '← Inicio',
-    blogTitle: 'Blog de Gabriela Castelli',
-    blogSubtitle: 'Comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.',
-    postTitle: 'Primer artículo',
-    postBody: '<mark>Escribe aquí tu artículo cuando quieras.</mark> Puedes copiar este bloque y pegarlo debajo para añadir más entradas.'
+// Aquí puedes agregar o editar tus artículos sin base de datos ni Payload.
+// Si pones featured: true aparecen en "En portada" (el primero es el principal y los dos siguientes van a la derecha).
+var articles = [
+  {
+    id: 'art-1',
+    slug: 'comunicacion-clara-y-lectura-facil',
+    title: {
+      es: 'Comunicación clara y lectura fácil en espacios digitales',
+      en: 'Clear communication and easy reading in digital spaces'
+    },
+    summary: {
+      es: 'Claves prácticas para escribir textos directos, legibles y respetuosos con distintos ritmos de lectura.',
+      en: 'Practical tips for writing direct, legible texts that respect different reading paces.'
+    },
+    body: {
+      es: [
+        '<mark>Escribir con claridad no es empobrecer las ideas; es quitar barreras innecesarias para que más personas puedan leer y decidir por sí mismas.</mark>',
+        'Puedes editar este texto directamente desde la web de GitHub o copiar este bloque dentro del arreglo articles para publicar nuevos artículos cuando lo desees.'
+      ],
+      en: [
+        '<mark>Writing clearly does not simplify ideas away; it removes unnecessary barriers so more people can read and decide for themselves.</mark>',
+        'You can edit this text directly on the GitHub website or copy this block inside the articles array to publish new posts whenever you want.'
+      ]
+    },
+    image: '../logo-gc.jpeg',
+    alt: {
+      es: 'Ilustración de portada para artículo sobre comunicación clara',
+      en: 'Cover illustration for article on clear communication'
+    },
+    category: 'comunicacion-clara',
+    featured: true,
+    publishedAt: '2026-12-08'
   },
-  en: {
-    pageTitle: 'Blog · Gabriela Castelli',
-    homeBtn: '← Home',
-    blogTitle: "Gabriela Castelli's Blog",
-    blogSubtitle: 'Clear communication, digital accessibility, easy reading, and remote work.',
-    postTitle: 'First post',
-    postBody: '<mark>Write your article here whenever you want.</mark> You can copy this block and paste it below to add more posts.'
+  {
+    id: 'art-2',
+    slug: 'guias-en-lectura-facil-para-el-dia-a-dia',
+    title: {
+      es: 'Guías en lectura fácil para el trabajo y la vida diaria',
+      en: 'Easy-to-read guides for work and daily life'
+    },
+    summary: {
+      es: 'Cómo organizar pasos concretos y apoyos visuales pensados para personas neurodivergentes o con síndrome de Down.',
+      en: 'How to organize concrete steps and visual supports designed for neurodivergent people or people with Down syndrome.'
+    },
+    body: {
+      es: [
+        '<mark>Los pasos breves, los contrastes cuidando la vista y las opciones de tipografía ayudan a sostener la autonomía cotidiana.</mark>',
+        'Añade aquí el contenido completo de tu artículo o enlaza a tus materiales abiertos en Neuroworkers.'
+      ],
+      en: [
+        '<mark>Short steps, eye-friendly contrast, and font choices help support everyday autonomy.</mark>',
+        'Add your full article text here or link to your open materials in Neuroworkers.'
+      ]
+    },
+    image: '',
+    alt: {
+      es: 'Ilustración de lectura fácil',
+      en: 'Easy reading illustration'
+    },
+    category: 'lectura-facil',
+    featured: true,
+    publishedAt: '2026-12-05'
+  },
+  {
+    id: 'art-3',
+    slug: 'trabajo-remoto-ordenado-sin-saturacion',
+    title: {
+      es: 'Trabajo remoto ordenado sin saturación',
+      en: 'Organized remote work without overload'
+    },
+    summary: {
+      es: 'Rutinas simples y herramientas digitales para sostener proyectos independientes con calma.',
+      en: 'Simple routines and digital tools to sustain independent projects calmly.'
+    },
+    body: {
+      es: [
+        '<mark>Trabajar a distancia funciona mejor cuando el entorno es predecible y cada paso tiene un propósito claro.</mark>',
+        'Escribe aquí el desarrollo de este artículo cuando quieras.'
+      ],
+      en: [
+        '<mark>Remote work flows better when the environment is predictable and each step has a clear purpose.</mark>',
+        'Write the full text of this post here whenever you want.'
+      ]
+    },
+    image: '',
+    alt: {
+      es: 'Ilustración de trabajo remoto',
+      en: 'Remote work illustration'
+    },
+    category: 'trabajo-digital',
+    featured: true,
+    publishedAt: '2026-12-01'
   }
-};
+];
 
-function syncLabels() {
-  var isDark = document.body.classList.contains('dark-mode');
-  var isEasy = document.body.classList.contains('easy-read');
-  var isHigh = document.body.classList.contains('highlight-ideas');
+var categories = [
+  { value: 'comunicacion-clara', es: 'Comunicación clara', en: 'Clear communication' },
+  { value: 'accesibilidad', es: 'Accesibilidad', en: 'Accessibility' },
+  { value: 'lectura-facil', es: 'Lectura fácil', en: 'Easy reading' },
+  { value: 'trabajo-digital', es: 'Trabajo digital', en: 'Digital work' }
+];
 
-  document.getElementById('easyBtn').textContent = currentLang === 'es'
-    ? (isEasy ? 'Lectura fácil ✓' : 'Lectura fácil')
-    : (isEasy ? 'Easy read ✓' : 'Easy read');
+var STORAGE_KEY = 'neuroworkers-blog-reading';
+var validFonts = ['lexend', 'atkinson', 'opensans', 'verdana', 'arial'];
+var defaults = { language: 'es', easy: false, highlight: false, dark: false, font: 'lexend' };
+var prefs = Object.assign({}, defaults);
+var currentFilter = 'all';
 
-  document.getElementById('markBtn').textContent = currentLang === 'es'
-    ? (isHigh ? 'Resaltar ideas ✓' : 'Resaltar ideas')
-    : (isHigh ? 'Highlight ideas ✓' : 'Highlight ideas');
-
-  document.getElementById('darkBtn').textContent = currentLang === 'es'
-    ? (isDark ? 'Modo claro' : 'Modo oscuro')
-    : (isDark ? 'Light mode' : 'Dark mode');
+function loadPrefs() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    prefs = {
+      language: saved.language === 'en' ? 'en' : 'es',
+      easy: saved.easy === true,
+      highlight: saved.highlight === true,
+      dark: saved.dark === true,
+      font: validFonts.indexOf(saved.font) !== -1 ? saved.font : 'lexend'
+    };
+  } catch (e) {
+    prefs = Object.assign({}, defaults);
+  }
 }
 
-document.getElementById('easyBtn').addEventListener('click', function() {
-  var active = document.body.classList.toggle('easy-read');
-  this.setAttribute('aria-pressed', String(active));
-  this.classList.toggle('active', active);
-  syncLabels();
+function savePrefs() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+  } catch (e) {}
+}
+
+function formatDate(dateStr, lang) {
+  try {
+    return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(dateStr));
+  } catch (e) {
+    return dateStr;
+  }
+}
+
+function getCategoryLabel(catValue, lang) {
+  var found = categories.find(function(c) { return c.value === catValue; });
+  if (!found) return catValue;
+  return lang === 'en' ? found.en : found.es;
+}
+
+function coverMarkup(article, eager) {
+  var lang = prefs.language;
+  var altText = article.alt ? (article.alt[lang] || article.alt.es || '') : '';
+  if (article.image) {
+    return (
+      '<div class="cover-wrap">' +
+        '<div class="cover-frame">' +
+          '<img src="' + article.image + '" alt="' + altText.replace(/"/g, '&quot;') + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
+          '<div class="cover-fallback" style="display:none;"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+  return (
+    '<div class="cover-wrap">' +
+      '<div class="cover-frame">' +
+        '<div class="cover-fallback"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function cardMarkup(article, mode) {
+  var lang = prefs.language;
+  var isMain = mode === 'main';
+  var isCompact = mode === 'compact';
+  var title = article.title[lang] || article.title.es;
+  var summary = article.summary[lang] || article.summary.es;
+  var catLabel = getCategoryLabel(article.category, lang);
+  var dateText = formatDate(article.publishedAt, lang);
+  var descId = 'desc-' + mode + '-' + article.id;
+
+  return (
+    '<article class="panel post-card' + (isCompact ? ' is-compact' : '') + '">' +
+      coverMarkup(article, isMain || isCompact) +
+      '<div class="card-body' + (isMain ? ' is-main' : '') + '">' +
+        '<div class="meta-row">' +
+          '<span class="cat-badge">' + catLabel + '</span>' +
+          '<time datetime="' + article.publishedAt + '">' + dateText + '</time>' +
+        '</div>' +
+        '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
+        '<p class="card-summary">' + summary + '</p>' +
+        '<a href="#post-' + article.id + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
+          (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
+          '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
+        '</a>' +
+      '</div>' +
+    '</article>'
+  );
+}
+
+function renderFeatured() {
+  var container = document.getElementById('featuredContainer');
+  var featured = articles.filter(function(a) { return a.featured; });
+  var lang = prefs.language;
+
+  if (!featured.length) {
+    container.innerHTML = '<p class="panel" style="padding:20px;">' +
+      (lang === 'es' ? 'Por ahora no hay artículos destacados.' : 'There are no featured articles yet.') +
+      '</p>';
+    return;
+  }
+
+  var sides = featured.slice(1, 3);
+  var html = '<div class="featured-grid' + (sides.length ? ' has-sides' : '') + '">';
+  html += cardMarkup(featured[0], 'main');
+  if (sides.length) {
+    html += '<div class="side-stack">';
+    sides.forEach(function(item) {
+      html += cardMarkup(item, 'compact');
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderCategorySelect() {
+  var select = document.getElementById('categoryFilter');
+  var lang = prefs.language;
+  var options = '<option value="all">' + (lang === 'es' ? 'Todas' : 'All topics') + '</option>';
+  categories.forEach(function(cat) {
+    var selected = currentFilter === cat.value ? ' selected' : '';
+    options += '<option value="' + cat.value + '"' + selected + '>' + (lang === 'es' ? cat.es : cat.en) + '</option>';
+  });
+  select.innerHTML = options;
+}
+
+function renderArchive() {
+  var container = document.getElementById('archiveContainer');
+  var statusEl = document.getElementById('articleCountStatus');
+  var lang = prefs.language;
+  var listed = currentFilter === 'all'
+    ? articles
+    : articles.filter(function(a) { return a.category === currentFilter; });
+
+  if (lang === 'es') {
+    statusEl.textContent = listed.length + ' ' + (listed.length === 1 ? 'artículo' : 'artículos');
+  } else {
+    statusEl.textContent = listed.length + ' ' + (listed.length === 1 ? 'article' : 'articles');
+  }
+
+  if (!listed.length) {
+    container.innerHTML = '<p class="panel" style="padding:20px;">' +
+      (lang === 'es' ? 'No hay artículos para mostrar en esta categoría.' : 'There are no articles to show in this category.') +
+      '</p>';
+    return;
+  }
+
+  var html = '<div class="archive-grid">';
+  listed.forEach(function(article) {
+    html += cardMarkup(article, 'list');
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderFullArticles() {
+  var container = document.getElementById('fullArticlesContainer');
+  var lang = prefs.language;
+  var html = '';
+
+  articles.forEach(function(article) {
+    var title = article.title[lang] || article.title.es;
+    var paragraphs = article.body[lang] || article.body.es || [];
+    var catLabel = getCategoryLabel(article.category, lang);
+
+    html += '<article id="post-' + article.id + '" class="panel full-article">' +
+      '<div class="meta-row">' +
+        '<span class="cat-badge">' + catLabel + '</span>' +
+        '<time datetime="' + article.publishedAt + '">' + formatDate(article.publishedAt, lang) + '</time>' +
+      '</div>' +
+      '<h2>' + title + '</h2>';
+
+    paragraphs.forEach(function(pHtml) {
+      html += '<p class="article-text">' + pHtml + '</p>';
+    });
+
+    html += '</article>';
+  });
+
+  container.innerHTML = html;
+}
+
+function applyUI() {
+  var root = document.getElementById('blog-top');
+  var en = prefs.language === 'en';
+
+  document.documentElement.lang = prefs.language;
+  root.setAttribute('lang', prefs.language);
+  root.setAttribute('data-dark', String(prefs.dark));
+  root.setAttribute('data-easy', String(prefs.easy));
+  root.setAttribute('data-highlight', String(prefs.highlight));
+  root.setAttribute('data-font', prefs.font);
+
+  document.getElementById('pageTitle').textContent = en ? 'Blog · Gabriela Castelli' : 'Blog · Gabriela Castelli';
+  document.getElementById('skipLink').textContent = en ? 'Skip to content' : 'Saltar al contenido';
+  document.getElementById('prefsRegion').setAttribute('aria-label', en ? 'Reading preferences' : 'Preferencias de lectura');
+  document.getElementById('prefLabel').textContent = en ? 'Customize your reading' : 'Personaliza tu lectura';
+  document.getElementById('langBtn').setAttribute('aria-label', en ? 'Cambiar a español' : 'Switch to English');
+
+  var easyBtn = document.getElementById('easyBtn');
+  easyBtn.setAttribute('aria-pressed', String(prefs.easy));
+  easyBtn.innerHTML = (en ? 'Easy reading' : 'Lectura fácil') + (prefs.easy ? ' <span aria-hidden="true">✓</span>' : '');
+
+  var highBtn = document.getElementById('highlightBtn');
+  highBtn.setAttribute('aria-pressed', String(prefs.highlight));
+  highBtn.innerHTML = (en ? 'Highlight ideas' : 'Resaltar ideas') + (prefs.highlight ? ' <span aria-hidden="true">✓</span>' : '');
+
+  var darkBtn = document.getElementById('darkBtn');
+  darkBtn.setAttribute('aria-pressed', String(prefs.dark));
+  darkBtn.innerHTML = (en ? 'Dark mode' : 'Modo oscuro') + (prefs.dark ? ' <span aria-hidden="true">✓</span>' : '');
+
+  var fontSelect = document.getElementById('fontSelect');
+  fontSelect.setAttribute('aria-label', en ? 'Reading font' : 'Tipo de letra');
+  fontSelect.value = prefs.font;
+  var fontLabels = {
+    lexend: 'Lexend',
+    atkinson: 'Atkinson Hyperlegible',
+    opensans: 'Open Sans',
+    verdana: 'Verdana',
+    arial: 'Arial'
+  };
+  Array.prototype.forEach.call(fontSelect.options, function(opt) {
+    var baseName = fontLabels[opt.value] || opt.value;
+    opt.textContent = (en ? 'Font: ' : 'Letra: ') + baseName;
+  });
+
+  document.getElementById('heroKicker').textContent = en ? 'Neuroworkers · Personal blog' : 'Neuroworkers · Blog personal';
+  document.getElementById('heroLead').innerHTML = en
+    ? '<mark>A free, personal space</mark> about clear communication, accessibility, easy reading and digital work.'
+    : '<mark>Un espacio personal y gratuito</mark> para hablar de comunicación clara, accesibilidad, lectura fácil y trabajo digital.';
+
+  document.getElementById('backHomeLink').textContent = en ? '← Back to home' : '← Volver al inicio';
+  document.getElementById('browseArticlesLink').textContent = en ? 'Browse articles ↓' : 'Ver todos los artículos ↓';
+  document.getElementById('featuredTitleText').textContent = en ? 'Featured stories' : 'En portada';
+  document.getElementById('editorialPicksText').textContent = en ? 'Editor’s picks' : 'Selección editorial';
+  document.getElementById('archiveTitleText').textContent = en ? 'All articles' : 'Todos los artículos';
+  document.getElementById('categoryLabelText').textContent = en ? 'Category' : 'Categoría';
+  document.getElementById('footerNoteText').textContent = en ? 'Free and accessible content.' : 'Contenido gratuito y accesible.';
+  document.getElementById('backTopLink').textContent = en ? 'Back to top ↑' : 'Volver arriba ↑';
+
+  renderCategorySelect();
+  renderFeatured();
+  renderArchive();
+  renderFullArticles();
+}
+
+loadPrefs();
+applyUI();
+
+document.getElementById('langBtn').addEventListener('click', function() {
+  prefs.language = prefs.language === 'es' ? 'en' : 'es';
+  savePrefs();
+  applyUI();
 });
 
-document.getElementById('markBtn').addEventListener('click', function() {
-  var active = document.body.classList.toggle('highlight-ideas');
-  this.setAttribute('aria-pressed', String(active));
-  this.classList.toggle('active', active);
-  syncLabels();
+document.getElementById('easyBtn').addEventListener('click', function() {
+  prefs.easy = !prefs.easy;
+  savePrefs();
+  applyUI();
+});
+
+document.getElementById('highlightBtn').addEventListener('click', function() {
+  prefs.highlight = !prefs.highlight;
+  savePrefs();
+  applyUI();
 });
 
 document.getElementById('darkBtn').addEventListener('click', function() {
-  var active = document.body.classList.toggle('dark-mode');
-  this.setAttribute('aria-pressed', String(active));
-  this.classList.toggle('active', active);
-  syncLabels();
+  prefs.dark = !prefs.dark;
+  savePrefs();
+  applyUI();
 });
 
-document.getElementById('fontSel').addEventListener('change', function(e) {
-  document.body.style.fontFamily = e.target.value;
+document.getElementById('fontSelect').addEventListener('change', function(e) {
+  prefs.font = e.target.value;
+  savePrefs();
+  applyUI();
 });
 
-document.getElementById('langBtn').addEventListener('click', function() {
-  currentLang = currentLang === 'es' ? 'en' : 'es';
-  document.documentElement.lang = currentLang;
-  var dict = blogCopy[currentLang];
-  Object.keys(dict).forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.innerHTML = dict[id];
-  });
-  syncLabels();
+document.getElementById('categoryFilter').addEventListener('change', function(e) {
+  currentFilter = e.target.value;
+  renderArchive();
 });
 </script>
 </body>
