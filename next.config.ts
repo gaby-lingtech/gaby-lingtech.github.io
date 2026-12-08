@@ -31,6 +31,13 @@ const nextConfig: NextConfig = {
     root: path.resolve(dirname),
   },
   output: 'standalone',
+  async redirects() {
+    return [
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/blog/index.html', destination: '/blog', permanent: true },
+      { source: '/servicios/index.html', destination: '/servicios', permanent: true },
+    ]
+  },
   images: {
     loader: 'custom',
     loaderFile: './figma-image-loader.ts',

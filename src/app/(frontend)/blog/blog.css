@@ -1,0 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap");
+
+.blog-theme {
+  --bg: #FFF8EB;
+  --surface: #F5D7A1;
+  --primary: #7A004B;
+  --secondary: #1D39A8;
+  --ink: #1A1A1A;
+  --card: #FFF8EB;
+  --rule: #1A1A1A;
+  --on-action: #FFF8EB;
+  font-family: Lexend, 'Atkinson Hyperlegible', sans-serif;
+  line-height: 1.65;
+}
+.blog-theme[data-dark="true"] {
+  color-scheme: dark;
+  --bg: #141414;
+  --surface: #2A2A2A;
+  --primary: #FF66B2;
+  --secondary: #8CA8FF;
+  --ink: #FFF8EB;
+  --card: #1F1F1F;
+  --rule: #FF66B2;
+  --on-action: #141414;
+}
+.blog-theme[data-font="atkinson"] { font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; }
+.blog-theme[data-font="opensans"] { font-family: 'Open Sans', Verdana, sans-serif; }
+.blog-theme[data-font="verdana"] { font-family: Verdana, sans-serif; }
+.blog-theme[data-font="arial"] { font-family: Arial, sans-serif; }
+.blog-theme[data-easy="true"] :is(p, .article-text) { line-height: 1.95; max-width: 54ch; }
+.blog-theme mark { color: inherit; background: transparent; }
+.blog-theme[data-highlight="true"] mark { color: var(--on-action); background: var(--primary); }
+.blog-theme :focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
