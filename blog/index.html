@@ -469,6 +469,19 @@
     font-size: 1.65rem;
   }
 
+  .takeaway-box {
+    border-left: 4px solid var(--primary);
+    background: var(--surface);
+    padding: 12px 16px;
+    margin: 14px 0 16px;
+  }
+
+  .takeaway-title {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
   .full-article p + p {
     margin-top: 12px;
   }
@@ -511,7 +524,7 @@
         <button type="button" class="btn" id="darkBtn" aria-pressed="false">Modo oscuro</button>
         <select class="btn" id="fontSelect" aria-label="Tipo de letra">
           <option value="lexend">Letra: Lexend</option>
-          <option value="atkinson">Letra: Atkinson Hyperlegible</option>
+          <option value="atkinson">Letra: Atkinson</option>
           <option value="opensans">Letra: Open Sans</option>
           <option value="verdana">Letra: Verdana</option>
           <option value="arial">Letra: Arial</option>
@@ -591,8 +604,6 @@
 </div>
 
 <script>
-// Aquí puedes agregar o editar tus artículos sin base de datos ni Payload.
-// Si pones featured: true aparecen en "En portada" (el primero es el principal y los dos siguientes van a la derecha).
 var articles = [
   {
     id: 'art-1',
@@ -604,6 +615,10 @@ var articles = [
     summary: {
       es: 'Claves prácticas para escribir textos directos, legibles y respetuosos con distintos ritmos de lectura.',
       en: 'Practical tips for writing direct, legible texts that respect different reading paces.'
+    },
+    takeaway: {
+      es: 'Escribir con claridad quita barreras y ayuda a que más personas entiendan.',
+      en: 'Writing clearly removes barriers and helps more people understand.'
     },
     body: {
       es: [
@@ -635,6 +650,10 @@ var articles = [
       es: 'Cómo organizar pasos concretos y apoyos visuales pensados para personas neurodivergentes o con síndrome de Down.',
       en: 'How to organize concrete steps and visual supports designed for neurodivergent people or people with Down syndrome.'
     },
+    takeaway: {
+      es: 'Los pasos cortos y el buen contraste cuidan la calma y la autonomía.',
+      en: 'Short steps and clear contrast support calm and independence.'
+    },
     body: {
       es: [
         '<mark>Los pasos breves, los contrastes cuidando la vista y las opciones de tipografía ayudan a sostener la autonomía cotidiana.</mark>',
@@ -664,6 +683,10 @@ var articles = [
     summary: {
       es: 'Rutinas simples y herramientas digitales para sostener proyectos independientes con calma.',
       en: 'Simple routines and digital tools to sustain independent projects calmly.'
+    },
+    takeaway: {
+      es: 'Un entorno claro y un paso a la vez evitan la saturación.',
+      en: 'A clear workspace and one step at a time prevent overload.'
     },
     body: {
       es: [
@@ -855,9 +878,11 @@ function renderFullArticles() {
   var container = document.getElementById('fullArticlesContainer');
   var lang = prefs.language;
   var html = '';
+  var takeawayHeading = lang === 'es' ? 'Idea clave' : 'Key takeaway';
 
   articles.forEach(function(article) {
     var title = article.title[lang] || article.title.es;
+    var takeaway = article.takeaway ? (article.takeaway[lang] || article.takeaway.es || '') : '';
     var paragraphs = article.body[lang] || article.body.es || [];
     var catLabel = getCategoryLabel(article.category, lang);
 
@@ -867,6 +892,13 @@ function renderFullArticles() {
         '<time datetime="' + article.publishedAt + '">' + formatDate(article.publishedAt, lang) + '</time>' +
       '</div>' +
       '<h2>' + title + '</h2>';
+
+    if (takeaway) {
+      html += '<aside class="takeaway-box">' +
+        '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
+        '<p class="article-text"><mark>' + takeaway + '</mark></p>' +
+      '</aside>';
+    }
 
     paragraphs.forEach(function(pHtml) {
       html += '<p class="article-text">' + pHtml + '</p>';
@@ -912,7 +944,7 @@ function applyUI() {
   fontSelect.value = prefs.font;
   var fontLabels = {
     lexend: 'Lexend',
-    atkinson: 'Atkinson Hyperlegible',
+    atkinson: 'Atkinson',
     opensans: 'Open Sans',
     verdana: 'Verdana',
     arial: 'Arial'
