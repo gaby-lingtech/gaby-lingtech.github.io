@@ -1,3 +1,8 @@
+
+media:
+  input: blog/videos
+  output: /blog/videos
+
 content:
   - name: home
     label: Home page
@@ -11,7 +16,24 @@ content:
     label: Services index
     type: file
     path: servicios/index.html
-  - name: upcoming-articles
-    label: Upcoming articles
-    type: file
-    path: blog/articulos/proximamente.md
+  - name: articulos
+    label: Artículos
+    type: collection
+    path: blog/articulos
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha
+        type: date
+      - name: video_es
+        label: Video en español
+        type: file
+      - name: video_en
+        label: Video en inglés
+        type: file
+      - name: body
+        label: Contenido del artículo
+        type: rich-text
