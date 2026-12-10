@@ -1,0 +1,13 @@
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: index.html
+  - name: blog-index
+    label: Blog index
+    type: file
+    path: blog/index.html
+  - name: services-index
+    label: Services index
+    type: file
+    path: servicios/index.html
