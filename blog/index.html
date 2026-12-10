@@ -471,6 +471,18 @@
     font-size: 1.65rem;
   }
 
+  .article-video-wrap {
+    margin: 14px 0;
+  }
+
+  .article-video {
+    width: 100%;
+    max-width: 720px;
+    display: block;
+    border: 2px solid var(--rule);
+    background: var(--surface);
+  }
+
   .takeaway-box {
     border-left: 4px solid var(--primary);
     background: var(--surface);
@@ -714,6 +726,7 @@ var articles = [
         'You can edit this text directly on the GitHub website or copy this block inside the articles array to publish new posts whenever you want.'
       ]
     },
+    video: { es: '', en: '' },
     image: '../logo-gc.jpeg',
     alt: {
       es: 'Ilustración de portada para artículo sobre comunicación clara',
@@ -748,6 +761,7 @@ var articles = [
         'Add your full article text here or link to your open materials in Neuroworkers.'
       ]
     },
+    video: { es: '', en: '' },
     image: '',
     alt: {
       es: 'Ilustración de lectura fácil',
@@ -782,6 +796,7 @@ var articles = [
         'Write the full text of this post here whenever you want.'
       ]
     },
+    video: { es: '', en: '' },
     image: '',
     alt: {
       es: 'Ilustración de trabajo remoto',
@@ -841,6 +856,10 @@ function getCategoryLabel(catValue, lang) {
   return lang === 'en' ? found.en : found.es;
 }
 
+function escapeAttr(str) {
+  return String(str || '').replace(/"/g, '&quot;');
+}
+
 function coverMarkup(article, eager) {
   var lang = prefs.language;
   var altText = article.alt ? (article.alt[lang] || article.alt.es || '') : '';
@@ -848,7 +867,7 @@ function coverMarkup(article, eager) {
     return (
       '<div class="cover-wrap">' +
         '<div class="cover-frame">' +
-          '<img src="' + article.image + '" alt="' + altText.replace(/"/g, '&quot;') + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
+          '<img src="' + escapeAttr(article.image) + '" alt="' + escapeAttr(altText) + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
           '<div class="cover-fallback" style="display:none;"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
         '</div>' +
       '</div>'
@@ -879,11 +898,11 @@ function cardMarkup(article, mode) {
       '<div class="card-body' + (isMain ? ' is-main' : '') + '">' +
         '<div class="meta-row">' +
           '<span class="cat-badge">' + catLabel + '</span>' +
-          '<time datetime="' + article.publishedAt + '">' + dateText + '</time>' +
+          '<time datetime="' + escapeAttr(article.publishedAt) + '">' + dateText + '</time>' +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
         '<p class="card-summary">' + summary + '</p>' +
-        '<a href="#post-' + article.id + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
+        '<a href="#post-' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
           (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
           '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
         '</a>' +
@@ -969,13 +988,25 @@ function renderFullArticles() {
     var takeaway = article.takeaway ? (article.takeaway[lang] || article.takeaway.es || '') : '';
     var paragraphs = article.body[lang] || article.body.es || [];
     var catLabel = getCategoryLabel(article.category, lang);
+    var videoUrl = article.video
+      ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
+      : '';
 
-    html += '<article id="post-' + article.id + '" class="panel full-article">' +
+    html += '<article id="post-' + escapeAttr(article.id) + '" class="panel full-article">' +
       '<div class="meta-row">' +
         '<span class="cat-badge">' + catLabel + '</span>' +
-        '<time datetime="' + article.publishedAt + '">' + formatDate(article.publishedAt, lang) + '</time>' +
+        '<time datetime="' + escapeAttr(article.publishedAt) + '">' + formatDate(article.publishedAt, lang) + '</time>' +
       '</div>' +
       '<h2>' + title + '</h2>';
+
+    if (videoUrl) {
+      html += '<div class="article-video-wrap">' +
+        '<video class="article-video" controls preload="metadata">' +
+          '<source src="' + escapeAttr(videoUrl) + '">' +
+          (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
+        '</video>' +
+      '</div>';
+    }
 
     if (takeaway) {
       html += '<aside class="takeaway-box">' +
@@ -1097,8 +1128,104 @@ function applyUI() {
   syncGiscusWithBlog();
 }
 
+function parseMarkdownArticle(mdText, fallbackId) {
+  var match = mdText.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+  var meta = {};
+  var rawBody = mdText;
+
+  if (match) {
+    rawBody = match[2] || '';
+    var lines = match[1].split(/\r?\n/);
+    var currentKey = '';
+    lines.forEach(function(line) {
+      var blockMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*[|>]-?\s*$/);
+      if (blockMatch) {
+        currentKey = blockMatch[1];
+        meta[currentKey] = '';
+        return;
+      }
+      var kvMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
+      if (kvMatch && !/^\s+/.test(line)) {
+        currentKey = kvMatch[1];
+        var val = kvMatch[2].trim();
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        meta[currentKey] = val;
+        return;
+      }
+      if (currentKey && (/^\s+/.test(line) || line === '')) {
+        var cleanLine = line.replace(/^\s{2}/, '');
+        meta[currentKey] = meta[currentKey] ? (meta[currentKey] + '\n' + cleanLine) : cleanLine;
+      }
+    });
+  }
+
+  var esRaw = (meta.body_es || rawBody || '').trim();
+  var enRaw = (meta.body_en || esRaw || '').trim();
+
+  function toParagraphs(text) {
+    if (!text) return [];
+    return text
+      .split(/\r?\n\s*\r?\n/)
+      .map(function(p) { return p.trim(); })
+      .filter(Boolean)
+      .map(function(p) { return p.replace(/\r?\n/g, '<br>'); });
+  }
+
+  var titleEs = meta.title_es || 'Hola Neuroworker';
+  var titleEn = meta.title_en || titleEs;
+  var paragraphsEs = toParagraphs(esRaw);
+  var paragraphsEn = toParagraphs(enRaw);
+
+  return {
+    id: fallbackId || 'art-neuroworker',
+    slug: 'hola-neuroworker',
+    title: {
+      es: titleEs,
+      en: titleEn
+    },
+    summary: {
+      es: paragraphsEs[0] ? paragraphsEs[0].replace(/<[^>]+>/g, '').slice(0, 150) + '...' : titleEs,
+      en: paragraphsEn[0] ? paragraphsEn[0].replace(/<[^>]+>/g, '').slice(0, 150) + '...' : titleEn
+    },
+    takeaway: { es: '', en: '' },
+    body: {
+      es: paragraphsEs,
+      en: paragraphsEn
+    },
+    video: {
+      es: meta.video_es || '',
+      en: meta.video_en || ''
+    },
+    image: '',
+    alt: {
+      es: titleEs,
+      en: titleEn
+    },
+    category: 'comunicacion-clara',
+    featured: true,
+    publishedAt: meta.date || '2026-12-10'
+  };
+}
+
+function loadCmsArticle() {
+  fetch('articulos/2026-12-10-hola-neuroworker.md', { cache: 'no-store' })
+    .then(function(res) {
+      if (!res.ok) throw new Error('No se pudo cargar el artículo');
+      return res.text();
+    })
+    .then(function(mdText) {
+      var cmsPost = parseMarkdownArticle(mdText, 'art-neuroworker');
+      articles = [cmsPost].concat(articles.filter(function(a) { return a.id !== cmsPost.id; }));
+      applyUI();
+    })
+    .catch(function() {});
+}
+
 loadPrefs();
 applyUI();
+loadCmsArticle();
 
 document.getElementById('langBtn').addEventListener('click', function() {
   prefs.language = prefs.language === 'es' ? 'en' : 'es';
