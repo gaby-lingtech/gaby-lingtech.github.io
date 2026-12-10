@@ -21,19 +21,25 @@ content:
     type: collection
     path: blog/articulos
     fields:
-      - name: title
-        label: Título
+      - name: title_es
+        label: Título (ES)
         type: string
         required: true
+      - name: title_en
+        label: Title (EN)
+        type: string
       - name: date
         label: Fecha
         type: date
       - name: video_es
         label: Video en español
-        type: file
+        type: string
       - name: video_en
         label: Video en inglés
-        type: file
-      - name: body
-        label: Contenido del artículo
+        type: string
+      - name: body_es
+        label: Contenido (ES)
+        type: rich-text
+      - name: body_en
+        label: Content (EN)
         type: rich-text
