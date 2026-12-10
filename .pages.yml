@@ -11,3 +11,7 @@ content:
     label: Services index
     type: file
     path: servicios/index.html
+  - name: upcoming-articles
+    label: Upcoming articles
+    type: file
+    path: blog/articulos/proximamente.md
