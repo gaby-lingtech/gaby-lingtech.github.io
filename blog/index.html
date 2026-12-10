@@ -1245,7 +1245,7 @@ function parseMarkdownArticle(mdText, fallbackId) {
 }
 
 function loadCmsArticle() {
-  fetch('articulos/2026-12-10-hola-neuroworker.md', { cache: 'no-store' })
+  fetch('/blog/articulos/2026-12-10-hola-neuroworker.md', { cache: 'no-store' })
     .then(function(res) {
       if (!res.ok) throw new Error('No se pudo cargar el artículo');
       return res.text();
