@@ -1001,8 +1001,7 @@ function renderFullArticles() {
 
     if (videoUrl) {
       html += '<div class="article-video-wrap">' +
-        '<video class="article-video" controls preload="metadata">' +
-          '<source src="' + escapeAttr(videoUrl) + '">' +
+        '<video class="article-video" controls preload="metadata" src="' + escapeAttr(videoUrl) + '">' +
           (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
         '</video>' +
       '</div>';
@@ -1128,41 +1127,77 @@ function applyUI() {
   syncGiscusWithBlog();
 }
 
-function parseMarkdownArticle(mdText, fallbackId) {
-  var match = mdText.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-  var meta = {};
-  var rawBody = mdText;
+function cleanRichTextCell(str) {
+  return String(str || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .trim();
+}
 
-  if (match) {
-    rawBody = match[2] || '';
-    var lines = match[1].split(/\r?\n/);
-    var currentKey = '';
-    lines.forEach(function(line) {
-      var blockMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*[|>]-?\s*$/);
-      if (blockMatch) {
-        currentKey = blockMatch[1];
-        meta[currentKey] = '';
-        return;
+function parseMarkdownArticle(mdText, fallbackId) {
+  var meta = {};
+  var rawBody = '';
+
+  var lines = String(mdText || '').split(/\r?\n/);
+  var foundTable = false;
+
+  lines.forEach(function(line) {
+    var trimmed = line.trim();
+    if (!trimmed.startsWith('|')) return;
+    if (/^\|[\s:-]+\|[\s:-]+\|?$/.test(trimmed)) return;
+
+    var cells = trimmed.slice(1, trimmed.endsWith('|') ? -1 : trimmed.length).split('|');
+    if (cells.length >= 2) {
+      var key = cells[0].replace(/[*_`]/g, '').trim();
+      var val = cleanRichTextCell(cells.slice(1).join('|'));
+      if (key) {
+        meta[key] = val;
+        foundTable = true;
       }
-      var kvMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
-      if (kvMatch && !/^\s+/.test(line)) {
-        currentKey = kvMatch[1];
-        var val = kvMatch[2].trim();
-        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-          val = val.slice(1, -1);
+    }
+  });
+
+  if (!foundTable) {
+    var match = String(mdText || '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+    rawBody = mdText || '';
+
+    if (match) {
+      rawBody = match[2] || '';
+      var fmLines = match[1].split(/\r?\n/);
+      var currentKey = '';
+      fmLines.forEach(function(line) {
+        var blockMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*[|>]-?\s*$/);
+        if (blockMatch) {
+          currentKey = blockMatch[1];
+          meta[currentKey] = '';
+          return;
         }
-        meta[currentKey] = val;
-        return;
-      }
-      if (currentKey && (/^\s+/.test(line) || line === '')) {
-        var cleanLine = line.replace(/^\s{2}/, '');
-        meta[currentKey] = meta[currentKey] ? (meta[currentKey] + '\n' + cleanLine) : cleanLine;
-      }
-    });
+        var kvMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
+        if (kvMatch && !/^\s+/.test(line)) {
+          currentKey = kvMatch[1];
+          var val = kvMatch[2].trim();
+          if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+            val = val.slice(1, -1);
+          }
+          meta[currentKey] = cleanRichTextCell(val);
+          return;
+        }
+        if (currentKey && (/^\s+/.test(line) || line === '')) {
+          var cleanLine = line.replace(/^\s{2}/, '');
+          meta[currentKey] = meta[currentKey] ? (meta[currentKey] + '\n' + cleanLine) : cleanLine;
+        }
+      });
+    }
   }
 
-  var esRaw = (meta.body_es || rawBody || '').trim();
-  var enRaw = (meta.body_en || esRaw || '').trim();
+  var esRaw = cleanRichTextCell(meta.body_es || rawBody || '');
+  var enRaw = cleanRichTextCell(meta.body_en || esRaw || '');
 
   function toParagraphs(text) {
     if (!text) return [];
@@ -1173,7 +1208,7 @@ function parseMarkdownArticle(mdText, fallbackId) {
       .map(function(p) { return p.replace(/\r?\n/g, '<br>'); });
   }
 
-  var titleEs = meta.title_es || 'Hola Neuroworker';
+  var titleEs = meta.title_es || 'Hola Neuroworker!';
   var titleEn = meta.title_en || titleEs;
   var paragraphsEs = toParagraphs(esRaw);
   var paragraphsEn = toParagraphs(enRaw);
