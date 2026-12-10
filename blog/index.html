@@ -455,8 +455,12 @@
     margin-bottom: 4px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     overflow: hidden;
+  }
+
+  .post-card.is-compact .card-summary {
+    -webkit-line-clamp: 2;
   }
 
   .card-link {
@@ -470,9 +474,16 @@
   }
 
   .full-article h2 {
-    margin: 10px 0 12px;
+    margin: 12px 0 12px;
     color: var(--primary);
     font-size: 1.65rem;
+  }
+
+  .article-actions-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
   .article-video-wrap {
@@ -641,6 +652,10 @@
         </div>
       </header>
 
+      <section id="lectura-articulos" aria-label="Lectura de artículos" class="section-block" style="margin-top:24px;">
+        <div id="fullArticlesContainer"></div>
+      </section>
+
       <section aria-labelledby="featured-heading" class="section-block">
         <div class="featured-head">
           <h2 id="featured-heading" class="section-title">
@@ -661,10 +676,6 @@
         </div>
         <p role="status" id="articleCountStatus" style="margin-bottom:16px;font-size:0.9rem;"></p>
         <div id="archiveContainer"></div>
-      </section>
-
-      <section id="lectura-articulos" aria-label="Lectura de artículos" class="section-block">
-        <div id="fullArticlesContainer"></div>
       </section>
 
       <section id="comentarios" aria-labelledby="commentsHeading" class="panel full-article" style="margin-top:28px;">
@@ -824,6 +835,49 @@ var validFonts = ['lexend', 'atkinson', 'opensans', 'verdana', 'arial'];
 var defaults = { language: 'es', easy: false, highlight: false, dark: false, font: 'lexend' };
 var prefs = Object.assign({}, defaults);
 var currentFilter = 'all';
+var activeArticleId = '';
+
+function getArticleFromUrl() {
+  var hash = window.location.hash || '';
+  var match = hash.match(/^#articulo=(.+)$/);
+  if (!match) return '';
+  var target = decodeURIComponent(match[1]);
+  var found = articles.find(function(a) { return a.id === target || a.slug === target; });
+  return found ? found.id : '';
+}
+
+function setArticleUrl(articleId) {
+  var found = articles.find(function(a) { return a.id === articleId; });
+  var nextHash = found ? ('#articulo=' + encodeURIComponent(found.slug || found.id)) : '';
+  try {
+    var baseUrl = window.location.pathname + window.location.search + nextHash;
+    window.history.replaceState(null, '', baseUrl);
+  } catch (e) {
+    window.location.hash = nextHash;
+  }
+}
+
+function openArticle(articleId, shouldScroll) {
+  var found = articles.find(function(a) { return a.id === articleId || a.slug === articleId; });
+  if (!found) return;
+  activeArticleId = found.id;
+  setArticleUrl(found.id);
+  renderFullArticles();
+  if (shouldScroll !== false) {
+    var el = document.getElementById('lectura-articulos');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function closeArticle(shouldScroll) {
+  activeArticleId = '';
+  setArticleUrl('');
+  renderFullArticles();
+  if (shouldScroll) {
+    var el = document.getElementById('articulos');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 
 function loadPrefs() {
   try {
@@ -921,6 +975,7 @@ function cardMarkup(article, mode) {
   var catLabel = getCategoryLabel(article.category, lang);
   var dateText = formatDate(article.publishedAt, lang);
   var descId = 'desc-' + mode + '-' + article.id;
+  var articleHref = '#articulo=' + encodeURIComponent(article.slug || article.id);
 
   return (
     '<article class="panel post-card' + (isCompact ? ' is-compact' : '') + '">' +
@@ -932,7 +987,7 @@ function cardMarkup(article, mode) {
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
         '<p class="card-summary">' + summary + '</p>' +
-        '<a href="#post-' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
+        '<a href="' + escapeAttr(articleHref) + '" data-open-article="' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
           (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
           '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
         '</a>' +
@@ -982,9 +1037,11 @@ function renderArchive() {
   var container = document.getElementById('archiveContainer');
   var statusEl = document.getElementById('articleCountStatus');
   var lang = prefs.language;
-  var listed = currentFilter === 'all'
-    ? articles
+  var featuredIds = articles.filter(function(a) { return a.featured; }).slice(0, 3).map(function(a) { return a.id; });
+  var baseList = currentFilter === 'all'
+    ? articles.filter(function(a) { return featuredIds.indexOf(a.id) === -1; })
     : articles.filter(function(a) { return a.category === currentFilter; });
+  var listed = baseList.length ? baseList : articles;
 
   if (lang === 'es') {
     statusEl.textContent = listed.length + ' ' + (listed.length === 1 ? 'artículo' : 'artículos');
@@ -1010,49 +1067,65 @@ function renderArchive() {
 function renderFullArticles() {
   var container = document.getElementById('fullArticlesContainer');
   var lang = prefs.language;
-  var html = '';
+  if (!activeArticleId) {
+    container.innerHTML = '';
+    return;
+  }
+
+  var article = articles.find(function(a) { return a.id === activeArticleId; });
+  if (!article) {
+    container.innerHTML = '';
+    return;
+  }
+
   var takeawayHeading = lang === 'es' ? 'Idea clave' : 'Key takeaway';
+  var title = article.title[lang] || article.title.es;
+  var takeaway = article.takeaway ? (article.takeaway[lang] || article.takeaway.es || '') : '';
+  var paragraphs = article.body[lang] || article.body.es || [];
+  var catLabel = getCategoryLabel(article.category, lang);
+  var videoUrl = article.video
+    ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
+    : '';
+  var posterUrl = getCloudinaryPoster(videoUrl);
 
-  articles.forEach(function(article) {
-    var title = article.title[lang] || article.title.es;
-    var takeaway = article.takeaway ? (article.takeaway[lang] || article.takeaway.es || '') : '';
-    var paragraphs = article.body[lang] || article.body.es || [];
-    var catLabel = getCategoryLabel(article.category, lang);
-    var videoUrl = article.video
-      ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
-      : '';
-    var posterUrl = getCloudinaryPoster(videoUrl);
+  var html = '<article id="post-' + escapeAttr(article.id) + '" class="panel full-article">' +
+    '<div class="article-actions-top">' +
+      '<button type="button" class="btn" id="closeArticleBtn">' + (lang === 'es' ? '← Cerrar lectura' : '← Close article') + '</button>' +
+    '</div>' +
+    '<div class="meta-row">' +
+      '<span class="cat-badge">' + catLabel + '</span>' +
+      '<time datetime="' + escapeAttr(article.publishedAt) + '">' + formatDate(article.publishedAt, lang) + '</time>' +
+    '</div>' +
+    '<h2>' + title + '</h2>';
 
-    html += '<article id="post-' + escapeAttr(article.id) + '" class="panel full-article">' +
-      '<div class="meta-row">' +
-        '<span class="cat-badge">' + catLabel + '</span>' +
-        '<time datetime="' + escapeAttr(article.publishedAt) + '">' + formatDate(article.publishedAt, lang) + '</time>' +
-      '</div>' +
-      '<h2>' + title + '</h2>';
+  if (videoUrl) {
+    html += '<div class="article-video-wrap">' +
+      '<video class="article-video" controls preload="metadata"' + (posterUrl ? ' poster="' + escapeAttr(posterUrl) + '"' : '') + ' src="' + escapeAttr(videoUrl) + '">' +
+        (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
+      '</video>' +
+    '</div>';
+  }
 
-    if (videoUrl) {
-      html += '<div class="article-video-wrap">' +
-        '<video class="article-video" controls preload="metadata"' + (posterUrl ? ' poster="' + escapeAttr(posterUrl) + '"' : '') + ' src="' + escapeAttr(videoUrl) + '">' +
-          (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
-        '</video>' +
-      '</div>';
-    }
+  if (takeaway) {
+    html += '<aside class="takeaway-box">' +
+      '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
+      '<p class="article-text"><mark>' + takeaway + '</mark></p>' +
+    '</aside>';
+  }
 
-    if (takeaway) {
-      html += '<aside class="takeaway-box">' +
-        '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
-        '<p class="article-text"><mark>' + takeaway + '</mark></p>' +
-      '</aside>';
-    }
-
-    paragraphs.forEach(function(pHtml) {
-      html += '<p class="article-text">' + pHtml + '</p>';
-    });
-
-    html += '</article>';
+  paragraphs.forEach(function(pHtml) {
+    html += '<p class="article-text">' + pHtml + '</p>';
   });
 
+  html += '</article>';
   container.innerHTML = html;
+
+  var closeBtn = document.getElementById('closeArticleBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function() {
+      closeArticle(true);
+    });
+  }
 }
 
 function syncGiscusWithBlog() {
@@ -1286,14 +1359,30 @@ function loadCmsArticle() {
     .then(function(mdText) {
       var cmsPost = parseMarkdownArticle(mdText, 'art-neuroworker');
       articles = [cmsPost].concat(articles.filter(function(a) { return a.id !== cmsPost.id; }));
+      if (!activeArticleId) {
+        activeArticleId = getArticleFromUrl();
+      }
       applyUI();
     })
     .catch(function() {});
 }
 
 loadPrefs();
+activeArticleId = getArticleFromUrl();
 applyUI();
 loadCmsArticle();
+
+document.addEventListener('click', function(e) {
+  var trigger = e.target.closest('[data-open-article]');
+  if (!trigger) return;
+  e.preventDefault();
+  openArticle(trigger.getAttribute('data-open-article'), true);
+});
+
+window.addEventListener('hashchange', function() {
+  activeArticleId = getArticleFromUrl();
+  renderFullArticles();
+});
 
 document.getElementById('langBtn').addEventListener('click', function() {
   prefs.language = prefs.language === 'es' ? 'en' : 'es';
