@@ -453,6 +453,10 @@
 
   .card-summary {
     margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
   }
 
   .card-link {
@@ -860,14 +864,40 @@ function escapeAttr(str) {
   return String(str || '').replace(/"/g, '&quot;');
 }
 
+function getCloudinaryPoster(videoUrl) {
+  var url = String(videoUrl || '').trim();
+  if (!url) return '';
+  if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url)) {
+    return url
+      .replace('/video/upload/', '/video/upload/so_2,f_jpg/')
+      .replace(/\.(mov|mp4|webm|m4v)(\?.*)?$/i, '.jpg');
+  }
+  return '';
+}
+
+function resolveArticleImage(article, lang) {
+  if (typeof article.image === 'string' && article.image.trim()) {
+    return article.image.trim();
+  }
+  if (article.image && typeof article.image === 'object') {
+    var langImg = lang === 'en' ? (article.image.en || article.image.es) : (article.image.es || article.image.en);
+    if (langImg && String(langImg).trim()) return String(langImg).trim();
+  }
+  var videoUrl = article.video
+    ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
+    : '';
+  return getCloudinaryPoster(videoUrl);
+}
+
 function coverMarkup(article, eager) {
   var lang = prefs.language;
   var altText = article.alt ? (article.alt[lang] || article.alt.es || '') : '';
-  if (article.image) {
+  var imgSrc = resolveArticleImage(article, lang);
+  if (imgSrc) {
     return (
       '<div class="cover-wrap">' +
         '<div class="cover-frame">' +
-          '<img src="' + escapeAttr(article.image) + '" alt="' + escapeAttr(altText) + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
+          '<img src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(altText) + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
           '<div class="cover-fallback" style="display:none;"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
         '</div>' +
       '</div>'
@@ -991,6 +1021,7 @@ function renderFullArticles() {
     var videoUrl = article.video
       ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
       : '';
+    var posterUrl = getCloudinaryPoster(videoUrl);
 
     html += '<article id="post-' + escapeAttr(article.id) + '" class="panel full-article">' +
       '<div class="meta-row">' +
@@ -1001,7 +1032,7 @@ function renderFullArticles() {
 
     if (videoUrl) {
       html += '<div class="article-video-wrap">' +
-        '<video class="article-video" controls preload="metadata" src="' + escapeAttr(videoUrl) + '">' +
+        '<video class="article-video" controls preload="metadata"' + (posterUrl ? ' poster="' + escapeAttr(posterUrl) + '"' : '') + ' src="' + escapeAttr(videoUrl) + '">' +
           (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
         '</video>' +
       '</div>';
@@ -1212,6 +1243,8 @@ function parseMarkdownArticle(mdText, fallbackId) {
   var titleEn = meta.title_en || titleEs;
   var paragraphsEs = toParagraphs(esRaw);
   var paragraphsEn = toParagraphs(enRaw);
+  var plainEs = paragraphsEs[0] ? paragraphsEs[0].replace(/<[^>]+>/g, '') : titleEs;
+  var plainEn = paragraphsEn[0] ? paragraphsEn[0].replace(/<[^>]+>/g, '') : titleEn;
 
   return {
     id: fallbackId || 'art-neuroworker',
@@ -1221,8 +1254,8 @@ function parseMarkdownArticle(mdText, fallbackId) {
       en: titleEn
     },
     summary: {
-      es: paragraphsEs[0] ? paragraphsEs[0].replace(/<[^>]+>/g, '').slice(0, 150) + '...' : titleEs,
-      en: paragraphsEn[0] ? paragraphsEn[0].replace(/<[^>]+>/g, '').slice(0, 150) + '...' : titleEn
+      es: plainEs,
+      en: plainEn
     },
     takeaway: { es: '', en: '' },
     body: {
@@ -1233,7 +1266,7 @@ function parseMarkdownArticle(mdText, fallbackId) {
       es: meta.video_es || '',
       en: meta.video_en || ''
     },
-    image: '',
+    image: meta.image || meta.thumbnail || meta.cover || '',
     alt: {
       es: titleEs,
       en: titleEn
