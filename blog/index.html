@@ -839,32 +839,51 @@ var prefs = Object.assign({}, defaults);
 var currentFilter = 'all';
 var activeArticleId = '';
 
-function pickShortIdea(text, maxWords) {
+function pickShortIdea(text, maxWords, maxChars) {
   var clean = String(text || '').trim();
   if (!clean) return { lead: '', rest: '' };
-  var limit = maxWords || 8;
+  var wordLimit = maxWords || 14;
+  var charLimit = maxChars || 95;
+  var minCharForComma = 20;
 
-  var clauseMatch = clean.match(/^([^,;:.!?…]{12,68}?)[,;:.!?…](?:\s+|$)([\s\S]*)$/);
-  if (clauseMatch) {
-    var clauseWords = clauseMatch[1].trim().split(/\s+/);
-    if (clauseWords.length >= 3 && clauseWords.length <= limit) {
-      var sep = clean.charAt(clauseMatch[1].length);
-      var afterClause = clean.slice(clauseMatch[1].length + (sep ? 1 : 0)).trim();
+  var breakMatch = clean.match(/^(.{20,95}?)([,;:.!?…])(?:\s+|$)([\s\S]*)$/);
+  if (breakMatch) {
+    var phrase = breakMatch[1].trim();
+    var punct = breakMatch[2];
+    var after = breakMatch[3] ? breakMatch[3].trim() : '';
+    var phraseWords = phrase.split(/\s+/);
+    if (phrase.length >= minCharForComma && phrase.length <= charLimit && phraseWords.length <= wordLimit) {
+      if (punct === ',') {
+        return {
+          lead: phrase + ',',
+          rest: after ? (' ' + after) : ''
+        };
+      }
       return {
-        lead: clauseMatch[1].trim() + (sep && sep !== ',' ? sep : ''),
-        rest: afterClause ? ((sep === ',' ? ', ' : ' ') + afterClause) : ''
+        lead: phrase + punct,
+        rest: after ? (' ' + after) : ''
       };
     }
   }
 
   var words = clean.split(/\s+/);
-  if (words.length <= limit) {
+  if (words.length <= wordLimit && clean.length <= charLimit) {
     return { lead: clean, rest: '' };
   }
-  var cut = Math.min(limit, Math.max(4, limit - 1));
+
+  var chosen = [];
+  for (var i = 0; i < words.length && i < wordLimit; i++) {
+    var nextJoined = chosen.concat(words[i]).join(' ');
+    if (nextJoined.length > charLimit && chosen.length >= 4) break;
+    chosen.push(words[i]);
+  }
+  if (!chosen.length) chosen.push(words[0]);
+
+  var leadText = chosen.join(' ');
+  var restText = clean.slice(leadText.length).trim();
   return {
-    lead: words.slice(0, cut).join(' '),
-    rest: ' ' + words.slice(cut).join(' ')
+    lead: leadText,
+    rest: restText ? (' ' + restText) : ''
   };
 }
 
@@ -876,7 +895,7 @@ function formatKeyIdeas(htmlOrText, highlightEnabled, options) {
 
   var opts = options || {};
   var plain = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  var parts = pickShortIdea(plain, opts.maxWords || 8);
+  var parts = pickShortIdea(plain, opts.maxWords || 14, opts.maxChars || 95);
   if (!parts.lead) return raw;
   return '<span class="key-idea">' + parts.lead + '</span>' + parts.rest;
 }
@@ -1030,7 +1049,7 @@ function cardMarkup(article, mode) {
           '<time datetime="' + escapeAttr(article.publishedAt) + '">' + dateText + '</time>' +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        '<p class="card-summary">' + formatKeyIdeas(summary, prefs.highlight, { maxWords: 6 }) + '</p>' +
+        '<p class="card-summary">' + formatKeyIdeas(summary, prefs.highlight, { maxWords: 12, maxChars: 80 }) + '</p>' +
         '<a href="' + escapeAttr(articleHref) + '" data-open-article="' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
           (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
           '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
@@ -1153,12 +1172,12 @@ function renderFullArticles() {
   if (takeaway) {
     html += '<aside class="takeaway-box">' +
       '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
-      '<p class="article-text">' + formatKeyIdeas(takeaway, prefs.highlight, { maxWords: 9 }) + '</p>' +
+      '<p class="article-text">' + formatKeyIdeas(takeaway, prefs.highlight, { maxWords: 14, maxChars: 95 }) + '</p>' +
     '</aside>';
   }
 
   paragraphs.forEach(function(pHtml) {
-    html += '<p class="article-text">' + formatKeyIdeas(pHtml, prefs.highlight, { maxWords: 8 }) + '</p>';
+    html += '<p class="article-text">' + formatKeyIdeas(pHtml, prefs.highlight, { maxWords: 14, maxChars: 95 }) + '</p>';
   });
 
   html += '</article>';
