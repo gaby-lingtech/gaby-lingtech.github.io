@@ -26,6 +26,7 @@ jobs:
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
       )
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +38,8 @@ jobs:
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
-            Sigue GEMINI.md. Haz solo lo pedido de forma limpia y modular sin tocar otros archivos. Indica qué archivos creaste o modificaste.
+            Lee GEMINI.md y aplica el cambio solicitado en el archivo indicado.
+            Modifica solo los archivos necesarios, respeta la estructura existente y resume qué archivos cambiaste.
 
             Solicitud:
             ${{ github.event.comment.body || github.event.issue.body }}
