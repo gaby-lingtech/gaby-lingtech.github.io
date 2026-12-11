@@ -108,4 +108,4 @@ Este archivo define las reglas obligatorias que debe aplicar Gemini al generar o
 - **Archivo:** `servicios/diseno.html`
 - **Para quién es:** Personas, marcas, proyectos digitales, medios, empresas y ONGs que buscan soluciones visuales funcionales, adaptables y con impacto en distintos formatos.
 - **Qué incluye:** Diseño UI/UX, diseño web responsive (adaptado a distintos tamaños de pantalla) y edición de videos para distintas plataformas digitales, junto con otras áreas de diseño como identidad visual, piezas gráficas y recursos accesibles.
-- **Enlace Telegram:** `[https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o](https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o). 
+- **Enlace Telegram:** [https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o](https://t.me/respiraunminuto?text=Hola%2C%20vengo%20de%20tu%20website%20y%20quiero%20adquirir%20la%20Opci%C3%B3n%206%3A%20Dise%C3%B1o). 
