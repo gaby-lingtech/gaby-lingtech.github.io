@@ -778,6 +778,7 @@ var articles = [
       ]
     },
     video: { es: '', en: '' },
+    videoDescription: { es: '', en: '' },
     image: '../logo-gc.jpeg',
     alt: {
       es: 'Ilustración de portada sobre tecnología y accesibilidad',
@@ -813,6 +814,7 @@ var articles = [
       ]
     },
     video: { es: '', en: '' },
+    videoDescription: { es: '', en: '' },
     image: '',
     alt: {
       es: 'Ilustración sobre fintech y economía',
@@ -848,6 +850,7 @@ var articles = [
       ]
     },
     video: { es: '', en: '' },
+    videoDescription: { es: '', en: '' },
     image: '',
     alt: {
       es: 'Ilustración sobre criptoeconomía',
@@ -1215,6 +1218,9 @@ function renderFullArticles() {
   var videoUrl = article.video
     ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
     : '';
+  var videoDesc = article.videoDescription
+    ? (lang === 'en' ? (article.videoDescription.en || article.videoDescription.es) : (article.videoDescription.es || article.videoDescription.en))
+    : '';
   var posterUrl = getCloudinaryPoster(videoUrl);
 
   var html = '<article id="post-' + escapeAttr(article.id) + '" class="panel full-article">' +
@@ -1231,8 +1237,13 @@ function renderFullArticles() {
     html += '<div class="article-video-wrap">' +
       '<video class="article-video" controls preload="metadata"' + (posterUrl ? ' poster="' + escapeAttr(posterUrl) + '"' : '') + ' src="' + escapeAttr(videoUrl) + '">' +
         (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
-      '</video>' +
-    '</div>';
+      '</video>';
+    if (videoDesc) {
+      html += '<p class="article-text" style="margin-top:8px;">' +
+        formatKeyIdeas(videoDesc, prefs.highlight, { maxWords: 14, maxChars: 95 }) +
+      '</p>';
+    }
+    html += '</div>';
   }
 
   if (takeaway) {
@@ -1481,10 +1492,14 @@ function parseMarkdownArticle(mdText, fallbackId) {
       es: meta.video_es || '',
       en: meta.video_en || ''
     },
+    videoDescription: {
+      es: cleanRichTextCell(meta.video_desc_es || meta.video_desc || ''),
+      en: cleanRichTextCell(meta.video_desc_en || meta.video_desc || '')
+    },
     image: meta.image || meta.thumbnail || meta.cover || '',
     alt: {
-      es: titleEs,
-      en: titleEn
+      es: cleanRichTextCell(meta.alt_es || meta.alt || titleEs),
+      en: cleanRichTextCell(meta.alt_en || meta.alt || titleEn)
     },
     tags: parseTagsValue(meta),
     featured: meta.featured === 'false' ? false : true,
