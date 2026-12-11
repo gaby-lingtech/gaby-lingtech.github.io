@@ -44,6 +44,12 @@ content:
       - name: image
         label: Imagen de portada
         type: image
+      - name: alt_es
+        label: Texto alternativo (ES)
+        type: string
+      - name: alt_en
+        label: Alt text (EN)
+        type: string
       - name: video_es
         label: Video en español (URL de Cloudinary)
         type: string
