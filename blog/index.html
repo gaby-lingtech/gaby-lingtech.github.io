@@ -66,7 +66,7 @@
   }
 
   .blog-theme[data-highlight="true"] mark,
-  .blog-theme[data-highlight="true"] .auto-highlight {
+  .blog-theme[data-highlight="true"] .key-idea {
     color: var(--on-action);
     background: var(--primary);
     padding: 2px 5px;
@@ -840,12 +840,35 @@ var prefs = Object.assign({}, defaults);
 var currentFilter = 'all';
 var activeArticleId = '';
 
-function wrapHighlightableText(text, highlightEnabled) {
-  var raw = String(text || '');
+function splitFirstSentence(text) {
+  var clean = String(text || '').trim();
+  if (!clean) return { lead: '', rest: '' };
+  var match = clean.match(/^(.+?[.!?…](?:\s|$))([\s\S]*)$/);
+  if (match && match[1].length >= 18) {
+    return {
+      lead: match[1].trim(),
+      rest: match[2] ? (' ' + match[2].trim()) : ''
+    };
+  }
+  var cutAt = clean.slice(0, 110);
+  var spaceIdx = cutAt.lastIndexOf(' ');
+  var idx = spaceIdx > 40 ? spaceIdx : Math.min(clean.length, 95);
+  return {
+    lead: clean.slice(0, idx).trim(),
+    rest: clean.slice(idx)
+  };
+}
+
+function formatKeyIdeas(htmlOrText, highlightEnabled) {
+  var raw = String(htmlOrText || '');
   if (!raw.trim()) return '';
   if (!highlightEnabled) return raw;
-  if (/<mark\b|class="[^"]*auto-highlight/i.test(raw)) return raw;
-  return '<span class="auto-highlight">' + raw + '</span>';
+  if (/<mark\b|class="[^"]*key-idea/i.test(raw)) return raw;
+
+  var plain = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  var parts = splitFirstSentence(plain);
+  if (!parts.lead) return raw;
+  return '<span class="key-idea">' + parts.lead + '</span>' + parts.rest;
 }
 
 function getArticleFromUrl() {
@@ -997,7 +1020,7 @@ function cardMarkup(article, mode) {
           '<time datetime="' + escapeAttr(article.publishedAt) + '">' + dateText + '</time>' +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        '<p class="card-summary">' + wrapHighlightableText(summary, prefs.highlight) + '</p>' +
+        '<p class="card-summary">' + formatKeyIdeas(summary, prefs.highlight) + '</p>' +
         '<a href="' + escapeAttr(articleHref) + '" data-open-article="' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
           (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
           '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
@@ -1120,12 +1143,12 @@ function renderFullArticles() {
   if (takeaway) {
     html += '<aside class="takeaway-box">' +
       '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
-      '<p class="article-text">' + wrapHighlightableText(takeaway, prefs.highlight) + '</p>' +
+      '<p class="article-text">' + formatKeyIdeas(takeaway, prefs.highlight) + '</p>' +
     '</aside>';
   }
 
   paragraphs.forEach(function(pHtml) {
-    html += '<p class="article-text">' + wrapHighlightableText(pHtml, prefs.highlight) + '</p>';
+    html += '<p class="article-text">' + formatKeyIdeas(pHtml, prefs.highlight) + '</p>';
   });
 
   html += '</article>';
