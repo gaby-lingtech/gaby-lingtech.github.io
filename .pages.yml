@@ -1,7 +1,6 @@
-
 media:
-  input: blog/videos
-  output: /blog/videos
+  input: blog/imagenes
+  output: /blog/imagenes
 
 content:
   - name: home
@@ -31,11 +30,25 @@ content:
       - name: date
         label: Fecha
         type: date
+      - name: tags
+        label: Etiquetas
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: tecnologia, label: Tecnología }
+            - { value: fintech, label: Fintech }
+            - { value: economia, label: Economía }
+            - { value: criptoeconomia, label: Criptoeconomía }
+            - { value: accesibilidad, label: Accesibilidad }
+      - name: image
+        label: Imagen de portada
+        type: image
       - name: video_es
-        label: Video en español
+        label: Video en español (URL de Cloudinary)
         type: string
       - name: video_en
-        label: Video en inglés
+        label: Video en inglés (URL de Cloudinary)
         type: string
       - name: body_es
         label: Contenido (ES)
