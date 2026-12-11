@@ -56,6 +56,12 @@ content:
       - name: video_en
         label: Video en inglés (URL de Cloudinary)
         type: string
+      - name: video_desc_es
+        label: Descripción del video (ES)
+        type: string
+      - name: video_desc_en
+        label: Video description (EN)
+        type: string
       - name: body_es
         label: Contenido (ES)
         type: rich-text
