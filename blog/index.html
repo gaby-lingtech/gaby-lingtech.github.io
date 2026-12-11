@@ -4,7 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Blog · Gabriela Castelli</title>
-<meta name="description" content="Artículos sobre comunicación clara, accesibilidad, lectura fácil y trabajo digital.">
+<meta name="description" content="Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gaby-lingtech.github.io/blog/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Blog · Gabriela Castelli">
+<meta property="og:description" content="Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.">
+<meta property="og:image" content="https://gaby-lingtech.github.io/logo-gc.jpeg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Blog · Gabriela Castelli",
+  "description": "Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.",
+  "inLanguage": ["es", "en"],
+  "author": {
+    "@type": "Person",
+    "name": "Gabriela Castelli"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -428,6 +448,12 @@
     font-size: 0.88rem;
   }
 
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
   .cat-badge {
     border: 1px solid var(--rule);
     background: var(--surface);
@@ -626,7 +652,7 @@
           <p class="kicker" id="heroKicker">Neuroworkers · Blog personal</p>
           <h1>Blog · Gabriela Castelli</h1>
           <p class="hero-lead" id="heroLead">
-            <mark>Un espacio personal y gratuito</mark> para hablar de comunicación clara, accesibilidad, lectura fácil y trabajo digital.
+            <mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.
           </p>
           <nav aria-label="Blog" class="hero-nav">
             <a href="../index.html" class="btn" id="backHomeLink">← Volver al inicio</a>
@@ -672,7 +698,7 @@
         <div class="archive-head">
           <h2 id="archive-heading" class="section-title"><span id="archiveTitleText">Todos los artículos</span></h2>
           <label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0.9rem;font-weight:600;">
-            <span id="categoryLabelText">Categoría</span>
+            <span id="categoryLabelText">Etiqueta</span>
             <select class="btn" id="categoryFilter"></select>
           </label>
         </div>
@@ -717,119 +743,120 @@
 </div>
 
 <script>
+var categories = [
+  { value: 'tecnologia', es: 'Tecnología', en: 'Technology' },
+  { value: 'fintech', es: 'Fintech', en: 'Fintech' },
+  { value: 'economia', es: 'Economía', en: 'Economics' },
+  { value: 'criptoeconomia', es: 'Criptoeconomía', en: 'Cryptoeconomics' },
+  { value: 'accesibilidad', es: 'Accesibilidad', en: 'Accessibility' }
+];
+
 var articles = [
   {
     id: 'art-1',
-    slug: 'comunicacion-clara-y-lectura-facil',
+    slug: 'accesibilidad-digital-y-tecnologia-clara',
     title: {
-      es: 'Comunicación clara y lectura fácil en espacios digitales',
-      en: 'Clear communication and easy reading in digital spaces'
+      es: 'Accesibilidad digital y tecnología clara en espacios cotidianos',
+      en: 'Digital accessibility and clear technology in everyday spaces'
     },
     summary: {
-      es: 'Claves prácticas para escribir textos directos, legibles y respetuosos con distintos ritmos de lectura.',
-      en: 'Practical tips for writing direct, legible texts that respect different reading paces.'
+      es: 'Claves prácticas para diseñar interfaces y textos digitales comprensibles, legibles y accesibles.',
+      en: 'Practical keys for designing digital interfaces and texts that are clear, legible, and accessible.'
     },
     takeaway: {
-      es: 'Escribir con claridad quita barreras y ayuda a que más personas entiendan.',
-      en: 'Writing clearly removes barriers and helps more people understand.'
+      es: 'La accesibilidad quita barreras y amplía quién puede participar en la tecnología.',
+      en: 'Accessibility removes barriers and expands who can participate in technology.'
     },
     body: {
       es: [
-        '<mark>Escribir con claridad no es empobrecer las ideas; es quitar barreras innecesarias para que más personas puedan leer y decidir por sí mismas.</mark>',
-        'Puedes editar este texto directamente desde la web de GitHub o copiar este bloque dentro del arreglo articles para publicar nuevos artículos cuando lo desees.'
+        '<mark>Diseñar con accesibilidad no es reducir calidad; es quitar barreras innecesarias para que más personas puedan leer, navegar y decidir por sí mismas.</mark>',
+        'Puedes editar este texto desde Pages CMS o GitHub para publicar nuevos análisis cuando lo desees.'
       ],
       en: [
-        '<mark>Writing clearly does not simplify ideas away; it removes unnecessary barriers so more people can read and decide for themselves.</mark>',
-        'You can edit this text directly on the GitHub website or copy this block inside the articles array to publish new posts whenever you want.'
+        '<mark>Designing with accessibility does not lower quality; it removes unnecessary barriers so more people can read, navigate, and decide for themselves.</mark>',
+        'You can edit this text from Pages CMS or GitHub to publish new articles whenever you want.'
       ]
     },
     video: { es: '', en: '' },
     image: '../logo-gc.jpeg',
     alt: {
-      es: 'Ilustración de portada para artículo sobre comunicación clara',
-      en: 'Cover illustration for article on clear communication'
+      es: 'Ilustración de portada sobre tecnología y accesibilidad',
+      en: 'Cover illustration on technology and accessibility'
     },
-    category: 'comunicacion-clara',
+    tags: ['tecnologia', 'accesibilidad'],
     featured: true,
     publishedAt: '2026-12-08'
   },
   {
     id: 'art-2',
-    slug: 'guias-en-lectura-facil-para-el-dia-a-dia',
+    slug: 'fintech-y-economia-digital-en-la-practica',
     title: {
-      es: 'Guías en lectura fácil para el trabajo y la vida diaria',
-      en: 'Easy-to-read guides for work and daily life'
+      es: 'Fintech y economía digital: conceptos clave sin rodeos',
+      en: 'Fintech and digital economy: key concepts without jargon'
     },
     summary: {
-      es: 'Cómo organizar pasos concretos y apoyos visuales pensados para personas neurodivergentes o con síndrome de Down.',
-      en: 'How to organize concrete steps and visual supports designed for neurodivergent people or people with Down syndrome.'
+      es: 'Cómo entender pagos digitales, productos financieros y dinámicas económicas con explicaciones directas.',
+      en: 'How to understand digital payments, financial products, and economic dynamics with direct explanations.'
     },
     takeaway: {
-      es: 'Los pasos cortos y el buen contraste cuidan la calma y la autonomía.',
-      en: 'Short steps and clear contrast support calm and independence.'
+      es: 'Entender cómo funcionan las herramientas financieras mejora las decisiones cotidianas.',
+      en: 'Understanding how financial tools work improves everyday decisions.'
     },
     body: {
       es: [
-        '<mark>Los pasos breves, los contrastes cuidando la vista y las opciones de tipografía ayudan a sostener la autonomía cotidiana.</mark>',
-        'Añade aquí el contenido completo de tu artículo o enlaza a tus materiales abiertos en Neuroworkers.'
+        '<mark>Las herramientas fintech y los cambios económicos impactan la vida diaria cuando sabemos cómo operan y qué riesgos implican.</mark>',
+        'Añade aquí el desarrollo completo del artículo o enlaza a tus materiales abiertos en Neuroworkers.'
       ],
       en: [
-        '<mark>Short steps, eye-friendly contrast, and font choices help support everyday autonomy.</mark>',
-        'Add your full article text here or link to your open materials in Neuroworkers.'
+        '<mark>Fintech tools and economic shifts affect daily life when we know how they work and what risks they involve.</mark>',
+        'Add the full article text here or link to your open materials in Neuroworkers.'
       ]
     },
     video: { es: '', en: '' },
     image: '',
     alt: {
-      es: 'Ilustración de lectura fácil',
-      en: 'Easy reading illustration'
+      es: 'Ilustración sobre fintech y economía',
+      en: 'Illustration on fintech and economics'
     },
-    category: 'lectura-facil',
+    tags: ['fintech', 'economia'],
     featured: true,
     publishedAt: '2026-12-05'
   },
   {
     id: 'art-3',
-    slug: 'trabajo-remoto-ordenado-sin-saturacion',
+    slug: 'fundamentos-de-criptoeconomia-con-calma',
     title: {
-      es: 'Trabajo remoto ordenado sin saturación',
-      en: 'Organized remote work without overload'
+      es: 'Fundamentos de criptoeconomía con calma y criterio',
+      en: 'Cryptoeconomics fundamentals with calm and clarity'
     },
     summary: {
-      es: 'Rutinas simples y herramientas digitales para sostener proyectos independientes con calma.',
-      en: 'Simple routines and digital tools to sustain independent projects calmly.'
+      es: 'Incentivos, redes abiertas y conceptos básicos de criptoeconomía explicados paso a paso.',
+      en: 'Incentives, open networks, and basic cryptoeconomics concepts explained step by step.'
     },
     takeaway: {
-      es: 'Un entorno claro y un paso a la vez evitan la saturación.',
-      en: 'A clear workspace and one step at a time prevent overload.'
+      es: 'Un enfoque pausado y verificable ayuda a separar el ruido de los fundamentos.',
+      en: 'A measured, verifiable approach helps separate noise from fundamentals.'
     },
     body: {
       es: [
-        '<mark>Trabajar a distancia funciona mejor cuando el entorno es predecible y cada paso tiene un propósito claro.</mark>',
+        '<mark>Analizar la criptoeconomía desde sus incentivos y reglas ayuda a comprender qué sostiene a una red y qué limitaciones tiene.</mark>',
         'Escribe aquí el desarrollo de este artículo cuando quieras.'
       ],
       en: [
-        '<mark>Remote work flows better when the environment is predictable and each step has a clear purpose.</mark>',
+        '<mark>Analyzing cryptoeconomics through incentives and rules helps explain what sustains a network and what limits it has.</mark>',
         'Write the full text of this post here whenever you want.'
       ]
     },
     video: { es: '', en: '' },
     image: '',
     alt: {
-      es: 'Ilustración de trabajo remoto',
-      en: 'Remote work illustration'
+      es: 'Ilustración sobre criptoeconomía',
+      en: 'Illustration on cryptoeconomics'
     },
-    category: 'trabajo-digital',
+    tags: ['criptoeconomia', 'economia'],
     featured: true,
     publishedAt: '2026-12-01'
   }
-];
-
-var categories = [
-  { value: 'comunicacion-clara', es: 'Comunicación clara', en: 'Clear communication' },
-  { value: 'accesibilidad', es: 'Accesibilidad', en: 'Accessibility' },
-  { value: 'lectura-facil', es: 'Lectura fácil', en: 'Easy reading' },
-  { value: 'trabajo-digital', es: 'Trabajo digital', en: 'Digital work' }
 ];
 
 var STORAGE_KEY = 'neuroworkers-blog-reading';
@@ -838,6 +865,39 @@ var defaults = { language: 'es', easy: false, highlight: false, dark: false, fon
 var prefs = Object.assign({}, defaults);
 var currentFilter = 'all';
 var activeArticleId = '';
+
+function normalizeTagSlug(raw) {
+  var s = String(raw || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+  if (s === 'tecnologia' || s === 'technology') return 'tecnologia';
+  if (s === 'fintech') return 'fintech';
+  if (s === 'economia' || s === 'economics') return 'economia';
+  if (s === 'criptoeconomia' || s === 'cryptoeconomics' || s === 'crypto') return 'criptoeconomia';
+  if (s === 'accesibilidad' || s === 'accessibility') return 'accesibilidad';
+  return s;
+}
+
+function getArticleTags(article) {
+  if (!article) return ['tecnologia'];
+  if (Array.isArray(article.tags) && article.tags.length) {
+    return article.tags.map(normalizeTagSlug).filter(Boolean);
+  }
+  if (typeof article.tags === 'string' && article.tags.trim()) {
+    return article.tags.split(',').map(normalizeTagSlug).filter(Boolean);
+  }
+  if (article.category) {
+    return [normalizeTagSlug(article.category)].filter(Boolean);
+  }
+  return ['tecnologia'];
+}
+
+function articleMatchesFilter(article, filterVal) {
+  if (!filterVal || filterVal === 'all') return true;
+  return getArticleTags(article).indexOf(normalizeTagSlug(filterVal)) !== -1;
+}
 
 function pickShortIdea(text, maxWords, maxChars) {
   var clean = String(text || '').trim();
@@ -972,7 +1032,8 @@ function formatDate(dateStr, lang) {
 }
 
 function getCategoryLabel(catValue, lang) {
-  var found = categories.find(function(c) { return c.value === catValue; });
+  var norm = normalizeTagSlug(catValue);
+  var found = categories.find(function(c) { return c.value === norm; });
   if (!found) return catValue;
   return lang === 'en' ? found.en : found.es;
 }
@@ -1029,13 +1090,19 @@ function coverMarkup(article, eager) {
   );
 }
 
+function tagsBadgesMarkup(article, lang) {
+  var tags = getArticleTags(article);
+  return '<div class="tags-list">' + tags.map(function(t) {
+    return '<span class="cat-badge">' + getCategoryLabel(t, lang) + '</span>';
+  }).join('') + '</div>';
+}
+
 function cardMarkup(article, mode) {
   var lang = prefs.language;
   var isMain = mode === 'main';
   var isCompact = mode === 'compact';
   var title = article.title[lang] || article.title.es;
   var summary = article.summary[lang] || article.summary.es;
-  var catLabel = getCategoryLabel(article.category, lang);
   var dateText = formatDate(article.publishedAt, lang);
   var descId = 'desc-' + mode + '-' + article.id;
   var articleHref = '#articulo=' + encodeURIComponent(article.slug || article.id);
@@ -1045,7 +1112,7 @@ function cardMarkup(article, mode) {
       coverMarkup(article, isMain || isCompact) +
       '<div class="card-body' + (isMain ? ' is-main' : '') + '">' +
         '<div class="meta-row">' +
-          '<span class="cat-badge">' + catLabel + '</span>' +
+          tagsBadgesMarkup(article, lang) +
           '<time datetime="' + escapeAttr(article.publishedAt) + '">' + dateText + '</time>' +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
@@ -1103,8 +1170,8 @@ function renderArchive() {
   var featuredIds = articles.filter(function(a) { return a.featured; }).slice(0, 3).map(function(a) { return a.id; });
   var baseList = currentFilter === 'all'
     ? articles.filter(function(a) { return featuredIds.indexOf(a.id) === -1; })
-    : articles.filter(function(a) { return a.category === currentFilter; });
-  var listed = baseList.length ? baseList : articles;
+    : articles.filter(function(a) { return articleMatchesFilter(a, currentFilter); });
+  var listed = currentFilter === 'all' && !baseList.length ? articles : baseList;
 
   if (lang === 'es') {
     statusEl.textContent = listed.length + ' ' + (listed.length === 1 ? 'artículo' : 'artículos');
@@ -1114,7 +1181,7 @@ function renderArchive() {
 
   if (!listed.length) {
     container.innerHTML = '<p class="panel" style="padding:20px;">' +
-      (lang === 'es' ? 'No hay artículos para mostrar en esta categoría.' : 'There are no articles to show in this category.') +
+      (lang === 'es' ? 'No hay artículos para mostrar con esta etiqueta.' : 'There are no articles to show for this tag.') +
       '</p>';
     return;
   }
@@ -1145,7 +1212,6 @@ function renderFullArticles() {
   var title = article.title[lang] || article.title.es;
   var takeaway = article.takeaway ? (article.takeaway[lang] || article.takeaway.es || '') : '';
   var paragraphs = article.body[lang] || article.body.es || [];
-  var catLabel = getCategoryLabel(article.category, lang);
   var videoUrl = article.video
     ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
     : '';
@@ -1156,7 +1222,7 @@ function renderFullArticles() {
       '<button type="button" class="btn" id="closeArticleBtn">' + (lang === 'es' ? '← Cerrar lectura' : '← Close article') + '</button>' +
     '</div>' +
     '<div class="meta-row">' +
-      '<span class="cat-badge">' + catLabel + '</span>' +
+      tagsBadgesMarkup(article, lang) +
       '<time datetime="' + escapeAttr(article.publishedAt) + '">' + formatDate(article.publishedAt, lang) + '</time>' +
     '</div>' +
     '<h2>' + title + '</h2>';
@@ -1275,15 +1341,15 @@ function applyUI() {
 
   document.getElementById('heroKicker').textContent = en ? 'Neuroworkers · Personal blog' : 'Neuroworkers · Blog personal';
   document.getElementById('heroLead').innerHTML = en
-    ? '<mark>A free, personal space</mark> about clear communication, accessibility, easy reading and digital work.'
-    : '<mark>Un espacio personal y gratuito</mark> para hablar de comunicación clara, accesibilidad, lectura fácil y trabajo digital.';
+    ? '<mark>A free, personal space</mark> on technology, fintech, economics, cryptoeconomics and accessibility.'
+    : '<mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.';
 
   document.getElementById('backHomeLink').textContent = en ? '← Back to home' : '← Volver al inicio';
   document.getElementById('browseArticlesLink').textContent = en ? 'Browse articles ↓' : 'Ver todos los artículos ↓';
   document.getElementById('featuredTitleText').textContent = en ? 'Featured stories' : 'En portada';
   document.getElementById('editorialPicksText').textContent = en ? 'Editor’s picks' : 'Selección editorial';
   document.getElementById('archiveTitleText').textContent = en ? 'All articles' : 'Todos los artículos';
-  document.getElementById('categoryLabelText').textContent = en ? 'Category' : 'Categoría';
+  document.getElementById('categoryLabelText').textContent = en ? 'Tag' : 'Etiqueta';
   document.getElementById('footerNoteText').textContent = en ? 'Free and accessible content.' : 'Contenido gratuito y accesible.';
   document.getElementById('backTopLink').textContent = en ? 'Back to top ↑' : 'Volver arriba ↑';
 
@@ -1305,6 +1371,16 @@ function cleanRichTextCell(str) {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .trim();
+}
+
+function parseTagsValue(meta) {
+  var raw = meta.tags || meta.tag || meta.categories || meta.category || '';
+  if (!raw) return ['tecnologia'];
+  var cleaned = String(raw).replace(/^\[|\]$/g, '');
+  var parts = cleaned.split(',').map(function(item) {
+    return normalizeTagSlug(item.replace(/^["'\s-]+|["'\s-]+$/g, ''));
+  }).filter(Boolean);
+  return parts.length ? parts : ['tecnologia'];
 }
 
 function parseMarkdownArticle(mdText, fallbackId) {
@@ -1384,16 +1460,19 @@ function parseMarkdownArticle(mdText, fallbackId) {
 
   return {
     id: fallbackId || 'art-neuroworker',
-    slug: 'hola-neuroworker',
+    slug: meta.slug || 'hola-neuroworker',
     title: {
       es: titleEs,
       en: titleEn
     },
     summary: {
-      es: plainEs,
-      en: plainEn
+      es: cleanRichTextCell(meta.summary_es || plainEs),
+      en: cleanRichTextCell(meta.summary_en || plainEn)
     },
-    takeaway: { es: '', en: '' },
+    takeaway: {
+      es: cleanRichTextCell(meta.takeaway_es || ''),
+      en: cleanRichTextCell(meta.takeaway_en || '')
+    },
     body: {
       es: paragraphsEs,
       en: paragraphsEn
@@ -1407,8 +1486,8 @@ function parseMarkdownArticle(mdText, fallbackId) {
       es: titleEs,
       en: titleEn
     },
-    category: 'comunicacion-clara',
-    featured: true,
+    tags: parseTagsValue(meta),
+    featured: meta.featured === 'false' ? false : true,
     publishedAt: meta.date || '2026-12-10'
   };
 }
