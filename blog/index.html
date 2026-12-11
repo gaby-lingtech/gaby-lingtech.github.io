@@ -65,11 +65,14 @@
     padding: 0;
   }
 
-  .blog-theme[data-highlight="true"] mark {
+  .blog-theme[data-highlight="true"] mark,
+  .blog-theme[data-highlight="true"] .auto-highlight {
     color: var(--on-action);
     background: var(--primary);
     padding: 2px 5px;
     font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   .blog-theme :focus-visible {
@@ -837,6 +840,14 @@ var prefs = Object.assign({}, defaults);
 var currentFilter = 'all';
 var activeArticleId = '';
 
+function wrapHighlightableText(text, highlightEnabled) {
+  var raw = String(text || '');
+  if (!raw.trim()) return '';
+  if (!highlightEnabled) return raw;
+  if (/<mark\b|class="[^"]*auto-highlight/i.test(raw)) return raw;
+  return '<span class="auto-highlight">' + raw + '</span>';
+}
+
 function getArticleFromUrl() {
   var hash = window.location.hash || '';
   var match = hash.match(/^#articulo=(.+)$/);
@@ -986,7 +997,7 @@ function cardMarkup(article, mode) {
           '<time datetime="' + escapeAttr(article.publishedAt) + '">' + dateText + '</time>' +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        '<p class="card-summary">' + summary + '</p>' +
+        '<p class="card-summary">' + wrapHighlightableText(summary, prefs.highlight) + '</p>' +
         '<a href="' + escapeAttr(articleHref) + '" data-open-article="' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
           (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
           '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
@@ -1109,12 +1120,12 @@ function renderFullArticles() {
   if (takeaway) {
     html += '<aside class="takeaway-box">' +
       '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
-      '<p class="article-text"><mark>' + takeaway + '</mark></p>' +
+      '<p class="article-text">' + wrapHighlightableText(takeaway, prefs.highlight) + '</p>' +
     '</aside>';
   }
 
   paragraphs.forEach(function(pHtml) {
-    html += '<p class="article-text">' + pHtml + '</p>';
+    html += '<p class="article-text">' + wrapHighlightableText(pHtml, prefs.highlight) + '</p>';
   });
 
   html += '</article>';
