@@ -529,6 +529,25 @@
     color: #FFF8EB;
   }
 
+  /* Banner de Neuroworkers */
+  .nw-banner-wrap {
+    margin-bottom: 20px;
+  }
+
+  .nw-banner-img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #1A1A1A;
+    box-shadow: 4px 4px 0 #1A1A1A;
+  }
+
+  body.dark-mode .nw-banner-img {
+    border-color: #FF66B2;
+    box-shadow: 4px 4px 0 #FF66B2;
+  }
+
   /* Secciones numeradas */
   .band {
     margin-bottom: 40px;
@@ -997,6 +1016,10 @@
       <h2 class="band-title" id="s1Title">Neuroworkers</h2>
       <p class="band-lead" id="s1Lead"><mark>Todos mis materiales son gratuitos y abiertos.</mark> Se organizan en dos grupos.</p>
 
+      <div class="nw-banner-wrap">
+        <img id="nwBannerImg" src="blog/imagenes/Banner_modo_claro.png" alt="Banner del proyecto Neuroworkers: Inclusión y neurodiversidad, con el símbolo del infinito y calcetines en modo claro." class="nw-banner-img">
+      </div>
+
       <div class="grid-2">
         <article class="card card-peach">
           <div>
@@ -1217,14 +1240,14 @@
           <p id="modalServDesc">Estoy aquí para ofrecerte y asesorarte en la adquisición de todos los productos y servicios digitales que necesites.</p>
           <div class="links-row">
              <a href="./servicios/index.html" class="btn" id="catalogBtn">
-  <svg class="brand-ico ico-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-    <rect x="3" y="4" width="7" height="7"/>
-    <rect x="14" y="4" width="7" height="7"/>
-    <rect x="3" y="15" width="7" height="7"/>
-    <rect x="14" y="15" width="7" height="7"/>
-  </svg>
-  <span id="catalogBtnLabel">Catálogo</span>
-</a>
+              <svg class="brand-ico ico-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="7"/>
+                <rect x="14" y="4" width="7" height="7"/>
+                <rect x="3" y="15" width="7" height="7"/>
+                <rect x="14" y="15" width="7" height="7"/>
+              </svg>
+              <span id="catalogBtnLabel">Catálogo</span>
+            </a>
 
             <a href="https://t.me/respiraunminuto" target="_blank" rel="noopener" class="btn btn-blue" id="advisoryBtn">
               <svg class="brand-ico ico-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1360,6 +1383,39 @@
 
 <script>
 var currentLang = 'es';
+
+var nwBannerMap = {
+  light: {
+    es: {
+      src: 'blog/imagenes/Banner_modo_claro.png',
+      alt: 'Banner del proyecto Neuroworkers: Inclusión y neurodiversidad, con el símbolo del infinito y calcetines en modo claro.'
+    },
+    en: {
+      src: encodeURI('blog/imagenes/Banner_modo_claro_inglés.png'),
+      alt: 'Neuroworkers project banner: Neurodiversity and inclusion, featuring the infinity symbol and socks in light mode.'
+    }
+  },
+  dark: {
+    es: {
+      src: 'blog/imagenes/Banner_modo_oscuro.png',
+      alt: 'Banner del proyecto Neuroworkers: Inclusión y neurodiversidad, con el símbolo del infinito y calcetines en modo oscuro.'
+    },
+    en: {
+      src: encodeURI('blog/imagenes/Banner_modo_oscuro_inglés.png'),
+      alt: 'Neuroworkers project banner: Neurodiversity and inclusion, featuring the infinity symbol and socks in dark mode.'
+    }
+  }
+};
+
+function syncNeuroworkersBanner() {
+  var imgEl = document.getElementById('nwBannerImg');
+  if (!imgEl) return;
+  var mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+  var lang = currentLang === 'en' ? 'en' : 'es';
+  var entry = nwBannerMap[mode][lang];
+  imgEl.src = entry.src;
+  imgEl.alt = entry.alt;
+}
 
 var copyMap = {
   es: {
@@ -1507,7 +1563,7 @@ var copyMap = {
     val5T: '05 · Sustainable economic growth',
     val5D: 'Create lasting opportunities without exhausting people or resources.',
     s3Num: '03 / WORK & PUBLICATIONS',
-    s3Title: 'Portafolios, servicios y redes',
+    s3Title: 'Portfolios, services & channels',
     s3Lead: 'Work samples, active channels, and direct contact options.',
     w1Title: 'Portfolios',
     w1Desc: 'Editing, press, creative writing, voiceover, and open projects.',
@@ -1574,6 +1630,8 @@ function syncToggleLabels() {
   document.getElementById('darkBtn').textContent = currentLang === 'es'
     ? (isDark ? 'Modo claro' : 'Modo oscuro')
     : (isDark ? 'Light mode' : 'Dark mode');
+
+  syncNeuroworkersBanner();
 }
 
 function syncUtterancesTheme(isDark) {
@@ -1691,6 +1749,8 @@ document.getElementById('revealEmailBtn').addEventListener('click', function() {
   box.textContent = (currentLang === 'es' ? 'Correo: ' : 'Email: ') + user + '@' + domain;
   box.style.display = 'block';
 });
+
+syncNeuroworkersBanner();
 </script>
 </body>
 </html>
