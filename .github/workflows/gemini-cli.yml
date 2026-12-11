@@ -26,7 +26,6 @@ jobs:
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
       )
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,13 +33,11 @@ jobs:
       - uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
-          GEMINI_MODEL: "gemini-2.5-flash-lite"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          model: "gemini-2.5-flash-lite"
+          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash-lite' }}
           prompt: |
-            Lee GEMINI.md y aplica el cambio solicitado en el archivo indicado.
-            Modifica solo los archivos necesarios, respeta la estructura existente y resume qué archivos cambiaste.
+            Sigue GEMINI.md. Haz solo lo pedido de forma limpia y modular sin tocar otros archivos. Indica qué archivos creaste o modificaste.
 
             Solicitud:
             ${{ github.event.comment.body || github.event.issue.body }}
