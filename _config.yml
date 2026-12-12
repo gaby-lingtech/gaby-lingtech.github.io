@@ -1,0 +1,22 @@
+title: "Gabriela Castelli · Neuroworkers"
+url: "https://gaby-lingtech.github.io"
+baseurl: ""
+lang: es
+
+collections:
+  articulos:
+    output: true
+    permalink: /blog/:slug/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "articulos"
+    values:
+      layout: "default"
+      posicion: "archivo"
+      orden: 99
