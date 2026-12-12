@@ -27,12 +27,16 @@
     root.setAttribute('data-highlight', String(state.highlight));
     root.setAttribute('data-font', state.font);
 
+    var langBtn = document.getElementById('langBtn');
     var prefLabel = document.getElementById('prefLabel');
     var easyBtn = document.getElementById('easyReadBtn');
     var highBtn = document.getElementById('highlightBtn');
     var darkBtn = document.getElementById('darkBtn');
     var fontSelect = document.getElementById('fontSelect');
 
+    if (langBtn) {
+      langBtn.setAttribute('aria-label', en ? 'Switch to Spanish' : 'Cambiar a inglés');
+    }
     if (prefLabel) prefLabel.textContent = en ? 'Customize your reading' : 'Personaliza tu lectura';
     if (easyBtn) {
       easyBtn.setAttribute('aria-pressed', String(state.easy));
