@@ -1,251 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">Blog · Gabriela Castelli</title>
-<meta name="description" content="Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://gaby-lingtech.github.io/blog/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Blog · Gabriela Castelli">
-<meta property="og:description" content="Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.">
-<meta property="og:image" content="https://gaby-lingtech.github.io/logo-gc.jpeg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "name": "Blog · Gabriela Castelli",
-  "description": "Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.",
-  "inLanguage": ["es", "en"],
-  "author": {
-    "@type": "Person",
-    "name": "Gabriela Castelli"
-  }
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+---
+layout: default
+title: "Blog · Gabriela Castelli"
+description: "Artículos sobre tecnología, fintech, economía, criptoeconomía y accesibilidad."
+---
+
 <style>
-  .blog-theme {
-    --bg: #FFF8EB;
-    --surface: #F5D7A1;
-    --primary: #7A004B;
-    --secondary: #1D39A8;
-    --ink: #1A1A1A;
-    --card: #FFF8EB;
-    --rule: #1A1A1A;
-    --on-action: #FFF8EB;
-    font-family: 'Lexend', 'Atkinson Hyperlegible', 'Open Sans', Verdana, Arial, sans-serif;
-    line-height: 1.65;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-  }
-
-  .blog-theme[data-dark="true"] {
-    color-scheme: dark;
-    --bg: #141414;
-    --surface: #2A2A2A;
-    --primary: #FF66B2;
-    --secondary: #8CA8FF;
-    --ink: #FFF8EB;
-    --card: #1F1F1F;
-    --rule: #FF66B2;
-    --on-action: #141414;
-  }
-
-  .blog-theme[data-font="atkinson"] {
-    font-family: 'Atkinson Hyperlegible', Verdana, sans-serif;
-  }
-
-  .blog-theme[data-font="opensans"] {
-    font-family: 'Open Sans', Verdana, sans-serif;
-  }
-
-  .blog-theme[data-font="verdana"] {
-    font-family: Verdana, sans-serif;
-  }
-
-  .blog-theme[data-font="arial"] {
-    font-family: Arial, sans-serif;
-  }
-
-  .blog-theme[data-easy="true"] :is(p, .article-text, li) {
-    line-height: 1.95;
-    max-width: 54ch;
-    letter-spacing: 0.015em;
-  }
-
-  .blog-theme mark {
-    color: inherit;
-    background: transparent;
-    padding: 0;
-  }
-
-  .blog-theme[data-highlight="true"] mark,
-  .blog-theme[data-highlight="true"] .key-idea {
-    color: var(--primary);
-    background: transparent;
-    border-bottom: none;
-    padding: 0;
-    font-weight: 700;
-  }
-
-  .blog-theme :focus-visible {
-    outline: 3px solid var(--secondary);
-    outline-offset: 3px;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background: #FFF8EB;
-    color: #1A1A1A;
-  }
-
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 24px 16px 44px;
-  }
-
-  @media (min-width: 640px) {
-    .container {
-      padding: 28px 28px 48px;
-    }
-  }
-
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-  }
-
-  .skip-link:focus {
-    position: fixed;
-    left: 16px;
-    top: 16px;
-    z-index: 100;
-  }
-
-  .panel {
-    border: 2px solid var(--rule);
+  .blog-hero {
     background: var(--card);
+    border: 2px solid var(--rule);
     box-shadow: 4px 4px 0 var(--rule);
-  }
-
-  .btn {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 2px solid var(--rule);
-    background: var(--card);
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    box-shadow: 2px 2px 0 var(--rule);
-    cursor: pointer;
-    transition: background-color 0.15s, transform 0.1s;
-  }
-
-  .btn:hover,
-  select.btn:hover {
-    background: var(--surface);
-  }
-
-  .btn[aria-pressed="true"] {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--on-action);
-  }
-
-  .btn-secondary {
-    border-color: var(--secondary);
-    background: var(--secondary);
-    color: var(--on-action);
-  }
-
-  .btn-secondary:hover {
-    background: var(--secondary);
-    opacity: 0.92;
-  }
-
-  .btn-outline-secondary {
-    border-color: var(--secondary);
-    color: var(--secondary);
-    background: var(--card);
-  }
-
-  .prefs-bar {
+    padding: 24px;
     margin-bottom: 28px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--surface);
-    padding: 12px 16px;
-  }
-
-  .prefs-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .hero-box {
-    display: grid;
-    gap: 20px;
-    padding: 20px;
-  }
-
-  @media (min-width: 640px) {
-    .hero-box {
-      padding: 32px;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .hero-box {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr);
-      align-items: center;
-    }
-  }
-
-  .hero-art {
-    display: none;
-    overflow: hidden;
-    border: 2px solid var(--rule);
-    background: var(--surface);
-    color: var(--primary);
-  }
-
-  @media (min-width: 768px) {
-    .hero-art {
-      display: block;
-    }
   }
 
   .kicker {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -253,70 +22,50 @@
     color: var(--secondary);
   }
 
-  h1 {
-    margin-bottom: 14px;
-    font-size: clamp(2rem, 5vw, 3.6rem);
-    font-weight: 700;
+  .blog-hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
     line-height: 1.1;
-    letter-spacing: -0.02em;
     color: var(--primary);
   }
 
   .hero-lead {
     max-width: 58ch;
-    font-size: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .hero-lead {
-      font-size: 1.125rem;
-    }
   }
 
   .hero-nav {
-    margin-top: 20px;
+    margin-top: 18px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   .section-block {
-    margin-top: 38px;
+    margin-top: 34px;
     scroll-margin-top: 24px;
   }
 
-  .featured-head {
-    margin-bottom: 20px;
+  .section-head {
+    margin-bottom: 18px;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     border-top: 2px solid var(--rule);
     border-bottom: 2px solid var(--rule);
     padding: 12px 0;
   }
 
-  .archive-head {
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 2px solid var(--rule);
-    padding-bottom: 12px;
-  }
-
   .section-title {
-    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-size: clamp(1.45rem, 2.8vw, 1.85rem);
     font-weight: 700;
     color: var(--primary);
   }
 
   .editorial-tag {
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--secondary);
@@ -327,23 +76,19 @@
     gap: 20px;
   }
 
-  @media (min-width: 1024px) {
-    .featured-grid.has-sides {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  @media (min-width: 960px) {
+    .featured-grid.two-col {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     }
   }
 
-  .side-stack {
-    display: grid;
-    gap: 20px;
-  }
-
+  .side-stack,
   .archive-grid {
     display: grid;
-    gap: 20px;
+    gap: 18px;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 680px) {
     .archive-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -356,174 +101,65 @@
   }
 
   .post-card {
+    background: var(--card);
+    border: 2px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--rule);
+    padding: 18px;
     display: flex;
-    height: 100%;
-    min-width: 0;
     flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .post-card.is-compact {
-    display: grid;
-  }
-
-  @media (min-width: 640px) {
-    .post-card.is-compact {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-  }
-
-  .cover-wrap {
-    border-bottom: 2px solid var(--rule);
-    background: var(--surface);
-  }
-
-  .post-card.is-compact .cover-wrap {
-    border-bottom: 2px solid var(--rule);
-  }
-
-  @media (min-width: 640px) {
-    .post-card.is-compact .cover-wrap {
-      display: grid;
-      align-content: center;
-      border-right: 2px solid var(--rule);
-      border-bottom: none;
-    }
-  }
-
-  .cover-frame {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: var(--surface);
-  }
-
-  .cover-frame img {
+  .post-cover {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     display: block;
-  }
-
-  .cover-fallback {
-    height: 100%;
-    min-height: 150px;
-    display: grid;
-    place-items: center;
-    padding: 12px;
-  }
-
-  .cover-fallback span {
     border: 2px solid var(--rule);
-    background: var(--card);
-    padding: 4px 12px;
-    text-align: center;
-    font-size: 0.88rem;
-    font-weight: 600;
+    background: var(--surface);
+    margin-bottom: 10px;
   }
 
-  .card-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .card-body.is-main {
-    padding: 20px;
-  }
-
-  @media (min-width: 640px) {
-    .card-body.is-main {
-      padding: 24px;
-    }
-  }
-
-  .meta-row {
+  .post-meta {
     display: flex;
     flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
-    gap: 8px 12px;
-    font-size: 0.88rem;
-  }
-
-  .tags-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 6px;
   }
 
   .cat-badge {
     border: 1px solid var(--rule);
     background: var(--surface);
+    color: var(--ink);
     padding: 2px 8px;
-    font-weight: 600;
+    font-size: 0.82rem;
   }
 
-  .card-title {
-    overflow-wrap: anywhere;
-    font-weight: 700;
-    line-height: 1.25;
+  .post-card h3 {
     color: var(--primary);
     font-size: 1.25rem;
-  }
-
-  .card-title.is-main {
-    font-size: 1.65rem;
-  }
-
-  @media (min-width: 640px) {
-    .card-title.is-main {
-      font-size: 1.9rem;
-    }
-  }
-
-  .card-summary {
-    margin-bottom: 4px;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
-
-  .post-card.is-compact .card-summary {
-    -webkit-line-clamp: 2;
-  }
-
-  .card-link {
-    margin-top: auto;
+    line-height: 1.25;
+    margin-bottom: 6px;
   }
 
   .full-article {
+    background: var(--card);
+    border: 2px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--rule);
     padding: 24px;
-    margin-top: 24px;
+    margin-top: 20px;
     scroll-margin-top: 24px;
   }
 
   .full-article h2 {
-    margin: 12px 0 12px;
+    margin: 12px 0 14px;
     color: var(--primary);
     font-size: 1.65rem;
-  }
-
-  .article-actions-top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .article-video-wrap {
-    margin: 14px 0;
-  }
-
-  .article-video {
-    width: 100%;
-    max-width: 720px;
-    display: block;
-    border: 2px solid var(--rule);
-    background: var(--surface);
   }
 
   .takeaway-box {
@@ -533,26 +169,16 @@
     margin: 14px 0 16px;
   }
 
-  .takeaway-title {
-    display: block;
-    color: var(--primary);
-    margin-bottom: 4px;
-  }
-
   .full-article p + p {
     margin-top: 12px;
   }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  .comments-box {
+    margin-top: 34px;
+    background: var(--card);
+    border: 2px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--rule);
+    padding: 20px;
   }
 
   .site-footer {
@@ -565,1018 +191,291 @@
     border-top: 2px solid var(--rule);
     padding-top: 20px;
   }
-
-  #comentarios,
-  #comentarios * {
-    font-family: inherit;
-  }
-
-  #comentarios .comments-heading {
-    font-size: clamp(1.45rem, 2.8vw, 1.85rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--primary);
-    margin: 0 0 10px;
-  }
-
-  #comentarios .comments-note {
-    color: var(--ink);
-    margin: 0 0 18px;
-  }
-
-  #comentarios mark {
-    background: var(--surface);
-    color: var(--ink);
-    padding: 1px 6px;
-    border: 1px solid var(--rule);
-    font-weight: 600;
-  }
-
-  .blog-theme[data-highlight="true"] #comentarios mark {
-    background: var(--primary);
-    color: var(--on-action);
-    border-color: var(--primary);
-    font-weight: 700;
-  }
-
-  .giscus-wrapper {
-    width: 100%;
-    min-height: 240px;
-    border: 2px solid var(--rule);
-    background: var(--card);
-    box-shadow: 4px 4px 0 var(--rule);
-    padding: 16px;
-    overflow: hidden;
-  }
-
-  .giscus,
-  .giscus-frame {
-    width: 100%;
-    min-height: 220px;
-    border: 0 !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    display: block;
-  }
-
-  .blog-theme[data-easy="true"] .giscus-wrapper {
-    max-width: 78ch;
-  }
 </style>
-</head>
-<body>
-<div id="blog-top" lang="es" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend" class="blog-theme">
-  <div class="container">
-    <a href="#blog-content" class="btn skip-link" id="skipLink">Saltar al contenido</a>
 
-    <section aria-label="Preferencias de lectura" id="prefsRegion" class="panel prefs-bar">
-      <p id="prefLabel" style="font-weight:700;">Personaliza tu lectura</p>
-      <div class="prefs-controls">
-        <button type="button" class="btn btn-secondary" id="langBtn" aria-label="Switch to English">ES / EN</button>
-        <button type="button" class="btn" id="easyBtn" aria-pressed="false">Lectura fácil</button>
-        <button type="button" class="btn" id="highlightBtn" aria-pressed="false">Resaltar ideas</button>
-        <button type="button" class="btn" id="darkBtn" aria-pressed="false">Modo oscuro</button>
-        <select class="btn" id="fontSelect" aria-label="Tipo de letra">
-          <option value="lexend">Letra: Lexend</option>
-          <option value="atkinson">Letra: Atkinson</option>
-          <option value="opensans">Letra: Open Sans</option>
-          <option value="verdana">Letra: Verdana</option>
-          <option value="arial">Letra: Arial</option>
-        </select>
+{% assign principales = site.articulos | where: "posicion", "portada-principal" | sort: "orden" %}
+{% assign laterales = site.articulos | where: "posicion", "portada-lateral" | sort: "orden" %}
+{% assign archivo = site.articulos | where: "posicion", "archivo" | sort: "orden" %}
+
+<header class="blog-hero">
+  <p class="kicker" id="heroKicker">Neuroworkers · Blog personal</p>
+  <h1>Blog · Gabriela Castelli</h1>
+  <p class="hero-lead" id="heroLead">
+    <mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.
+  </p>
+  <nav aria-label="Blog" class="hero-nav">
+    <a href="{{ '/' | relative_url }}" class="btn" id="backHomeLink">← Volver al inicio</a>
+    <a href="#todos-los-articulos" class="btn btn-blue" id="browseArticlesLink">Ver todos los artículos ↓</a>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section id="lectura-articulos" aria-label="Lectura de artículos" class="section-block" style="margin-top:0;">
+    <div id="fullArticleContainer"></div>
+  </section>
+
+  <section class="section-block" aria-labelledby="featured-heading">
+    <div class="section-head">
+      <h2 id="featured-heading" class="section-title">✦ <span id="featuredTitleText">En portada</span></h2>
+      <span class="editorial-tag" id="editorialPicksText">Selección editorial</span>
+    </div>
+
+    <div class="featured-grid two-col">
+      <div>
+        {% for post in principales limit:1 %}
+          <article class="post-card">
+            <div>
+              {% if post.image %}
+                <img src="{{ post.image | relative_url }}" alt="{{ post.alt_es | default: post.title_es }}" class="post-cover" data-alt-es="{{ post.alt_es }}" data-alt-en="{{ post.alt_en }}">
+              {% endif %}
+              <p class="post-meta">
+                <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+                {% for tag in post.tags %}<span class="cat-badge">{{ tag }}</span>{% endfor %}
+              </p>
+              <h3 data-title-es="{{ post.title_es | escape }}" data-title-en="{{ post.title_en | default: post.title_es | escape }}">{{ post.title_es | default: post.title }}</h3>
+              <p data-summary-es="{{ post.summary_es | escape }}" data-summary-en="{{ post.summary_en | default: post.summary_es | escape }}">{{ post.summary_es }}</p>
+            </div>
+            <button type="button" class="btn btn-blue" data-read-slug="{{ post.slug }}" data-i18n="readArticle">Leer artículo →</button>
+          </article>
+        {% endfor %}
       </div>
-    </section>
 
-    <main id="blog-content" tabindex="-1">
-      <header class="panel hero-box">
-        <div>
-          <p class="kicker" id="heroKicker">Neuroworkers · Blog personal</p>
-          <h1>Blog · Gabriela Castelli</h1>
-          <p class="hero-lead" id="heroLead">
-            <mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.
-          </p>
-          <nav aria-label="Blog" class="hero-nav">
-            <a href="../index.html" class="btn" id="backHomeLink">← Volver al inicio</a>
-            <a href="#articulos" class="btn btn-secondary" id="browseArticlesLink">Ver todos los artículos ↓</a>
-          </nav>
-        </div>
-        <div class="hero-art">
-          <svg aria-hidden="true" viewBox="0 0 360 190" style="display:block;width:100%;" fill="none">
-            <defs>
-              <pattern id="editorial-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1.5" fill="currentColor" opacity=".38" />
-              </pattern>
-            </defs>
-            <path d="M0 0h360v190H0z" fill="url(#editorial-dots)" />
-            <path d="M56 151h250m-230 12h207" stroke="var(--rule)" stroke-width="2" />
-            <path d="M237 48l47-22 36 92-50 21z" fill="var(--secondary)" stroke="var(--rule)" stroke-width="3" />
-            <path d="M73 45h172v101H73z" fill="var(--primary)" stroke="var(--rule)" stroke-width="3" />
-            <path d="M64 36h172v101H64z" fill="var(--card)" stroke="var(--rule)" stroke-width="3" />
-            <path d="M78 51h144m-144 14h144m-70 17h70m-70 12h70m-70 12h70m-70 12h53" stroke="var(--rule)" stroke-width="3" />
-            <path d="M78 79h61v43H78z" fill="var(--surface)" stroke="var(--rule)" stroke-width="3" />
-            <path d="m87 115 13-14 7 7 10-15 13 22" stroke="var(--primary)" stroke-width="3" />
-            <path d="M253 151l4-25 52-56 15 14-53 56z" fill="var(--surface)" stroke="var(--rule)" stroke-width="3" />
-            <path d="m257 126 14 14m31-62 15 14M36 79v20m-10-10h20m278-54v20m-10-10h20" stroke="var(--rule)" stroke-width="3" />
-          </svg>
-        </div>
-      </header>
+      <div class="side-stack">
+        {% for post in laterales limit:2 %}
+          <article class="post-card">
+            <div>
+              {% if post.image %}
+                <img src="{{ post.image | relative_url }}" alt="{{ post.alt_es | default: post.title_es }}" class="post-cover" data-alt-es="{{ post.alt_es }}" data-alt-en="{{ post.alt_en }}">
+              {% endif %}
+              <p class="post-meta">
+                <span>#{{ post.orden }} · {{ post.date | date: "%Y-%m-%d" }}</span>
+                {% for tag in post.tags %}<span class="cat-badge">{{ tag }}</span>{% endfor %}
+              </p>
+              <h3 data-title-es="{{ post.title_es | escape }}" data-title-en="{{ post.title_en | default: post.title_es | escape }}">{{ post.title_es | default: post.title }}</h3>
+              <p data-summary-es="{{ post.summary_es | escape }}" data-summary-en="{{ post.summary_en | default: post.summary_es | escape }}">{{ post.summary_es }}</p>
+            </div>
+            <button type="button" class="btn" data-read-slug="{{ post.slug }}" data-i18n="readArticle">Leer artículo →</button>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
 
-      <section id="lectura-articulos" aria-label="Lectura de artículos" class="section-block" style="margin-top:24px;">
-        <div id="fullArticlesContainer"></div>
-      </section>
+  <section class="section-block" id="todos-los-articulos" aria-labelledby="archive-heading">
+    <div class="section-head">
+      <h2 id="archive-heading" class="section-title"><span id="archiveTitleText">Todos los artículos</span></h2>
+      <label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;">
+        <span id="categoryLabelText">Etiqueta</span>
+        <select id="tagFilter" class="btn">
+          <option value="all">Todas</option>
+          <option value="tecnologia">Tecnología</option>
+          <option value="fintech">Fintech</option>
+          <option value="economia">Economía</option>
+          <option value="criptoeconomia">Criptoeconomía</option>
+          <option value="accesibilidad">Accesibilidad</option>
+        </select>
+      </label>
+    </div>
 
-      <section aria-labelledby="featured-heading" class="section-block">
-        <div class="featured-head">
-          <h2 id="featured-heading" class="section-title">
-            <span aria-hidden="true" style="margin-right:10px;color:var(--secondary);">✦</span><span id="featuredTitleText">En portada</span>
-          </h2>
-          <span class="editorial-tag" id="editorialPicksText">Selección editorial</span>
-        </div>
-        <div id="featuredContainer"></div>
-      </section>
+    <div class="archive-grid" id="archiveList">
+      {% for post in archivo %}
+        <article class="post-card" data-tags="{{ post.tags | join: ',' }}">
+          <div>
+            {% if post.image %}
+              <img src="{{ post.image | relative_url }}" alt="{{ post.alt_es | default: post.title_es }}" class="post-cover" data-alt-es="{{ post.alt_es }}" data-alt-en="{{ post.alt_en }}">
+            {% endif %}
+            <p class="post-meta">
+              <span>#{{ post.orden }} · {{ post.date | date: "%Y-%m-%d" }}</span>
+              {% for tag in post.tags %}<span class="cat-badge">{{ tag }}</span>{% endfor %}
+            </p>
+            <h3 data-title-es="{{ post.title_es | escape }}" data-title-en="{{ post.title_en | default: post.title_es | escape }}">{{ post.title_es | default: post.title }}</h3>
+            <p data-summary-es="{{ post.summary_es | escape }}" data-summary-en="{{ post.summary_en | default: post.summary_es | escape }}">{{ post.summary_es }}</p>
+          </div>
+          <button type="button" class="btn" data-read-slug="{{ post.slug }}" data-i18n="readArticle">Leer artículo →</button>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
 
-      <section id="articulos" aria-labelledby="archive-heading" class="section-block">
-        <div class="archive-head">
-          <h2 id="archive-heading" class="section-title"><span id="archiveTitleText">Todos los artículos</span></h2>
-          <label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0.9rem;font-weight:600;">
-            <span id="categoryLabelText">Etiqueta</span>
-            <select class="btn" id="categoryFilter"></select>
-          </label>
-        </div>
-        <p role="status" id="articleCountStatus" style="margin-bottom:16px;font-size:0.9rem;"></p>
-        <div id="archiveContainer"></div>
-      </section>
+  <section class="comments-box" id="comentarios" aria-labelledby="commentsHeading">
+    <h2 id="commentsHeading" style="color:var(--primary);margin-bottom:8px;">Comentarios</h2>
+    <p id="commentsPrivacyNote" style="margin-bottom:14px;">
+      Para comentar necesitas una cuenta gratuita de GitHub. <mark>No compartas datos privados</mark> (teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos.
+    </p>
+    <div id="giscusBox">
+      <script id="giscusScript" src="https://giscus.app/client.js"
+        data-repo="gaby-lingtech/gaby-lingtech.github.io"
+        data-repo-id="R_kgDOWDnINw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWDnIN84DNAUS"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="1"
+        data-input-position="top"
+        data-theme="noborder_light"
+        data-lang="es"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
+  </section>
+</main>
 
-      <section id="comentarios" aria-labelledby="commentsHeading" class="panel full-article" style="margin-top:28px;">
-        <h2 id="commentsHeading" class="comments-heading">Comentarios</h2>
-        <p id="commentsPrivacyNote" class="article-text comments-note">
-          Para comentar necesitas una cuenta gratuita de GitHub. <mark>No compartas datos privados</mark> (teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos.
-        </p>
+<footer class="site-footer">
+  <p>
+    <strong>Gabriela Castelli · Neuroworkers</strong><br>
+    <span id="footerNoteText">Contenido gratuito y accesible.</span>
+  </p>
+  <a href="#top" class="btn" id="backTopLink">Volver arriba ↑</a>
+</footer>
 
-        <div id="giscusBox" class="giscus-wrapper">
-          <script id="giscusScript" src="https://giscus.app/client.js"
-            data-repo="gaby-lingtech/gaby-lingtech.github.io"
-            data-repo-id="R_kgDOWDnINw"
-            data-category="Announcements"
-            data-category-id="DIC_kwDOWDnIN84DNAUS"
-            data-mapping="pathname"
-            data-strict="0"
-            data-reactions-enabled="1"
-            data-emit-metadata="1"
-            data-input-position="top"
-            data-theme="noborder_light"
-            data-lang="es"
-            crossorigin="anonymous"
-            async>
-          </script>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>
-        <strong>Gabriela Castelli · Neuroworkers</strong><br>
-        <span id="footerNoteText">Contenido gratuito y accesible.</span>
-      </p>
-      <a href="#blog-top" class="btn" id="backTopLink">Volver arriba ↑</a>
-    </footer>
-  </div>
-</div>
+<script id="postsDataJson" type="application/json">
+[
+  {% for post in site.articulos %}
+    {
+      "slug": {{ post.slug | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "title_es": {{ post.title_es | default: post.title | jsonify }},
+      "title_en": {{ post.title_en | default: post.title_es | jsonify }},
+      "takeaway_es": {{ post.takeaway_es | default: "" | jsonify }},
+      "takeaway_en": {{ post.takeaway_en | default: post.takeaway_es | jsonify }},
+      "content_html": {{ post.content | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
+</script>
 
 <script>
-var categories = [
-  { value: 'tecnologia', es: 'Tecnología', en: 'Technology' },
-  { value: 'fintech', es: 'Fintech', en: 'Fintech' },
-  { value: 'economia', es: 'Economía', en: 'Economics' },
-  { value: 'criptoeconomia', es: 'Criptoeconomía', en: 'Cryptoeconomics' },
-  { value: 'accesibilidad', es: 'Accesibilidad', en: 'Accessibility' }
-];
-
-var articles = [
-  {
-    id: 'art-1',
-    slug: 'accesibilidad-digital-y-tecnologia-clara',
-    title: {
-      es: 'Accesibilidad digital y tecnología clara en espacios cotidianos',
-      en: 'Digital accessibility and clear technology in everyday spaces'
-    },
-    summary: {
-      es: 'Claves prácticas para diseñar interfaces y textos digitales comprensibles, legibles y accesibles.',
-      en: 'Practical keys for designing digital interfaces and texts that are clear, legible, and accessible.'
-    },
-    takeaway: {
-      es: 'La accesibilidad quita barreras y amplía quién puede participar en la tecnología.',
-      en: 'Accessibility removes barriers and expands who can participate in technology.'
-    },
-    body: {
-      es: [
-        '<mark>Diseñar con accesibilidad no es reducir calidad; es quitar barreras innecesarias para que más personas puedan leer, navegar y decidir por sí mismas.</mark>',
-        'Puedes editar este texto desde Pages CMS o GitHub para publicar nuevos análisis cuando lo desees.'
-      ],
-      en: [
-        '<mark>Designing with accessibility does not lower quality; it removes unnecessary barriers so more people can read, navigate, and decide for themselves.</mark>',
-        'You can edit this text from Pages CMS or GitHub to publish new articles whenever you want.'
-      ]
-    },
-    video: { es: '', en: '' },
-    videoDescription: { es: '', en: '' },
-    image: '../logo-gc.jpeg',
-    alt: {
-      es: 'Ilustración de portada sobre tecnología y accesibilidad',
-      en: 'Cover illustration on technology and accessibility'
-    },
-    tags: ['tecnologia', 'accesibilidad'],
-    featured: true,
-    publishedAt: '2026-12-08'
-  },
-  {
-    id: 'art-2',
-    slug: 'fintech-y-economia-digital-en-la-practica',
-    title: {
-      es: 'Fintech y economía digital: conceptos clave sin rodeos',
-      en: 'Fintech and digital economy: key concepts without jargon'
-    },
-    summary: {
-      es: 'Cómo entender pagos digitales, productos financieros y dinámicas económicas con explicaciones directas.',
-      en: 'How to understand digital payments, financial products, and economic dynamics with direct explanations.'
-    },
-    takeaway: {
-      es: 'Entender cómo funcionan las herramientas financieras mejora las decisiones cotidianas.',
-      en: 'Understanding how financial tools work improves everyday decisions.'
-    },
-    body: {
-      es: [
-        '<mark>Las herramientas fintech y los cambios económicos impactan la vida diaria cuando sabemos cómo operan y qué riesgos implican.</mark>',
-        'Añade aquí el desarrollo completo del artículo o enlaza a tus materiales abiertos en Neuroworkers.'
-      ],
-      en: [
-        '<mark>Fintech tools and economic shifts affect daily life when we know how they work and what risks they involve.</mark>',
-        'Add the full article text here or link to your open materials in Neuroworkers.'
-      ]
-    },
-    video: { es: '', en: '' },
-    videoDescription: { es: '', en: '' },
-    image: '',
-    alt: {
-      es: 'Ilustración sobre fintech y economía',
-      en: 'Illustration on fintech and economics'
-    },
-    tags: ['fintech', 'economia'],
-    featured: true,
-    publishedAt: '2026-12-05'
-  },
-  {
-    id: 'art-3',
-    slug: 'fundamentos-de-criptoeconomia-con-calma',
-    title: {
-      es: 'Fundamentos de criptoeconomía con calma y criterio',
-      en: 'Cryptoeconomics fundamentals with calm and clarity'
-    },
-    summary: {
-      es: 'Incentivos, redes abiertas y conceptos básicos de criptoeconomía explicados paso a paso.',
-      en: 'Incentives, open networks, and basic cryptoeconomics concepts explained step by step.'
-    },
-    takeaway: {
-      es: 'Un enfoque pausado y verificable ayuda a separar el ruido de los fundamentos.',
-      en: 'A measured, verifiable approach helps separate noise from fundamentals.'
-    },
-    body: {
-      es: [
-        '<mark>Analizar la criptoeconomía desde sus incentivos y reglas ayuda a comprender qué sostiene a una red y qué limitaciones tiene.</mark>',
-        'Escribe aquí el desarrollo de este artículo cuando quieras.'
-      ],
-      en: [
-        '<mark>Analyzing cryptoeconomics through incentives and rules helps explain what sustains a network and what limits it has.</mark>',
-        'Write the full text of this post here whenever you want.'
-      ]
-    },
-    video: { es: '', en: '' },
-    videoDescription: { es: '', en: '' },
-    image: '',
-    alt: {
-      es: 'Ilustración sobre criptoeconomía',
-      en: 'Illustration on cryptoeconomics'
-    },
-    tags: ['criptoeconomia', 'economia'],
-    featured: true,
-    publishedAt: '2026-12-01'
-  }
-];
-
-var STORAGE_KEY = 'neuroworkers-blog-reading';
-var validFonts = ['lexend', 'atkinson', 'opensans', 'verdana', 'arial'];
-var defaults = { language: 'es', easy: false, highlight: false, dark: false, font: 'lexend' };
-var prefs = Object.assign({}, defaults);
-var currentFilter = 'all';
-var activeArticleId = '';
-
-function normalizeTagSlug(raw) {
-  var s = String(raw || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim();
-  if (s === 'tecnologia' || s === 'technology') return 'tecnologia';
-  if (s === 'fintech') return 'fintech';
-  if (s === 'economia' || s === 'economics') return 'economia';
-  if (s === 'criptoeconomia' || s === 'cryptoeconomics' || s === 'crypto') return 'criptoeconomia';
-  if (s === 'accesibilidad' || s === 'accessibility') return 'accesibilidad';
-  return s;
-}
-
-function getArticleTags(article) {
-  if (!article) return ['tecnologia'];
-  if (Array.isArray(article.tags) && article.tags.length) {
-    return article.tags.map(normalizeTagSlug).filter(Boolean);
-  }
-  if (typeof article.tags === 'string' && article.tags.trim()) {
-    return article.tags.split(',').map(normalizeTagSlug).filter(Boolean);
-  }
-  if (article.category) {
-    return [normalizeTagSlug(article.category)].filter(Boolean);
-  }
-  return ['tecnologia'];
-}
-
-function articleMatchesFilter(article, filterVal) {
-  if (!filterVal || filterVal === 'all') return true;
-  return getArticleTags(article).indexOf(normalizeTagSlug(filterVal)) !== -1;
-}
-
-function pickShortIdea(text, maxWords, maxChars) {
-  var clean = String(text || '').trim();
-  if (!clean) return { lead: '', rest: '' };
-  var wordLimit = maxWords || 14;
-  var charLimit = maxChars || 95;
-  var minCharForComma = 20;
-
-  var breakMatch = clean.match(/^(.{20,95}?)([,;:.!?…])(?:\s+|$)([\s\S]*)$/);
-  if (breakMatch) {
-    var phrase = breakMatch[1].trim();
-    var punct = breakMatch[2];
-    var after = breakMatch[3] ? breakMatch[3].trim() : '';
-    var phraseWords = phrase.split(/\s+/);
-    if (phrase.length >= minCharForComma && phrase.length <= charLimit && phraseWords.length <= wordLimit) {
-      if (punct === ',') {
-        return {
-          lead: phrase + ',',
-          rest: after ? (' ' + after) : ''
-        };
-      }
-      return {
-        lead: phrase + punct,
-        rest: after ? (' ' + after) : ''
-      };
-    }
-  }
-
-  var words = clean.split(/\s+/);
-  if (words.length <= wordLimit && clean.length <= charLimit) {
-    return { lead: clean, rest: '' };
-  }
-
-  var chosen = [];
-  for (var i = 0; i < words.length && i < wordLimit; i++) {
-    var nextJoined = chosen.concat(words[i]).join(' ');
-    if (nextJoined.length > charLimit && chosen.length >= 4) break;
-    chosen.push(words[i]);
-  }
-  if (!chosen.length) chosen.push(words[0]);
-
-  var leadText = chosen.join(' ');
-  var restText = clean.slice(leadText.length).trim();
-  return {
-    lead: leadText,
-    rest: restText ? (' ' + restText) : ''
-  };
-}
-
-function formatKeyIdeas(htmlOrText, highlightEnabled, options) {
-  var raw = String(htmlOrText || '');
-  if (!raw.trim()) return '';
-  if (!highlightEnabled) return raw;
-  if (/<mark\b|class="[^"]*key-idea/i.test(raw)) return raw;
-
-  var opts = options || {};
-  var plain = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  var parts = pickShortIdea(plain, opts.maxWords || 14, opts.maxChars || 95);
-  if (!parts.lead) return raw;
-  return '<span class="key-idea">' + parts.lead + '</span>' + parts.rest;
-}
-
-function getArticleFromUrl() {
-  var hash = window.location.hash || '';
-  var match = hash.match(/^#articulo=(.+)$/);
-  if (!match) return '';
-  var target = decodeURIComponent(match[1]);
-  var found = articles.find(function(a) { return a.id === target || a.slug === target; });
-  return found ? found.id : '';
-}
-
-function setArticleUrl(articleId) {
-  var found = articles.find(function(a) { return a.id === articleId; });
-  var nextHash = found ? ('#articulo=' + encodeURIComponent(found.slug || found.id)) : '';
+(function () {
+  var posts = [];
   try {
-    var baseUrl = window.location.pathname + window.location.search + nextHash;
-    window.history.replaceState(null, '', baseUrl);
-  } catch (e) {
-    window.location.hash = nextHash;
-  }
-}
-
-function openArticle(articleId, shouldScroll) {
-  var found = articles.find(function(a) { return a.id === articleId || a.slug === articleId; });
-  if (!found) return;
-  activeArticleId = found.id;
-  setArticleUrl(found.id);
-  renderFullArticles();
-  if (shouldScroll !== false) {
-    var el = document.getElementById('lectura-articulos');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-function closeArticle(shouldScroll) {
-  activeArticleId = '';
-  setArticleUrl('');
-  renderFullArticles();
-  if (shouldScroll) {
-    var el = document.getElementById('articulos');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-function loadPrefs() {
-  try {
-    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    prefs = {
-      language: saved.language === 'en' ? 'en' : 'es',
-      easy: saved.easy === true,
-      highlight: saved.highlight === true,
-      dark: saved.dark === true,
-      font: validFonts.indexOf(saved.font) !== -1 ? saved.font : 'lexend'
-    };
-  } catch (e) {
-    prefs = Object.assign({}, defaults);
-  }
-}
-
-function savePrefs() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    posts = JSON.parse(document.getElementById("postsDataJson").textContent || "[]");
   } catch (e) {}
-}
 
-function formatDate(dateStr, lang) {
-  try {
-    return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(dateStr));
-  } catch (e) {
-    return dateStr;
-  }
-}
+  var currentLang = (window.NWPrefs && window.NWPrefs.get().lang) || "es";
+  var currentDark = Boolean(window.NWPrefs && window.NWPrefs.get().dark);
+  var activeSlug = "";
 
-function getCategoryLabel(catValue, lang) {
-  var norm = normalizeTagSlug(catValue);
-  var found = categories.find(function(c) { return c.value === norm; });
-  if (!found) return catValue;
-  return lang === 'en' ? found.en : found.es;
-}
+  function applyBlogLang(lang) {
+    currentLang = lang === "en" ? "en" : "es";
+    var en = currentLang === "en";
 
-function escapeAttr(str) {
-  return String(str || '').replace(/"/g, '&quot;');
-}
+    document.getElementById("heroKicker").textContent = en ? "Neuroworkers · Personal blog" : "Neuroworkers · Blog personal";
+    document.getElementById("heroLead").innerHTML = en
+      ? '<mark>A free, personal space</mark> on technology, fintech, economics, cryptoeconomics and accessibility.'
+      : '<mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.';
+    document.getElementById("backHomeLink").textContent = en ? "← Back to home" : "← Volver al inicio";
+    document.getElementById("browseArticlesLink").textContent = en ? "Browse articles ↓" : "Ver todos los artículos ↓";
+    document.getElementById("featuredTitleText").textContent = en ? "Featured stories" : "En portada";
+    document.getElementById("editorialPicksText").textContent = en ? "Editor’s picks" : "Selección editorial";
+    document.getElementById("archiveTitleText").textContent = en ? "All articles" : "Todos los artículos";
+    document.getElementById("categoryLabelText").textContent = en ? "Tag" : "Etiqueta";
+    document.getElementById("footerNoteText").textContent = en ? "Free and accessible content." : "Contenido gratuito y accesible.";
+    document.getElementById("backTopLink").textContent = en ? "Back to top ↑" : "Volver arriba ↑";
 
-function getCloudinaryPoster(videoUrl) {
-  var url = String(videoUrl || '').trim();
-  if (!url) return '';
-  if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url)) {
-    return url
-      .replace('/video/upload/', '/video/upload/so_2,f_jpg/')
-      .replace(/\.(mov|mp4|webm|m4v)(\?.*)?$/i, '.jpg');
-  }
-  return '';
-}
-
-function resolveArticleImage(article, lang) {
-  if (typeof article.image === 'string' && article.image.trim()) {
-    return article.image.trim();
-  }
-  if (article.image && typeof article.image === 'object') {
-    var langImg = lang === 'en' ? (article.image.en || article.image.es) : (article.image.es || article.image.en);
-    if (langImg && String(langImg).trim()) return String(langImg).trim();
-  }
-  var videoUrl = article.video
-    ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
-    : '';
-  return getCloudinaryPoster(videoUrl);
-}
-
-function coverMarkup(article, eager) {
-  var lang = prefs.language;
-  var altText = article.alt ? (article.alt[lang] || article.alt.es || '') : '';
-  var imgSrc = resolveArticleImage(article, lang);
-  if (imgSrc) {
-    return (
-      '<div class="cover-wrap">' +
-        '<div class="cover-frame">' +
-          '<img src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(altText) + '" loading="' + (eager ? 'eager' : 'lazy') + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
-          '<div class="cover-fallback" style="display:none;"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
-        '</div>' +
-      '</div>'
-    );
-  }
-  return (
-    '<div class="cover-wrap">' +
-      '<div class="cover-frame">' +
-        '<div class="cover-fallback"><span>' + (lang === 'es' ? 'Ilustración no disponible' : 'Illustration unavailable') + '</span></div>' +
-      '</div>' +
-    '</div>'
-  );
-}
-
-function tagsBadgesMarkup(article, lang) {
-  var tags = getArticleTags(article);
-  return '<div class="tags-list">' + tags.map(function(t) {
-    return '<span class="cat-badge">' + getCategoryLabel(t, lang) + '</span>';
-  }).join('') + '</div>';
-}
-
-function cardMarkup(article, mode) {
-  var lang = prefs.language;
-  var isMain = mode === 'main';
-  var isCompact = mode === 'compact';
-  var title = article.title[lang] || article.title.es;
-  var summary = article.summary[lang] || article.summary.es;
-  var dateText = formatDate(article.publishedAt, lang);
-  var descId = 'desc-' + mode + '-' + article.id;
-  var articleHref = '#articulo=' + encodeURIComponent(article.slug || article.id);
-
-  return (
-    '<article class="panel post-card' + (isCompact ? ' is-compact' : '') + '">' +
-      coverMarkup(article, isMain || isCompact) +
-      '<div class="card-body' + (isMain ? ' is-main' : '') + '">' +
-        '<div class="meta-row">' +
-          tagsBadgesMarkup(article, lang) +
-          '<time datetime="' + escapeAttr(article.publishedAt) + '">' + dateText + '</time>' +
-        '</div>' +
-        '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        '<p class="card-summary">' + formatKeyIdeas(summary, prefs.highlight, { maxWords: 12, maxChars: 80 }) + '</p>' +
-        '<a href="' + escapeAttr(articleHref) + '" data-open-article="' + escapeAttr(article.id) + '" aria-describedby="' + descId + '" class="btn btn-outline-secondary card-link">' +
-          (lang === 'es' ? 'Leer artículo →' : 'Read article →') +
-          '<span class="sr-only" id="' + descId + '">' + title + '</span>' +
-        '</a>' +
-      '</div>' +
-    '</article>'
-  );
-}
-
-function renderFeatured() {
-  var container = document.getElementById('featuredContainer');
-  var featured = articles.filter(function(a) { return a.featured; });
-  var lang = prefs.language;
-
-  if (!featured.length) {
-    container.innerHTML = '<p class="panel" style="padding:20px;">' +
-      (lang === 'es' ? 'Por ahora no hay artículos destacados.' : 'There are no featured articles yet.') +
-      '</p>';
-    return;
-  }
-
-  var sides = featured.slice(1, 3);
-  var html = '<div class="featured-grid' + (sides.length ? ' has-sides' : '') + '">';
-  html += cardMarkup(featured[0], 'main');
-  if (sides.length) {
-    html += '<div class="side-stack">';
-    sides.forEach(function(item) {
-      html += cardMarkup(item, 'compact');
+    document.querySelectorAll("[data-title-es]").forEach(function (el) {
+      el.textContent = en ? (el.getAttribute("data-title-en") || el.getAttribute("data-title-es")) : el.getAttribute("data-title-es");
     });
-    html += '</div>';
-  }
-  html += '</div>';
-  container.innerHTML = html;
-}
-
-function renderCategorySelect() {
-  var select = document.getElementById('categoryFilter');
-  var lang = prefs.language;
-  var options = '<option value="all">' + (lang === 'es' ? 'Todas' : 'All topics') + '</option>';
-  categories.forEach(function(cat) {
-    var selected = currentFilter === cat.value ? ' selected' : '';
-    options += '<option value="' + cat.value + '"' + selected + '>' + (lang === 'es' ? cat.es : cat.en) + '</option>';
-  });
-  select.innerHTML = options;
-}
-
-function renderArchive() {
-  var container = document.getElementById('archiveContainer');
-  var statusEl = document.getElementById('articleCountStatus');
-  var lang = prefs.language;
-  var featuredIds = articles.filter(function(a) { return a.featured; }).slice(0, 3).map(function(a) { return a.id; });
-  var baseList = currentFilter === 'all'
-    ? articles.filter(function(a) { return featuredIds.indexOf(a.id) === -1; })
-    : articles.filter(function(a) { return articleMatchesFilter(a, currentFilter); });
-  var listed = currentFilter === 'all' && !baseList.length ? articles : baseList;
-
-  if (lang === 'es') {
-    statusEl.textContent = listed.length + ' ' + (listed.length === 1 ? 'artículo' : 'artículos');
-  } else {
-    statusEl.textContent = listed.length + ' ' + (listed.length === 1 ? 'article' : 'articles');
-  }
-
-  if (!listed.length) {
-    container.innerHTML = '<p class="panel" style="padding:20px;">' +
-      (lang === 'es' ? 'No hay artículos para mostrar con esta etiqueta.' : 'There are no articles to show for this tag.') +
-      '</p>';
-    return;
-  }
-
-  var html = '<div class="archive-grid">';
-  listed.forEach(function(article) {
-    html += cardMarkup(article, 'list');
-  });
-  html += '</div>';
-  container.innerHTML = html;
-}
-
-function renderFullArticles() {
-  var container = document.getElementById('fullArticlesContainer');
-  var lang = prefs.language;
-  if (!activeArticleId) {
-    container.innerHTML = '';
-    return;
-  }
-
-  var article = articles.find(function(a) { return a.id === activeArticleId; });
-  if (!article) {
-    container.innerHTML = '';
-    return;
-  }
-
-  var takeawayHeading = lang === 'es' ? 'Idea clave' : 'Key takeaway';
-  var title = article.title[lang] || article.title.es;
-  var takeaway = article.takeaway ? (article.takeaway[lang] || article.takeaway.es || '') : '';
-  var paragraphs = article.body[lang] || article.body.es || [];
-  var videoUrl = article.video
-    ? (lang === 'en' ? (article.video.en || article.video.es) : (article.video.es || article.video.en))
-    : '';
-  var videoDesc = article.videoDescription
-    ? (lang === 'en' ? (article.videoDescription.en || article.videoDescription.es) : (article.videoDescription.es || article.videoDescription.en))
-    : '';
-  var posterUrl = getCloudinaryPoster(videoUrl);
-
-  var html = '<article id="post-' + escapeAttr(article.id) + '" class="panel full-article">' +
-    '<div class="article-actions-top">' +
-      '<button type="button" class="btn" id="closeArticleBtn">' + (lang === 'es' ? '← Cerrar lectura' : '← Close article') + '</button>' +
-    '</div>' +
-    '<div class="meta-row">' +
-      tagsBadgesMarkup(article, lang) +
-      '<time datetime="' + escapeAttr(article.publishedAt) + '">' + formatDate(article.publishedAt, lang) + '</time>' +
-    '</div>' +
-    '<h2>' + title + '</h2>';
-
-  if (videoUrl) {
-    html += '<div class="article-video-wrap">' +
-      '<video class="article-video" controls preload="metadata"' + (posterUrl ? ' poster="' + escapeAttr(posterUrl) + '"' : '') + ' src="' + escapeAttr(videoUrl) + '">' +
-        (lang === 'es' ? 'Tu navegador no puede reproducir este video.' : 'Your browser cannot play this video.') +
-      '</video>';
-    if (videoDesc) {
-      html += '<p class="article-text" style="margin-top:8px;">' +
-        formatKeyIdeas(videoDesc, prefs.highlight, { maxWords: 14, maxChars: 95 }) +
-      '</p>';
-    }
-    html += '</div>';
-  }
-
-  if (takeaway) {
-    html += '<aside class="takeaway-box">' +
-      '<strong class="takeaway-title">' + takeawayHeading + '</strong>' +
-      '<p class="article-text">' + formatKeyIdeas(takeaway, prefs.highlight, { maxWords: 14, maxChars: 95 }) + '</p>' +
-    '</aside>';
-  }
-
-  paragraphs.forEach(function(pHtml) {
-    html += '<p class="article-text">' + formatKeyIdeas(pHtml, prefs.highlight, { maxWords: 14, maxChars: 95 }) + '</p>';
-  });
-
-  html += '</article>';
-  container.innerHTML = html;
-
-  var closeBtn = document.getElementById('closeArticleBtn');
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function() {
-      closeArticle(true);
+    document.querySelectorAll("[data-summary-es]").forEach(function (el) {
+      el.textContent = en ? (el.getAttribute("data-summary-en") || el.getAttribute("data-summary-es")) : el.getAttribute("data-summary-es");
     });
-  }
-}
+    document.querySelectorAll("[data-alt-es]").forEach(function (img) {
+      var altVal = en ? (img.getAttribute("data-alt-en") || img.getAttribute("data-alt-es")) : img.getAttribute("data-alt-es");
+      if (altVal) img.alt = altVal;
+    });
+    document.querySelectorAll("[data-i18n='readArticle']").forEach(function (btn) {
+      btn.textContent = en ? "Read article →" : "Leer artículo →";
+    });
 
-function syncGiscusWithBlog() {
-  var lang = prefs.language === 'en' ? 'en' : 'es';
-  var isDark = Boolean(prefs.dark);
-  var theme = isDark ? 'noborder_dark' : 'noborder_light';
-
-  var heading = document.getElementById('commentsHeading');
-  var note = document.getElementById('commentsPrivacyNote');
-  if (heading) {
-    heading.textContent = lang === 'en' ? 'Comments' : 'Comentarios';
-  }
-  if (note) {
-    note.innerHTML = lang === 'en'
-      ? 'To comment, you need a free GitHub account. <mark>Do not share private information</mark> (phone numbers, emails, addresses, or passwords). Comments are public.'
-      : 'Para comentar necesitas una cuenta gratuita de GitHub. <mark>No compartas datos privados</mark> (teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos.';
+    renderFullPost();
+    syncGiscus();
   }
 
-  var scriptTag = document.getElementById('giscusScript');
-  if (scriptTag) {
-    scriptTag.setAttribute('data-theme', theme);
-    scriptTag.setAttribute('data-lang', lang);
-  }
-
-  var iframe = document.querySelector('iframe.giscus-frame');
-  if (iframe && iframe.contentWindow) {
-    iframe.contentWindow.postMessage(
-      {
-        giscus: {
-          setConfig: {
-            theme: theme,
-            lang: lang
-          }
-        }
-      },
-      'https://giscus.app'
-    );
-  }
-}
-
-function applyUI() {
-  var root = document.getElementById('blog-top');
-  var en = prefs.language === 'en';
-
-  document.documentElement.lang = prefs.language;
-  root.setAttribute('lang', prefs.language);
-  root.setAttribute('data-dark', String(prefs.dark));
-  root.setAttribute('data-easy', String(prefs.easy));
-  root.setAttribute('data-highlight', String(prefs.highlight));
-  root.setAttribute('data-font', prefs.font);
-
-  document.getElementById('pageTitle').textContent = en ? 'Blog · Gabriela Castelli' : 'Blog · Gabriela Castelli';
-  document.getElementById('skipLink').textContent = en ? 'Skip to content' : 'Saltar al contenido';
-  document.getElementById('prefsRegion').setAttribute('aria-label', en ? 'Reading preferences' : 'Preferencias de lectura');
-  document.getElementById('prefLabel').textContent = en ? 'Customize your reading' : 'Personaliza tu lectura';
-  document.getElementById('langBtn').setAttribute('aria-label', en ? 'Cambiar a español' : 'Switch to English');
-
-  var easyBtn = document.getElementById('easyBtn');
-  easyBtn.setAttribute('aria-pressed', String(prefs.easy));
-  easyBtn.innerHTML = (en ? 'Easy reading' : 'Lectura fácil') + (prefs.easy ? ' <span aria-hidden="true">✓</span>' : '');
-
-  var highBtn = document.getElementById('highlightBtn');
-  highBtn.setAttribute('aria-pressed', String(prefs.highlight));
-  highBtn.innerHTML = (en ? 'Highlight ideas' : 'Resaltar ideas') + (prefs.highlight ? ' <span aria-hidden="true">✓</span>' : '');
-
-  var darkBtn = document.getElementById('darkBtn');
-  darkBtn.setAttribute('aria-pressed', String(prefs.dark));
-  darkBtn.innerHTML = (en ? 'Dark mode' : 'Modo oscuro') + (prefs.dark ? ' <span aria-hidden="true">✓</span>' : '');
-
-  var fontSelect = document.getElementById('fontSelect');
-  fontSelect.setAttribute('aria-label', en ? 'Reading font' : 'Tipo de letra');
-  fontSelect.value = prefs.font;
-  var fontLabels = {
-    lexend: 'Lexend',
-    atkinson: 'Atkinson',
-    opensans: 'Open Sans',
-    verdana: 'Verdana',
-    arial: 'Arial'
-  };
-  Array.prototype.forEach.call(fontSelect.options, function(opt) {
-    var baseName = fontLabels[opt.value] || opt.value;
-    opt.textContent = (en ? 'Font: ' : 'Letra: ') + baseName;
-  });
-
-  document.getElementById('heroKicker').textContent = en ? 'Neuroworkers · Personal blog' : 'Neuroworkers · Blog personal';
-  document.getElementById('heroLead').innerHTML = en
-    ? '<mark>A free, personal space</mark> on technology, fintech, economics, cryptoeconomics and accessibility.'
-    : '<mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.';
-
-  document.getElementById('backHomeLink').textContent = en ? '← Back to home' : '← Volver al inicio';
-  document.getElementById('browseArticlesLink').textContent = en ? 'Browse articles ↓' : 'Ver todos los artículos ↓';
-  document.getElementById('featuredTitleText').textContent = en ? 'Featured stories' : 'En portada';
-  document.getElementById('editorialPicksText').textContent = en ? 'Editor’s picks' : 'Selección editorial';
-  document.getElementById('archiveTitleText').textContent = en ? 'All articles' : 'Todos los artículos';
-  document.getElementById('categoryLabelText').textContent = en ? 'Tag' : 'Etiqueta';
-  document.getElementById('footerNoteText').textContent = en ? 'Free and accessible content.' : 'Contenido gratuito y accesible.';
-  document.getElementById('backTopLink').textContent = en ? 'Back to top ↑' : 'Volver arriba ↑';
-
-  renderCategorySelect();
-  renderFeatured();
-  renderArchive();
-  renderFullArticles();
-  syncGiscusWithBlog();
-}
-
-function cleanRichTextCell(str) {
-  return String(str || '')
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .trim();
-}
-
-function parseTagsValue(meta) {
-  var raw = meta.tags || meta.tag || meta.categories || meta.category || '';
-  if (!raw) return ['tecnologia'];
-  var cleaned = String(raw).replace(/^\[|\]$/g, '');
-  var parts = cleaned.split(',').map(function(item) {
-    return normalizeTagSlug(item.replace(/^["'\s-]+|["'\s-]+$/g, ''));
-  }).filter(Boolean);
-  return parts.length ? parts : ['tecnologia'];
-}
-
-function parseMarkdownArticle(mdText, fallbackId) {
-  var meta = {};
-  var rawBody = '';
-
-  var lines = String(mdText || '').split(/\r?\n/);
-  var foundTable = false;
-
-  lines.forEach(function(line) {
-    var trimmed = line.trim();
-    if (!trimmed.startsWith('|')) return;
-    if (/^\|[\s:-]+\|[\s:-]+\|?$/.test(trimmed)) return;
-
-    var cells = trimmed.slice(1, trimmed.endsWith('|') ? -1 : trimmed.length).split('|');
-    if (cells.length >= 2) {
-      var key = cells[0].replace(/[*_`]/g, '').trim();
-      var val = cleanRichTextCell(cells.slice(1).join('|'));
-      if (key) {
-        meta[key] = val;
-        foundTable = true;
-      }
+  function syncGiscus() {
+    var theme = currentDark ? "noborder_dark" : "noborder_light";
+    var heading = document.getElementById("commentsHeading");
+    var note = document.getElementById("commentsPrivacyNote");
+    if (heading) heading.textContent = currentLang === "en" ? "Comments" : "Comentarios";
+    if (note) {
+      note.innerHTML = currentLang === "en"
+        ? 'To comment, you need a free GitHub account. <mark>Do not share private information</mark> (phone numbers, emails, addresses, or passwords). Comments are public.'
+        : 'Para comentar necesitas una cuenta gratuita de GitHub. <mark>No compartas datos privados</mark> (teléfonos, correos, direcciones o contraseñas). Los comentarios son públicos.';
     }
-  });
+    var scriptTag = document.getElementById("giscusScript");
+    if (scriptTag) {
+      scriptTag.setAttribute("data-theme", theme);
+      scriptTag.setAttribute("data-lang", currentLang);
+    }
+    var iframe = document.querySelector("iframe.giscus-frame");
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: theme, lang: currentLang } } },
+        "https://giscus.app"
+      );
+    }
+  }
 
-  if (!foundTable) {
-    var match = String(mdText || '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-    rawBody = mdText || '';
+  function renderFullPost() {
+    var box = document.getElementById("fullArticleContainer");
+    if (!activeSlug) {
+      box.innerHTML = "";
+      return;
+    }
+    var post = posts.find(function (p) { return p.slug === activeSlug; });
+    if (!post) {
+      box.innerHTML = "";
+      return;
+    }
+    var en = currentLang === "en";
+    var title = en ? (post.title_en || post.title_es) : post.title_es;
+    var takeaway = en ? (post.takeaway_en || post.takeaway_es) : post.takeaway_es;
 
-    if (match) {
-      rawBody = match[2] || '';
-      var fmLines = match[1].split(/\r?\n/);
-      var currentKey = '';
-      fmLines.forEach(function(line) {
-        var blockMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*[|>]-?\s*$/);
-        if (blockMatch) {
-          currentKey = blockMatch[1];
-          meta[currentKey] = '';
-          return;
-        }
-        var kvMatch = line.match(/^([A-Za-z0-9_]+)\s*:\s*(.*)$/);
-        if (kvMatch && !/^\s+/.test(line)) {
-          currentKey = kvMatch[1];
-          var val = kvMatch[2].trim();
-          if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-            val = val.slice(1, -1);
-          }
-          meta[currentKey] = cleanRichTextCell(val);
-          return;
-        }
-        if (currentKey && (/^\s+/.test(line) || line === '')) {
-          var cleanLine = line.replace(/^\s{2}/, '');
-          meta[currentKey] = meta[currentKey] ? (meta[currentKey] + '\n' + cleanLine) : cleanLine;
-        }
+    var html = '<article class="full-article">' +
+      '<button type="button" class="btn" id="closePostBtn">' + (en ? "← Close article" : "← Cerrar lectura") + '</button>' +
+      '<p class="post-meta" style="margin-top:12px;"><span>' + post.date + '</span></p>' +
+      '<h2>' + title + '</h2>';
+
+    if (takeaway) {
+      html += '<aside class="takeaway-box"><strong>' + (en ? "Key takeaway" : "Idea clave") + '</strong><p style="margin-top:4px;">' + takeaway + '</p></aside>';
+    }
+    html += '<div class="article-body">' + (post.content_html || "") + '</div></article>';
+    box.innerHTML = html;
+
+    var closeBtn = document.getElementById("closePostBtn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        activeSlug = "";
+        renderFullPost();
       });
     }
   }
 
-  var esRaw = cleanRichTextCell(meta.body_es || rawBody || '');
-  var enRaw = cleanRichTextCell(meta.body_en || esRaw || '');
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-read-slug]");
+    if (!btn) return;
+    activeSlug = btn.getAttribute("data-read-slug");
+    renderFullPost();
+    document.getElementById("lectura-articulos").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
-  function toParagraphs(text) {
-    if (!text) return [];
-    return text
-      .split(/\r?\n\s*\r?\n/)
-      .map(function(p) { return p.trim(); })
-      .filter(Boolean)
-      .map(function(p) { return p.replace(/\r?\n/g, '<br>'); });
+  var sel = document.getElementById("tagFilter");
+  if (sel) {
+    sel.addEventListener("change", function () {
+      var val = sel.value;
+      document.querySelectorAll("#archiveList .post-card").forEach(function (card) {
+        var tags = (card.getAttribute("data-tags") || "").split(",");
+        card.style.display = (val === "all" || tags.indexOf(val) !== -1) ? "" : "none";
+      });
+    });
   }
 
-  var titleEs = meta.title_es || 'Hola Neuroworker!';
-  var titleEn = meta.title_en || titleEs;
-  var paragraphsEs = toParagraphs(esRaw);
-  var paragraphsEn = toParagraphs(enRaw);
-  var plainEs = paragraphsEs[0] ? paragraphsEs[0].replace(/<[^>]+>/g, '') : titleEs;
-  var plainEn = paragraphsEn[0] ? paragraphsEn[0].replace(/<[^>]+>/g, '') : titleEn;
+  window.addEventListener("nw:prefschange", function (e) {
+    var d = e.detail || {};
+    currentDark = Boolean(d.dark);
+    applyBlogLang(d.lang);
+  });
 
-  return {
-    id: fallbackId || 'art-neuroworker',
-    slug: meta.slug || 'hola-neuroworker',
-    title: {
-      es: titleEs,
-      en: titleEn
-    },
-    summary: {
-      es: cleanRichTextCell(meta.summary_es || plainEs),
-      en: cleanRichTextCell(meta.summary_en || plainEn)
-    },
-    takeaway: {
-      es: cleanRichTextCell(meta.takeaway_es || ''),
-      en: cleanRichTextCell(meta.takeaway_en || '')
-    },
-    body: {
-      es: paragraphsEs,
-      en: paragraphsEn
-    },
-    video: {
-      es: meta.video_es || '',
-      en: meta.video_en || ''
-    },
-    videoDescription: {
-      es: cleanRichTextCell(meta.video_desc_es || meta.video_desc || ''),
-      en: cleanRichTextCell(meta.video_desc_en || meta.video_desc || '')
-    },
-    image: meta.image || meta.thumbnail || meta.cover || '',
-    alt: {
-      es: cleanRichTextCell(meta.alt_es || meta.alt || titleEs),
-      en: cleanRichTextCell(meta.alt_en || meta.alt || titleEn)
-    },
-    tags: parseTagsValue(meta),
-    featured: meta.featured === 'false' ? false : true,
-    publishedAt: meta.date || '2026-12-10'
-  };
-}
-
-function loadCmsArticle() {
-  fetch('/blog/articulos/2026-12-10-hola-neuroworker.md', { cache: 'no-store' })
-    .then(function(res) {
-      if (!res.ok) throw new Error('No se pudo cargar el artículo');
-      return res.text();
-    })
-    .then(function(mdText) {
-      var cmsPost = parseMarkdownArticle(mdText, 'art-neuroworker');
-      articles = [cmsPost].concat(articles.filter(function(a) { return a.id !== cmsPost.id; }));
-      if (!activeArticleId) {
-        activeArticleId = getArticleFromUrl();
-      }
-      applyUI();
-    })
-    .catch(function() {});
-}
-
-loadPrefs();
-activeArticleId = getArticleFromUrl();
-applyUI();
-loadCmsArticle();
-
-document.addEventListener('click', function(e) {
-  var trigger = e.target.closest('[data-open-article]');
-  if (!trigger) return;
-  e.preventDefault();
-  openArticle(trigger.getAttribute('data-open-article'), true);
-});
-
-window.addEventListener('hashchange', function() {
-  activeArticleId = getArticleFromUrl();
-  renderFullArticles();
-});
-
-document.getElementById('langBtn').addEventListener('click', function() {
-  prefs.language = prefs.language === 'es' ? 'en' : 'es';
-  savePrefs();
-  applyUI();
-});
-
-document.getElementById('easyBtn').addEventListener('click', function() {
-  prefs.easy = !prefs.easy;
-  savePrefs();
-  applyUI();
-});
-
-document.getElementById('highlightBtn').addEventListener('click', function() {
-  prefs.highlight = !prefs.highlight;
-  savePrefs();
-  applyUI();
-});
-
-document.getElementById('darkBtn').addEventListener('click', function() {
-  prefs.dark = !prefs.dark;
-  savePrefs();
-  applyUI();
-});
-
-document.getElementById('fontSelect').addEventListener('change', function(e) {
-  prefs.font = e.target.value;
-  savePrefs();
-  applyUI();
-});
-
-document.getElementById('categoryFilter').addEventListener('change', function(e) {
-  currentFilter = e.target.value;
-  renderArchive();
-});
-
-window.addEventListener('load', syncGiscusWithBlog);
+  applyBlogLang(currentLang);
+})();
 </script>
-</body>
-</html>
