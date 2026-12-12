@@ -177,3 +177,16 @@ html[data-dark="true"][data-highlight="true"] mark {
   outline: 3px solid var(--secondary);
   outline-offset: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+```[cite: 4, 7]
+
+<ElicitationsGroup message="¿Cómo seguimos con este archivo?">
+  <Elicitation label="Pasar a reading-prefs.js" query="Ya quedó listo accessibility-bar.css, revisemos ahora assets/js/reading-prefs.js."/>
+  <Elicitation label="Dejar sin cambios" query="Dejemos accessibility-bar.css sin cambios y pasemos al siguiente archivo."/>
+</ElicitationsGroup>
