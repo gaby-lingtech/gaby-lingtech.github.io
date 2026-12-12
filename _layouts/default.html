@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/accessibility-bar.css' | relative_url }}">
+  {% if page.extra_css %}
+  <link rel="stylesheet" href="{{ page.extra_css | relative_url }}">
+  {% endif %}
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skipLink">Saltar al contenido</a>
+
+  <div class="page" id="top">
+    {% include reading-bar.html %}
+    {{ content }}
+  </div>
+
+  <script src="{{ '/assets/js/reading-prefs.js' | relative_url }}"></script>
+  {% if page.extra_js %}
+  <script src="{{ page.extra_js | relative_url }}"></script>
+  {% endif %}
+</body>
+</html>
