@@ -47,8 +47,11 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   }
 
   html[data-dark="true"] .hero-banner {
-    background: var(--card);
-    color: var(--ink);
+    background: #1F1F1F;
+    color: #FFF8EB;
+    border-color: #FF66B2;
+    border-left-color: #8CA8FF;
+    box-shadow: 5px 5px 0 #FF66B2;
   }
 
   .hero-kicker {
@@ -61,39 +64,28 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   }
 
   html[data-dark="true"] .hero-kicker {
-    color: var(--primary);
+    color: #8CA8FF;
   }
 
   .hero-banner h1 {
     font-size: clamp(2.1rem, 4.2vw, 3rem);
     line-height: 1.08;
     margin-bottom: 12px;
-    color: var(--on-action);
   }
 
   html[data-dark="true"] .hero-banner h1 {
-    color: var(--primary);
+    color: #FF66B2;
   }
 
   .hero-role {
     font-size: 1.04rem;
     font-weight: 700;
     margin-bottom: 10px;
-    color: var(--on-action);
-  }
-
-  html[data-dark="true"] .hero-role {
-    color: var(--ink);
   }
 
   .hero-desc {
     max-width: 58ch;
     margin-bottom: 18px;
-    color: var(--on-action);
-  }
-
-  html[data-dark="true"] .hero-desc {
-    color: var(--ink);
   }
 
   .hero-actions {
@@ -102,12 +94,34 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     gap: 10px;
   }
 
+  html[data-dark="true"] .hero-actions .btn-peach,
+  html[data-dark="true"] .hero-actions .btn-light {
+    background: #2A2A2A;
+    color: #FFF8EB;
+    border: 2px solid #FF66B2;
+    box-shadow: 3px 3px 0 #FF66B2;
+  }
+
+  html[data-dark="true"] .hero-actions .btn-peach:hover,
+  html[data-dark="true"] .hero-actions .btn-light:hover {
+    background: #141414;
+    color: #8CA8FF;
+    border-color: #8CA8FF;
+  }
+
   .focus-box {
     background: var(--surface);
     color: var(--ink);
     border: 2px solid var(--rule);
     box-shadow: 4px 4px 0 var(--rule);
     padding: 18px;
+  }
+
+  html[data-dark="true"] .focus-box {
+    background: #2A2A2A;
+    color: #FFF8EB;
+    border-color: #FF66B2;
+    box-shadow: 4px 4px 0 #FF66B2;
   }
 
   .focus-top {
@@ -128,7 +142,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   }
 
   html[data-dark="true"] .focus-label {
-    color: var(--primary);
+    color: #8CA8FF;
   }
 
   .gc-logo {
@@ -139,6 +153,11 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     flex: 0 0 92px;
     border: 2px solid var(--rule);
     box-shadow: 3px 3px 0 var(--rule);
+  }
+
+  html[data-dark="true"] .gc-logo {
+    border-color: #FF66B2;
+    box-shadow: 3px 3px 0 #FF66B2;
   }
 
   .focus-grid {
@@ -158,8 +177,13 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     width: 22px;
     height: 13px;
     background: var(--primary);
-    border: 2px solid var(--rule);
+    border: 2px solid var(--ink);
     display: block;
+  }
+
+  html[data-dark="true"] .focus-pill-row span {
+    background: #FF66B2;
+    border-color: #FFF8EB;
   }
 
   .focus-sq-grid {
@@ -172,8 +196,13 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     width: 16px;
     height: 16px;
     background: var(--secondary);
-    border: 2px solid var(--rule);
+    border: 2px solid var(--ink);
     display: block;
+  }
+
+  html[data-dark="true"] .focus-sq-grid span {
+    background: #8CA8FF;
+    border-color: #FFF8EB;
   }
 
   .focus-lines {
@@ -181,6 +210,10 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     font-weight: 700;
     line-height: 1.4;
     color: var(--ink);
+  }
+
+  html[data-dark="true"] .focus-lines {
+    color: #FFF8EB;
   }
 
   .nw-banner-wrap {
@@ -199,10 +232,6 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   .band {
     margin-bottom: 40px;
     scroll-margin-top: 20px;
-  }
-
-  html[data-easy="true"] .band {
-    margin-bottom: 50px;
   }
 
   .band-num {
@@ -248,10 +277,6 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     gap: 14px;
   }
 
-  html[data-easy="true"] .card {
-    padding: 24px;
-  }
-
   .card-compact h3 {
     font-size: 1.12rem;
     margin-bottom: 6px;
@@ -269,6 +294,13 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     color: var(--ink);
   }
 
+  html[data-dark="true"] .card-peach {
+    background: #2A2A2A;
+    color: #FFF8EB;
+    border-color: #FF66B2;
+    box-shadow: 4px 4px 0 #FF66B2;
+  }
+
   .num-tag {
     display: inline-flex;
     align-items: center;
@@ -277,10 +309,14 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     height: 34px;
     background: var(--primary);
     color: var(--on-action);
-    border: 2px solid var(--rule);
+    border: 2px solid var(--ink);
     font-weight: 700;
     font-size: 0.9rem;
     margin-bottom: 10px;
+  }
+
+  html[data-dark="true"] .num-tag {
+    border-color: #FF66B2;
   }
 
   .card-tag {
@@ -316,12 +352,18 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     justify-content: center;
     width: 20px;
     height: 20px;
-    background: var(--surface);
-    color: var(--ink);
-    border: 2px solid var(--rule);
+    background: #F5D7A1;
+    color: #1A1A1A;
+    border: 2px solid #1A1A1A;
     font-weight: 700;
     font-size: 0.95rem;
     line-height: 1;
+  }
+
+  html[data-dark="true"] .plus-badge {
+    background: #141414;
+    color: #8CA8FF;
+    border-color: #8CA8FF;
   }
 
   .brand-ico {
@@ -333,8 +375,12 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
 
   .ico-berry { color: var(--primary); }
   .ico-royal { color: var(--secondary); }
-  .ico-ink   { color: var(--ink); }
-  .ico-white { color: var(--on-action); }
+  .ico-ink { color: var(--ink); }
+  .ico-white { color: #FFF8EB; }
+
+  html[data-dark="true"] .btn-blue .ico-white {
+    color: var(--on-action);
+  }
 
   dialog.neo-modal {
     margin: auto;
@@ -348,7 +394,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   }
 
   dialog.neo-modal::backdrop {
-    background: rgba(26, 26, 26, 0.65);
+    background: rgba(20, 20, 20, 0.72);
   }
 
   .modal-header {
@@ -360,6 +406,12 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  html[data-dark="true"] .modal-header {
+    background: #2A2A2A;
+    color: #FFF8EB;
+    border-bottom-color: #FF66B2;
   }
 
   .modal-header h3 {
@@ -454,7 +506,6 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 700;
-    min-height: 36px;
     cursor: pointer;
   }
 
@@ -490,6 +541,16 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
 
   .comments-box {
     margin-top: 14px;
+    padding: 12px;
+    background: #FFF8EB;
+    color: #1A1A1A;
+    border: 2px solid var(--rule);
+  }
+
+  html[data-dark="true"] .comments-box {
+    background: #141414;
+    color: #FFF8EB;
+    border-color: #FF66B2;
   }
 
   .site-footer {
@@ -515,6 +576,13 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   @media (max-width: 520px) {
     .portfolio-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
     }
   }
 </style>
@@ -782,7 +850,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
       <div class="modal-body">
         <p id="modalServDesc">Estoy aquí para ofrecerte y asesorarte en la adquisición de todos los productos y servicios digitales que necesites.</p>
         <div class="links-row">
-          <a href="{{ '/servicios/index.html' | relative_url }}" class="btn" id="catalogBtn">
+          <a href="{{ '/servicios/' | relative_url }}" class="btn" id="catalogBtn">
             <svg class="brand-ico ico-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <rect x="3" y="4" width="7" height="7"/>
               <rect x="14" y="4" width="7" height="7"/>
@@ -803,7 +871,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
       </div>
     </dialog>
 
-    <details class="acc-box" id="socialsDetails" aria-expanded="false">
+    <details class="acc-box" id="socialsDetails">
       <summary class="acc-trigger" id="accSocSummary">
         <svg class="brand-ico ico-royal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
@@ -834,7 +902,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
         <h2 class="band-title" id="s4Title">Comentarios y preguntas</h2>
         <p id="s4Desc">Deja tu mensaje aquí usando tu cuenta de GitHub.</p>
         <div class="comments-box">
-          <script src="https://utteranc.es/client.js" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+          <script id="utterancesScript" src="https://utteranc.es/client.js" repo="gaby-lingtech/gaby-lingtech.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
         </div>
       </div>
     </article>
@@ -901,7 +969,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
         <p id="s6Desc"><span class="key-idea">Espacio personal y gratuito</span> donde publico mis artículos escritos por mí sobre comunicación clara, accesibilidad digital, lectura fácil y trabajo remoto.</p>
       </div>
       <div class="links-row">
-        <a href="{{ '/blog/index.html' | relative_url }}" class="btn btn-blue" id="blogLink">
+        <a href="{{ '/blog/' | relative_url }}" class="btn btn-blue" id="blogLink">
           <svg class="brand-ico ico-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -923,28 +991,26 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
 
 <script>
 (function () {
-  var initialPrefs = (window.NWPrefs && window.NWPrefs.get()) || {};
-  var currentLang = initialPrefs.lang === 'en' ? 'en' : 'es';
-  var currentDark = Boolean(initialPrefs.dark);
+  var currentLang = (window.NWPrefs && window.NWPrefs.get().lang) || 'es';
 
   var nwBannerMap = {
     light: {
       es: {
-        src: {{ '/blog/imagenes/Banner_modo_claro.png' | relative_url | jsonify }},
+        src: "{{ '/blog/imagenes/Banner_modo_claro.png' | relative_url }}",
         alt: 'Banner del proyecto Neuroworkers: Inclusión y neurodiversidad, con el símbolo del infinito y calcetines en modo claro.'
       },
       en: {
-        src: encodeURI({{ '/blog/imagenes/Banner_modo_claro_inglés.png' | relative_url | jsonify }}),
+        src: "{{ '/blog/imagenes/Banner_modo_claro_ingles.png' | relative_url }}",
         alt: 'Neuroworkers project banner: Neurodiversity and inclusion, featuring the infinity symbol and socks in light mode.'
       }
     },
     dark: {
       es: {
-        src: {{ '/blog/imagenes/Banner_modo_oscuro.png' | relative_url | jsonify }},
+        src: "{{ '/blog/imagenes/Banner_modo_oscuro.png' | relative_url }}",
         alt: 'Banner del proyecto Neuroworkers: Inclusión y neurodiversidad, con el símbolo del infinito y calcetines en modo oscuro.'
       },
       en: {
-        src: encodeURI({{ '/blog/imagenes/Banner_modo_oscuro_inglés.png' | relative_url | jsonify }}),
+        src: "{{ '/blog/imagenes/Banner_modo_oscuro_ingles.png' | relative_url }}",
         alt: 'Neuroworkers project banner: Neurodiversity and inclusion, featuring the infinity symbol and socks in dark mode.'
       }
     }
@@ -1094,7 +1160,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
       val5T: '05 · Sustainable economic growth',
       val5D: 'Create lasting opportunities without exhausting people or resources.',
       s3Num: '03 / WORK & PUBLICATIONS',
-      s3Title: 'Portfolios, services & channels',
+      s3Title: 'Portafolios, servicios & channels',
       s3Lead: 'Work samples, active channels, and direct contact options.',
       w1Title: 'Portfolios',
       w1Desc: 'Editing, press, creative writing, voiceover, and open projects.',
@@ -1145,45 +1211,60 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     }
   };
 
-  function syncNeuroworkersBanner() {
-    var imgEl = document.getElementById('nwBannerImg');
-    if (!imgEl) return;
-    var mode = currentDark ? 'dark' : 'light';
-    var entry = nwBannerMap[mode][currentLang];
-    imgEl.src = entry.src;
-    imgEl.alt = entry.alt;
-  }
-
-  function syncUtterancesTheme(isDark) {
+  function pushUtterancesTheme(isDark) {
+    var targetTheme = isDark ? 'github-dark' : 'github-light';
+    var scriptEl = document.getElementById('utterancesScript');
+    if (scriptEl) {
+      scriptEl.setAttribute('theme', targetTheme);
+    }
     var frame = document.querySelector('iframe.utterances-frame');
     if (frame && frame.contentWindow) {
       frame.contentWindow.postMessage(
-        { type: 'set-theme', theme: isDark ? 'github-dark' : 'github-light' },
+        { type: 'set-theme', theme: targetTheme },
         'https://utteranc.es'
       );
+      return true;
     }
+    return false;
   }
 
-  function applyLangCopy() {
-    var dict = copyMap[currentLang] || copyMap.es;
+  function syncBannerAndUtterances(detail) {
+    var isDark = Boolean(detail && detail.dark);
+    currentLang = (detail && detail.lang === 'en') ? 'en' : 'es';
+
+    var imgEl = document.getElementById('nwBannerImg');
+    if (imgEl) {
+      var entry = nwBannerMap[isDark ? 'dark' : 'light'][currentLang];
+      imgEl.src = entry.src;
+      imgEl.alt = entry.alt;
+    }
+
+    var dict = copyMap[currentLang];
     Object.keys(dict).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.innerHTML = dict[id];
     });
+
     var closeLabel = currentLang === 'es' ? 'Cerrar ventana' : 'Close window';
     ['closePortfoliosBtn', 'closeSocialsBtn', 'closeServicesBtn', 'closeQrBinanceBtn', 'closeQrBtcBtn'].forEach(function (btnId) {
       var btn = document.getElementById(btnId);
       if (btn) btn.setAttribute('aria-label', closeLabel);
     });
-    syncNeuroworkersBanner();
+
+    if (!pushUtterancesTheme(isDark)) {
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries += 1;
+        if (pushUtterancesTheme(isDark) || tries >= 20) {
+          clearInterval(timer);
+        }
+      }, 250);
+    }
   }
 
-  var socialsDetails = document.getElementById('socialsDetails');
-  if (socialsDetails) {
-    socialsDetails.addEventListener('toggle', function () {
-      socialsDetails.setAttribute('aria-expanded', String(socialsDetails.open));
-    });
-  }
+  window.addEventListener('nw:prefschange', function (e) {
+    syncBannerAndUtterances(e.detail);
+  });
 
   function bindModal(triggerId, modalId, closeId) {
     var trigger = document.getElementById(triggerId);
@@ -1192,35 +1273,22 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     if (!trigger || !modal || !closeBtn) return;
 
     trigger.addEventListener('click', function () {
-      if (typeof modal.showModal === 'function') {
-        modal.showModal();
-      } else {
-        modal.setAttribute('open', '');
-      }
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open', '');
     });
 
     function closeModal() {
-      if (typeof modal.close === 'function') {
-        modal.close();
-      } else {
-        modal.removeAttribute('open');
-      }
+      if (typeof modal.close === 'function') modal.close();
+      else modal.removeAttribute('open');
       trigger.focus();
     }
 
     closeBtn.addEventListener('click', closeModal);
-
     modal.addEventListener('click', function (e) {
       var rect = modal.getBoundingClientRect();
-      var isInDialog = (
-        rect.top <= e.clientY &&
-        e.clientY <= rect.top + rect.height &&
-        rect.left <= e.clientX &&
-        e.clientX <= rect.left + rect.width
-      );
-      if (!isInDialog) {
-        closeModal();
-      }
+      var inside = rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+                     rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+      if (!inside) closeModal();
     });
   }
 
@@ -1229,6 +1297,13 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   bindModal('openServicesBtn', 'servicesModal', 'closeServicesBtn');
   bindModal('openQrBinanceBtn', 'qrBinanceModal', 'closeQrBinanceBtn');
   bindModal('openQrBtcBtn', 'qrBtcModal', 'closeQrBtcBtn');
+
+  var socialsDetails = document.getElementById('socialsDetails');
+  if (socialsDetails) {
+    socialsDetails.addEventListener('toggle', function () {
+      socialsDetails.setAttribute('aria-expanded', String(socialsDetails.open));
+    });
+  }
 
   var revealBtn = document.getElementById('revealEmailBtn');
   if (revealBtn) {
@@ -1247,18 +1322,8 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     });
   }
 
-  window.addEventListener('nw:prefschange', function (e) {
-    var d = e.detail || {};
-    currentLang = d.lang === 'en' ? 'en' : 'es';
-    currentDark = Boolean(d.dark);
-    applyLangCopy();
-    syncUtterancesTheme(currentDark);
-  });
-
-  window.addEventListener('load', function () {
-    syncUtterancesTheme(currentDark);
-  });
-
-  applyLangCopy();
+  if (window.NWPrefs) {
+    syncBannerAndUtterances(window.NWPrefs.get());
+  }
 })();
 </script>
