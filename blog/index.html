@@ -208,12 +208,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
 <header class="blog-hero">
   <p class="kicker" id="heroKicker">Neuroworkers · Blog personal</p>
-  <h1>Blog · Gabriela Castelli</h1>
+  <h1 id="blogMainTitle">Blog · Gabriela Castelli</h1>
   <p class="hero-lead" id="heroLead">
     <mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.
   </p>
   <nav aria-label="Blog" class="hero-nav">
     <a href="{{ '/' | relative_url }}" class="btn" id="backHomeLink">← Volver al inicio</a>
+    <a href="{{ '/servicios/' | relative_url }}" class="btn" id="servicesLink">Servicios</a>
     <a href="#todos-los-articulos" class="btn btn-blue" id="browseArticlesLink">Ver todos los artículos ↓</a>
   </nav>
 </header>
@@ -276,12 +277,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       <label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;">
         <span id="categoryLabelText">Etiqueta</span>
         <select id="tagFilter" class="btn">
-          <option value="all">Todas</option>
-          <option value="tecnologia">Tecnología</option>
-          <option value="fintech">Fintech</option>
-          <option value="economia">Economía</option>
-          <option value="criptoeconomia">Criptoeconomía</option>
-          <option value="accesibilidad">Accesibilidad</option>
+          <option value="all" data-tag-opt="all">Todas</option>
+          <option value="tecnologia" data-tag-opt="tecnologia">Tecnología</option>
+          <option value="fintech" data-tag-opt="fintech">Fintech</option>
+          <option value="economia" data-tag-opt="economia">Economía</option>
+          <option value="criptoeconomia" data-tag-opt="criptoeconomia">Criptoeconomía</option>
+          <option value="accesibilidad" data-tag-opt="accesibilidad">Accesibilidad</option>
         </select>
       </label>
     </div>
@@ -369,6 +370,25 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   var currentDark = Boolean(window.NWPrefs && window.NWPrefs.get().dark);
   var activeSlug = "";
 
+  var tagLabels = {
+    es: {
+      all: "Todas",
+      tecnologia: "Tecnología",
+      fintech: "Fintech",
+      economia: "Economía",
+      criptoeconomia: "Criptoeconomía",
+      accesibilidad: "Accesibilidad"
+    },
+    en: {
+      all: "All",
+      tecnologia: "Technology",
+      fintech: "Fintech",
+      economia: "Economics",
+      criptoeconomia: "Cryptoeconomics",
+      accesibilidad: "Accessibility"
+    }
+  };
+
   function getCloudinaryPoster(videoUrl) {
     var url = String(videoUrl || "").trim();
     if (!url) return "";
@@ -422,10 +442,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var en = currentLang === "en";
 
     document.getElementById("heroKicker").textContent = en ? "Neuroworkers · Personal blog" : "Neuroworkers · Blog personal";
+    document.getElementById("blogMainTitle").textContent = en ? "Blog · Gabriela Castelli" : "Blog · Gabriela Castelli";
     document.getElementById("heroLead").innerHTML = en
       ? '<mark>A free, personal space</mark> on technology, fintech, economics, cryptoeconomics and accessibility.'
       : '<mark>Un espacio personal y gratuito</mark> sobre tecnología, fintech, economía, criptoeconomía y accesibilidad.';
     document.getElementById("backHomeLink").textContent = en ? "← Back to home" : "← Volver al inicio";
+    document.getElementById("servicesLink").textContent = en ? "Services" : "Servicios";
     document.getElementById("browseArticlesLink").textContent = en ? "Browse articles ↓" : "Ver todos los artículos ↓";
     document.getElementById("featuredTitleText").textContent = en ? "Featured stories" : "En portada";
     document.getElementById("editorialPicksText").textContent = en ? "Editor’s picks" : "Selección editorial";
@@ -433,6 +455,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     document.getElementById("categoryLabelText").textContent = en ? "Tag" : "Etiqueta";
     document.getElementById("footerNoteText").textContent = en ? "Free and accessible content." : "Contenido gratuito y accesible.";
     document.getElementById("backTopLink").textContent = en ? "Back to top ↑" : "Volver arriba ↑";
+
+    var activeTagDict = en ? tagLabels.en : tagLabels.es;
+    document.querySelectorAll("#tagFilter option[data-tag-opt]").forEach(function (opt) {
+      var k = opt.getAttribute("data-tag-opt");
+      if (activeTagDict[k]) opt.textContent = activeTagDict[k];
+    });
 
     document.querySelectorAll("[data-title-es]").forEach(function (el) {
       el.textContent = en ? (el.getAttribute("data-title-en") || el.getAttribute("data-title-es")) : el.getAttribute("data-title-es");
