@@ -8,8 +8,8 @@ tags:
   - accesibilidad
   - tecnologia
   - economia
-alt_es: Banner del proyecto Neuroworkers en modo claro
-alt_en: Neuroworkers project banner in light mode
+alt_es: Video de bienvenida subtitulado con mi voz, en un ambiente cálido con una laptop y una taza de café humeante, que presenta el proyecto Neuroworkers, su repositorio gratuito y su blog accesible.
+alt_en: Captioned welcome video with your voice, set in a warm atmosphere with a laptop and a steaming cup of coffee, introducing the Neuroworkers project, its free repository, and its accessible blog.
 video_es: https://res.cloudinary.com/xusavi7c/video/upload/v1796918318/Bienvenida_Neuroworkers_ES.mov
 video_en: https://res.cloudinary.com/xusavi7c/video/upload/v1796918424/Bienvenida_Neuroworkers_EN.mov
 body_es: >-
