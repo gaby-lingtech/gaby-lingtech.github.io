@@ -6,6 +6,25 @@
   <title>{{ page.title | default: site.title }}</title>
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <script>
+    (function () {
+      var key = 'neuroworkers-prefs-v1';
+      var fonts = ['lexend', 'atkinson', 'opensans', 'verdana', 'arial'];
+      try {
+        var raw = localStorage.getItem(key);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        var root = document.documentElement;
+        if (saved.lang === 'es' || saved.lang === 'en') root.lang = saved.lang;
+        root.setAttribute('data-dark', String(saved.dark === true));
+        root.setAttribute('data-easy', String(saved.easy === true));
+        root.setAttribute('data-highlight', String(saved.highlight === true));
+        if (typeof saved.font === 'string' && fonts.indexOf(saved.font) !== -1) {
+          root.setAttribute('data-font', saved.font);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
