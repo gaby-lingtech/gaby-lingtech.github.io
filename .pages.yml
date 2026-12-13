@@ -18,7 +18,7 @@ content:
   - name: articulos
     label: Artículos
     type: collection
-    path: blog/articulos
+    path: _articulos
     fields:
       - name: title_es
         label: Título (ES)
@@ -30,6 +30,19 @@ content:
       - name: date
         label: Fecha
         type: date
+      - name: posicion
+        label: Posición en el blog
+        type: select
+        default: archivo
+        options:
+          values:
+            - { value: portada-principal, label: Portada principal }
+            - { value: portada-lateral, label: Portada lateral }
+            - { value: archivo, label: Archivo }
+      - name: orden
+        label: Orden
+        type: number
+        default: 99
       - name: tags
         label: Etiquetas
         type: select
