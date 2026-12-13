@@ -103,7 +103,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   @media (min-width: 1024px) {
     .featured-grid.has-sides {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       align-items: stretch;
     }
   }
@@ -144,11 +144,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   /* Tarjetas laterales compactas estilo periódico */
   .post-card.is-compact {
     display: grid;
+    grid-template-columns: 1fr;
   }
 
   @media (min-width: 640px) {
     .post-card.is-compact {
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      grid-template-columns: minmax(145px, 0.72fr) minmax(0, 1.28fr);
     }
   }
 
@@ -183,7 +184,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .cover-fallback {
     height: 100%;
-    min-height: 140px;
+    min-height: 130px;
     display: grid;
     place-items: center;
     padding: 12px;
@@ -192,6 +193,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   .cover-fallback span {
     border: 2px solid var(--rule);
     background: var(--card);
+    color: var(--ink);
     padding: 4px 10px;
     text-align: center;
     font-size: 0.84rem;
@@ -201,6 +203,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   .card-body {
     display: flex;
     flex: 1;
+    min-width: 0;
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
@@ -231,8 +234,9 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .card-title {
     color: var(--primary);
-    font-size: 1.18rem;
+    font-size: 1.16rem;
     line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 
   .card-title.is-main {
@@ -240,6 +244,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   .card-summary {
+    color: var(--ink);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -248,7 +253,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .post-card.is-compact .card-summary {
     -webkit-line-clamp: 2;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
   }
 
   .card-link {
@@ -282,6 +287,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   .takeaway-box {
     border-left: 4px solid var(--primary);
     background: var(--surface);
+    color: var(--ink);
     padding: 12px 16px;
     margin: 14px 0 16px;
   }
@@ -293,6 +299,20 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .article-body p + p {
     margin-top: 14px;
+  }
+
+  /* Apoyo explícito a Lectura Fácil y Resaltar Ideas dentro del blog */
+  html[data-easy="true"] .card-summary,
+  html[data-easy="true"] .article-body p,
+  html[data-easy="true"] .hero-lead {
+    line-height: 1.95;
+    letter-spacing: 0.015em;
+    max-width: 54ch;
+  }
+
+  html[data-highlight="true"] .key-idea {
+    color: var(--primary);
+    font-weight: 700;
   }
 
   .comments-box {
@@ -429,8 +449,8 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       "tags": {{ post.tags | jsonify }},
       "title_es": {{ post.title_es | default: post.title | jsonify }},
       "title_en": {{ post.title_en | default: post.title_es | default: post.title | jsonify }},
-      "summary_es": {{ post.summary_es | default: post.excerpt | strip_html | jsonify }},
-      "summary_en": {{ post.summary_en | default: post.summary_es | default: post.excerpt | strip_html | jsonify }},
+      "summary_es": {{ post.summary_es | default: "" | jsonify }},
+      "summary_en": {{ post.summary_en | default: post.summary_es | default: "" | jsonify }},
       "takeaway_es": {{ post.takeaway_es | default: "" | jsonify }},
       "takeaway_en": {{ post.takeaway_en | default: post.takeaway_es | default: "" | jsonify }},
       "body_es": {{ post.body_es | default: "" | jsonify }},
@@ -506,8 +526,23 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     }
   });
 
-  var currentLang = (window.NWPrefs && window.NWPrefs.get().lang) || "es";
-  var currentDark = Boolean(window.NWPrefs && window.NWPrefs.get().dark);
+  function readPrefs() {
+    if (window.NWPrefs && typeof window.NWPrefs.get === "function") {
+      return window.NWPrefs.get();
+    }
+    var root = document.documentElement;
+    return {
+      lang: root.getAttribute("lang") === "en" ? "en" : "es",
+      dark: root.getAttribute("data-dark") === "true",
+      easy: root.getAttribute("data-easy") === "true",
+      highlight: root.getAttribute("data-highlight") === "true"
+    };
+  }
+
+  var initialPrefs = readPrefs();
+  var currentLang = initialPrefs.lang === "en" ? "en" : "es";
+  var currentDark = Boolean(initialPrefs.dark);
+  var currentHighlight = Boolean(initialPrefs.highlight);
   var activeSlug = "";
   var currentTag = "all";
 
@@ -566,16 +601,48 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     return String(post.image || "").trim();
   }
 
+  function formatKeyIdea(text) {
+    var clean = String(text || "").trim();
+    if (!clean) return "";
+    if (!currentHighlight || /<mark\b|class="[^"]*key-idea/i.test(clean)) return clean;
+    var plain = clean.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    var m = plain.match(/^(.{18,95}?[.!?])(?:\s+|$)([\s\S]*)$/);
+    if (m) {
+      return '<span class="key-idea">' + m[1] + '</span>' + (m[2] ? ' ' + m[2] : '');
+    }
+    var words = plain.split(/\s+/);
+    var lead = words.slice(0, 12).join(" ");
+    var rest = words.slice(12).join(" ");
+    return '<span class="key-idea">' + lead + '</span>' + (rest ? ' ' + rest : '');
+  }
+
+  function resolveSummary(post, en) {
+    var explicitSummary = en
+      ? String(post.summary_en || post.summary_es || "").trim()
+      : String(post.summary_es || "").trim();
+    if (explicitSummary && explicitSummary !== "null") {
+      return explicitSummary;
+    }
+    var rawBody = en
+      ? String(post.body_en || post.body_es || post.content_html || "").trim()
+      : String(post.body_es || post.content_html || "").trim();
+    var plain = rawBody.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    if (!plain) return "";
+    var firstSentence = plain.match(/^.{30,190}?[.!?](?:\s|$)/);
+    if (firstSentence) return firstSentence[0].trim();
+    return plain.length > 175 ? (plain.slice(0, 172).trim() + "…") : plain;
+  }
+
   function textToParagraphsHtml(rawText) {
     var clean = String(rawText || "").trim();
-    if (!clean) return "";
+    if (!clean || clean === "null") return "";
     if (/<p[\s>]/i.test(clean)) return clean;
     return clean
       .split(/\r?\n\s*\r?\n/)
       .map(function (block) { return block.trim(); })
       .filter(Boolean)
       .map(function (block) {
-        return "<p>" + block.replace(/\r?\n/g, "<br>") + "</p>";
+        return "<p>" + formatKeyIdea(block.replace(/\r?\n/g, "<br>")) + "</p>";
       })
       .join("");
   }
@@ -588,11 +655,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var isMain = mode === "main";
     var isCompact = mode === "compact";
     var title = en ? (post.title_en || post.title_es) : post.title_es;
-    var summary = en ? (post.summary_en || post.summary_es) : post.summary_es;
-    if (!summary) {
-      var rawBody = en ? (post.body_en || post.body_es) : post.body_es;
-      summary = String(rawBody || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    }
+    var summary = resolveSummary(post, en);
     var cover = resolveCover(post, en);
     var tags = getTags(post);
     var slug = post.slug || post.id;
@@ -612,7 +675,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
           tags.map(function (t) { return '<span class="cat-badge">' + escapeAttr(t) + '</span>'; }).join("") +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        (summary ? '<p class="card-summary">' + summary + '</p>' : '') +
+        (summary ? '<p class="card-summary">' + formatKeyIdea(summary) + '</p>' : '') +
         '<button type="button" class="btn ' + (isMain ? 'btn-blue ' : '') + 'card-link" data-read-slug="' + escapeAttr(slug) + '">' +
           (en ? "Read article →" : "Leer artículo →") +
         '</button>' +
@@ -709,8 +772,8 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       bodyHtml = String(post.content_html || "").trim();
     }
     if (!bodyHtml) {
-      var fallbackSummary = en ? (post.summary_en || post.summary_es) : post.summary_es;
-      if (fallbackSummary) bodyHtml = "<p>" + fallbackSummary + "</p>";
+      var fallbackSummary = resolveSummary(post, en);
+      if (fallbackSummary) bodyHtml = "<p>" + formatKeyIdea(fallbackSummary) + "</p>";
     }
 
     var html = '<article class="full-article">' +
@@ -723,12 +786,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
         (posterUrl ? ' poster="' + escapeAttr(posterUrl) + '"' : '') +
         ' src="' + escapeAttr(videoUrl) + '"></video>';
       if (videoDesc) {
-        html += '<p style="margin:8px 0 12px;font-size:0.94rem;">' + videoDesc + '</p>';
+        html += '<p style="margin:8px 0 12px;font-size:0.94rem;">' + formatKeyIdea(videoDesc) + '</p>';
       }
     }
 
     if (takeaway) {
-      html += '<aside class="takeaway-box"><strong>' + (en ? "Key takeaway" : "Idea clave") + '</strong><p style="margin-top:4px;">' + takeaway + '</p></aside>';
+      html += '<aside class="takeaway-box"><strong>' + (en ? "Key takeaway" : "Idea clave") + '</strong><p style="margin-top:4px;">' + formatKeyIdea(takeaway) + '</p></aside>';
     }
 
     html += '<div class="article-body">' + bodyHtml + '</div></article>';
@@ -768,8 +831,10 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   function applyBlogPrefs(detail) {
-    currentLang = (detail && detail.lang === "en") ? "en" : "es";
-    currentDark = Boolean(detail && detail.dark);
+    var prefs = detail || readPrefs();
+    currentLang = prefs.lang === "en" ? "en" : "es";
+    currentDark = Boolean(prefs.dark);
+    currentHighlight = Boolean(prefs.highlight);
     var en = currentLang === "en";
 
     document.getElementById("heroKicker").textContent = en ? "Neuroworkers · Personal blog" : "Neuroworkers · Blog personal";
@@ -820,6 +885,6 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     applyBlogPrefs(e.detail);
   });
 
-  applyBlogPrefs(window.NWPrefs ? window.NWPrefs.get() : { lang: currentLang, dark: currentDark });
+  applyBlogPrefs(readPrefs());
 })();
 </script>
