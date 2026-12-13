@@ -364,33 +364,29 @@
 
   .post-card.is-compact {
     display: grid;
-    grid-template-columns: 1fr;
-    align-items: stretch;
   }
 
   @media (min-width: 640px) {
     .post-card.is-compact {
-      grid-template-columns: 190px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     }
-  }
-
-  .post-card.is-compact > .cover-wrap,
-  .post-card.is-compact > .card-body {
-    min-width: 0;
-    position: relative;
-    z-index: 1;
   }
 
   .cover-wrap {
     border-bottom: 2px solid var(--rule);
     background: var(--surface);
-    overflow: hidden;
+  }
+
+  .post-card.is-compact .cover-wrap {
+    border-bottom: 2px solid var(--rule);
   }
 
   @media (min-width: 640px) {
     .post-card.is-compact .cover-wrap {
-      border-bottom: none;
+      display: grid;
+      align-content: center;
       border-right: 2px solid var(--rule);
+      border-bottom: none;
     }
   }
 
@@ -398,10 +394,8 @@
     position: relative;
     overflow: hidden;
     aspect-ratio: 16 / 10;
-    width: 100%;
     background: var(--surface);
   }
-
 
   .cover-frame img {
     width: 100%;
