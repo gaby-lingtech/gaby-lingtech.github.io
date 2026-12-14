@@ -34,18 +34,27 @@ body_es: >
   <p>Todo esto es gratis y siempre lo será, fue diseñada para ser interoperable en distintos agentes como Gemini, Claude y OpenAI. Si quedaste con ganas de más eres libre de hacer mejoras y compartirlas con la comunidad.</p>
 
   <section aria-label="Recursos y contacto del artículo" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
-    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/SKILL.md" target="_blank" rel="noopener noreferrer">
-      <iconify-icon icon="solar:download-minimalistic-bold" aria-hidden="true"></iconify-icon>
+    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/SKILL.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M4 20h16"></path>
+      </svg>
       <span>Descarga Autonomía</span>
     </a>
 
-    <a class="btn" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/README.md" target="_blank" rel="noopener noreferrer">
-      <iconify-icon icon="solar:book-2-bold" aria-hidden="true"></iconify-icon>
+    <a class="btn" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/README.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z"></path>
+      </svg>
       <span>Instrucciones de instalación</span>
     </a>
 
-    <a class="btn btn-blue" href="https://t.me/respiraunminuto?text=Hola%20Gaby%2C%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20Lectura%20F%C3%A1cil%20y%20me%20gustar%C3%ADa%20pedir%20asesor%C3%ADa." target="_blank" rel="noopener noreferrer">
-      <iconify-icon icon="solar:chat-round-dots-bold" aria-hidden="true"></iconify-icon>
+    <a class="btn btn-blue" href="https://t.me/respiraunminuto?text=Hola%20Gaby%2C%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20Lectura%20F%C3%A1cil%20y%20me%20gustar%C3%ADa%20pedir%20asesor%C3%ADa." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
       <span>Asesoría</span>
     </a>
   </section>
@@ -85,18 +94,27 @@ body_en: >
   <p>All of this is free and always will be, and it was designed to be interoperable across different agents such as Gemini, Claude, and OpenAI. If you are left wanting more, you are free to make improvements and share them with the community.</p>
 
   <section aria-label="Article resources and contact" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
-    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/SKILL.md" target="_blank" rel="noopener noreferrer">
-      <iconify-icon icon="solar:download-minimalistic-bold" aria-hidden="true"></iconify-icon>
+    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/SKILL.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M4 20h16"></path>
+      </svg>
       <span>Download Autonomía</span>
     </a>
 
-    <a class="btn" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/README.md" target="_blank" rel="noopener noreferrer">
-      <iconify-icon icon="solar:book-2-bold" aria-hidden="true"></iconify-icon>
+    <a class="btn" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/README.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z"></path>
+      </svg>
       <span>Installation Guide</span>
     </a>
 
-    <a class="btn btn-blue" href="https://t.me/respiraunminuto?text=Hi%20Gaby%2C%20I%20read%20your%20article%20on%20Easy%20Read%20and%20would%20like%20to%20request%20advisory." target="_blank" rel="noopener noreferrer">
-      <iconify-icon icon="solar:chat-round-dots-bold" aria-hidden="true"></iconify-icon>
+    <a class="btn btn-blue" href="https://t.me/respiraunminuto?text=Hi%20Gaby%2C%20I%20read%20your%20article%20on%20Easy%20Read%20and%20would%20like%20to%20request%20advisory." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
       <span>Advisory</span>
     </a>
   </section>
