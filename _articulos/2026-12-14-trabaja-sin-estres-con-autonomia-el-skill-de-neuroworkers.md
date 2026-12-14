@@ -18,12 +18,9 @@ alt_en: >-
   a top bar with ES/EN toggle, Lexend font selector, and light mode button, and
   a central card showing five numbered items from 01 to 05: short steps, easy
   reading, calm and regulation, social guide, and safety and trusted network.
-body_es: >-
-  ```
-
+body_es: >
   {% include autonomia.html %}
 
-  ```
 
 
   A menudo cuando una persona con discapacidad o cualquier dificultad se topa
@@ -61,8 +58,6 @@ body_es: >-
   eres libre de hacer mejoras y compartirlas con la comunidad. 
 
 
-  ```
-
   <section aria-label="Recursos y contacto del artículo" style="display: flex;
   flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
     <a
@@ -95,14 +90,9 @@ body_es: >-
       <span>Asesoría</span>
     </a>
   </section>
-
-  ```
-body_en: >-
-  ```
-
+body_en: >
   {% include autonomia.html %}
 
-  ```
 
 
   Often, when a person with a disability or any difficulty runs into a challenge
@@ -140,8 +130,6 @@ body_en: >-
   with the community.
 
 
-  ```
-
   <section aria-label="Article resources and contact" style="display: flex;
   flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
     <a
@@ -174,6 +162,4 @@ body_en: >-
       <span>Advisory</span>
     </a>
   </section>
-
-  ```
 ---
