@@ -20,3 +20,6 @@ defaults:
       layout: "default"
       posicion: "archivo"
       orden: 99
+
+plugins:
+  - jekyll-sitemap
