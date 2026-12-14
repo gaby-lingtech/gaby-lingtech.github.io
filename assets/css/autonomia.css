@@ -78,20 +78,27 @@
 .autonomia .autonomia__list {
   list-style: none;
   padding-inline: 1.5rem;
+  counter-reset: autonomia-paso;
 }
 
-.autonomia .autonomia__list li {
+.autonomia .autonomia__paso {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: .85rem;
   align-items: center;
+  width: 100%;
   margin: 0;
   padding-block: .7rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   counter-increment: autonomia-paso;
 }
 
-.autonomia__list { counter-reset: autonomia-paso; }
-.autonomia .autonomia__list li + li { border-top: 1px solid var(--auto-rule); }
+.autonomia .autonomia__paso + .autonomia__paso { border-top: 1px solid var(--auto-rule); }
 .autonomia__list strong { display: block; font-size: 1rem; font-weight: 700; }
 .autonomia__list p { color: var(--auto-detail); font-size: .9375rem; }
 .autonomia__number { display: none; }
@@ -135,7 +142,7 @@
 @container (min-width: 35rem) {
   .autonomia__hero { padding: 1.7rem 2rem; }
   .autonomia .autonomia__list { padding-inline: 2rem; }
-  .autonomia .autonomia__list li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; }
+  .autonomia .autonomia__paso { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; }
   .autonomia__number {
     display: block;
     color: var(--auto-detail);
