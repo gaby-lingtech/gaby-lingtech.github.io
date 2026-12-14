@@ -2,8 +2,8 @@
 title_es: Trabaja sin estrés con Autonomía, el skill de Neuroworkers
 title_en: Work Stress-Free with Autonomía, the Neuroworkers Skill
 date: 2026-12-14
-posicion: archivo
-orden: 2
+posicion: portada-lateral
+orden: 1
 tags:
   - accesibilidad
   - tecnologia
