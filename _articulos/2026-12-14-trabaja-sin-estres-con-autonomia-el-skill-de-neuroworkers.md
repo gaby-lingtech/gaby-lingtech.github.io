@@ -1,0 +1,179 @@
+---
+title_es: Trabaja sin estrés con Autonomía, el skill de Neuroworkers
+title_en: Work Stress-Free with Autonomía, the Neuroworkers Skill
+date: 2026-12-14
+posicion: archivo
+orden: 2
+tags:
+  - accesibilidad
+  - tecnologia
+image: /blog/imagenes/miniatura_para_exportar_art_2.png
+alt_es: >-
+  Captura de pantalla de la interfaz de Autonomía sobre fondo claro con bordes
+  oscuros, barra superior con selector ES/EN, fuente Lexend y modo claro, y una
+  tarjeta central con los cinco puntos numerados del 01 al 05: pasos cortos,
+  lectura fácil, calma y regulación, traducción social y cuidado y red.
+alt_en: >-
+  Screenshot of the Autonomy interface on a light background with dark borders,
+  a top bar with ES/EN toggle, Lexend font selector, and light mode button, and
+  a central card showing five numbered items from 01 to 05: short steps, easy
+  reading, calm and regulation, social guide, and safety and trusted network.
+body_es: >-
+  ```
+
+  {% include autonomia.html %}
+
+  ```
+
+
+  A menudo cuando una persona con discapacidad o cualquier dificultad se topa
+  con algún reto que no puede superar, la respuesta de muchos neurotípicos es
+  «adáptate» o palabras más bonitas con exactamente el mismo significado «hay
+  que trabajar en la resiliencia» sin ofrecer empatía ni apoyo real.
+
+
+  De esta necesidad nace la habilidad **Autonomía,** diseñada para ofrecer una
+  alternativa que se adapta a distintos grados de apoyo, tiene protocolos de
+  seguridad para evitar que compartas tus claves y en caso de no poder resolver
+  la tarea, remite a ayuda humana de confianza. Entre sus principales funciones
+  destacan:
+
+
+  - **Apoyo emocional:** cuando los desafíos laborales y personales te
+  sobrepasan, el prompt base está diseñado para notar cambios en los estados de
+  ánimo, sugerir pausas, stimmings de autorregulación y tomar agua. Ideal para
+  la vida diaria sin sustituir ayuda profesional.
+
+  - **Optimización de funciones ejecutivas:** desglosa acciones largas y
+  tediosas en pasos simples para evitar la sobrecarga.
+
+  - **Lectura fácil:** si no entiendes una explicación, documento o tema de
+  estudio esta herramienta explica en palabras simples usando viñetas, emojis y
+  guías paso a paso con pausas.
+
+  - **Traducción social:** evita malos entendidos en el trabajo, las
+  instrucciones que contiene son precisas para entender mejor contextos
+  difíciles y sugerir respuestas asertivas. 
+
+
+  Todo esto es gratis y siempre lo será, fue diseñada para ser interoperable en
+  distintos agentes como Gemini, Claude y OpenAI. Si quedaste con ganas de más
+  eres libre de hacer mejoras y compartirlas con la comunidad. 
+
+
+  ```
+
+  <section aria-label="Recursos y contacto del artículo" style="display: flex;
+  flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
+    <a
+      class="btn active"
+      href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/SKILL.md"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">⬇️</span>
+      <span>Descarga Autonomía</span>
+    </a>
+
+    <a
+      class="btn"
+      href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/README.md"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">📘</span>
+      <span>Instrucciones de instalación</span>
+    </a>
+
+    <a
+      class="btn btn-blue"
+      href="https://t.me/respiraunminuto?text=Hola%20Gaby%2C%20le%C3%AD%20tu%20art%C3%ADculo%20sobre%20Lectura%20F%C3%A1cil%20y%20me%20gustar%C3%ADa%20pedir%20asesor%C3%ADa."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">💬</span>
+      <span>Asesoría</span>
+    </a>
+  </section>
+
+  ```
+body_en: >-
+  ```
+
+  {% include autonomia.html %}
+
+  ```
+
+
+  Often, when a person with a disability or any difficulty runs into a challenge
+  they cannot overcome, the response from many neurotypicals is "adapt" or
+  prettier words with the exact same meaning—"you have to work on
+  resilience"—without offering real empathy or support.
+
+
+  Out of this need comes the **Autonomy** skill, designed to offer an
+  alternative that adapts to different levels of support, has safety protocols
+  to keep you from sharing your passwords or keys, and, if it cannot solve the
+  task, points you toward trusted human help. Its main features include:
+
+
+  - **Emotional support:** when work and personal challenges overwhelm you, the
+  base prompt is designed to notice mood shifts, suggest breaks, self-regulation
+  stims, and drinking water. Ideal for everyday life without replacing
+  professional help.
+
+  - **Executive function support:** breaks long, tedious actions down into
+  simple steps to prevent overwhelm.
+
+  - **Easy Read:** if you do not understand an explanation, document, or study
+  topic, this tool explains things in simple words using bullet points, emojis,
+  and step-by-step guides with breaks.
+
+  - **Social translation:** prevents misunderstandings at work; its instructions
+  are clear to help you better understand difficult contexts and suggest
+  assertive responses.
+
+
+  All of this is free and always will be, and it was designed to be
+  interoperable across different agents such as Gemini, Claude, and OpenAI. If
+  you are left wanting more, you are free to make improvements and share them
+  with the community.
+
+
+  ```
+
+  <section aria-label="Article resources and contact" style="display: flex;
+  flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
+    <a
+      class="btn active"
+      href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/SKILL.md"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">⬇️</span>
+      <span>Download Autonomía</span>
+    </a>
+
+    <a
+      class="btn"
+      href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/README.md"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">📘</span>
+      <span>Installation Guide</span>
+    </a>
+
+    <a
+      class="btn btn-blue"
+      href="https://t.me/respiraunminuto?text=Hi%20Gaby%2C%20I%20read%20your%20article%20on%20Easy%20Read%20and%20would%20like%20to%20request%20advisory."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span aria-hidden="true">💬</span>
+      <span>Advisory</span>
+    </a>
+  </section>
+
+  ```
+---
