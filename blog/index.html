@@ -444,6 +444,10 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   <a href="#top" class="btn" id="backTopLink">Volver arriba ↑</a>
 </footer>
 
+<div id="autonomiaTemplate" style="display:none;">
+  {% include autonomia.html %}
+</div>
+
 <script id="jekyllPostsJson" type="application/json">
 [
   {% for post in todos_articulos %}
@@ -467,7 +471,8 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       "video_desc_es": {{ post.video_desc_es | default: "" | jsonify }},
       "video_desc_en": {{ post.video_desc_en | default: post.video_desc_es | default: "" | jsonify }},
       "image": {% if post.image %}{{ post.image | relative_url | jsonify }}{% else %}""{% endif %},
-      "content_html": {{ post.content | jsonify }}
+      "content_html": {{ post.content | jsonify }},
+      "hasAutonomia": {{ post.autonomia | default: false | jsonify }}
     }{% unless forloop.last %},{% endunless %}
   {% endfor %}
 ]
@@ -803,6 +808,19 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
     html += '<div class="article-body">' + bodyHtml + '</div></article>';
     box.innerHTML = html;
+
+    if (post.hasAutonomia) {
+      var template = document.getElementById("autonomiaTemplate");
+      if (template) {
+        var clone = template.cloneNode(true);
+        clone.id = "";
+        clone.style.display = "";
+        var articleBody = box.querySelector(".article-body");
+        if (articleBody) {
+          articleBody.insertBefore(clone, articleBody.firstChild);
+        }
+      }
+    }
 
     var closeBtn = document.getElementById("closePostBtn");
     if (closeBtn) {

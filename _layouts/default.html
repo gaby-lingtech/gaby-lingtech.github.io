@@ -46,10 +46,12 @@
 
   <div class="page" id="top">
     {% include reading-bar.html %}
+    {% if page.autonomia %}{% include autonomia.html %}{% endif %}
     {{ content }}
   </div>
 
   <script src="{{ '/assets/js/reading-prefs.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/autonomia.js' | relative_url }}"></script>
   {% if page.extra_js %}
   <script src="{{ page.extra_js | relative_url }}"></script>
   {% endif %}

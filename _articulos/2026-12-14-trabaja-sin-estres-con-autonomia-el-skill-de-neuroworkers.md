@@ -8,6 +8,7 @@ tags:
   - accesibilidad
   - tecnologia
 image: /blog/imagenes/miniatura_para_exportar_art_2.png
+autonomia: true
 alt_es: >-
   Captura de pantalla de la interfaz de Autonomía sobre fondo claro con bordes
   oscuros, barra superior con selector ES/EN, fuente Lexend y modo claro, y una
@@ -19,8 +20,6 @@ alt_en: >-
   a central card showing five numbered items from 01 to 05: short steps, easy
   reading, calm and regulation, social guide, and safety and trusted network.
 body_es: >
-  {% include autonomia.html %}
-
 
 
   A menudo cuando una persona con discapacidad o cualquier dificultad se topa
@@ -90,9 +89,28 @@ body_es: >
       <span>Asesoría</span>
     </a>
   </section>
-body_en: >
-  {% include autonomia.html %}
 
+  <section class="autonomia__extract" id="paso-1-es" aria-expanded="false">
+    <h3>Pasos cortos</h3>
+    <p><strong>Optimización de funciones ejecutivas:</strong> desglosa acciones largas y tediosas en pasos simples para evitar la sobrecarga.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-2-es" aria-expanded="false">
+    <h3>Lectura fácil</h3>
+    <p><strong>Lectura fácil:</strong> si no entiendes una explicación, documento o tema de estudio esta herramienta explica en palabras simples usando viñetas, emojis y guías paso a paso con pausas.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-3-es" aria-expanded="false">
+    <h3>Calma y regulación</h3>
+    <p><strong>Apoyo emocional:</strong> cuando los desafíos laborales y personales te sobrepasan, el prompt base está diseñado para notar cambios en los estados de ánimo, sugerir pausas, stimmings de autorregulación y tomar agua.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-4-es" aria-expanded="false">
+    <h3>Traducción social</h3>
+    <p><strong>Traducción social:</strong> evita malos entendidos en el trabajo, las instrucciones que contiene son precisas para entender mejor contextos difíciles y sugerir respuestas asertivas.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-5-es" aria-expanded="false">
+    <h3>Cuidado y red</h3>
+    <p><strong>Cuidado y red:</strong> protege tus datos y avisa a tu apoyo humano de confianza.</p>
+  </section>
+body_en: >
 
 
   Often, when a person with a disability or any difficulty runs into a challenge
@@ -161,5 +179,26 @@ body_en: >
       <span aria-hidden="true">💬</span>
       <span>Advisory</span>
     </a>
+  </section>
+
+  <section class="autonomia__extract" id="paso-1-en" aria-expanded="false">
+    <h3>Short steps</h3>
+    <p><strong>Executive function support:</strong> breaks long, tedious actions down into simple steps to prevent overwhelm.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-2-en" aria-expanded="false">
+    <h3>Easy reading</h3>
+    <p><strong>Easy Read:</strong> if you do not understand an explanation, document, or study topic, this tool explains things in simple words using bullet points, emojis, and step-by-step guides with breaks.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-3-en" aria-expanded="false">
+    <h3>Calm &amp; regulation</h3>
+    <p><strong>Emotional support:</strong> when work and personal challenges overwhelm you, the base prompt is designed to notice mood shifts, suggest breaks, self-regulation stims, and drinking water.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-4-en" aria-expanded="false">
+    <h3>Social guide</h3>
+    <p><strong>Social translation:</strong> prevents misunderstandings at work; its instructions are clear to help you better understand difficult contexts and suggest assertive responses.</p>
+  </section>
+  <section class="autonomia__extract" id="paso-5-en" aria-expanded="false">
+    <h3>Safety &amp; trusted network</h3>
+    <p><strong>Safety &amp; trusted network:</strong> protects your passwords and connects you to trusted human help.</p>
   </section>
 ---

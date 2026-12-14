@@ -23,7 +23,8 @@
 .autonomia,
 .autonomia *,
 .autonomia *::before { box-sizing: border-box; }
-.autonomia > [lang="en"], .autonomia:lang(en) > [lang="es"] { display: none; }
+.autonomia > [lang="en"] { display: none; }
+.autonomia:lang(en) > [lang="es"] { display: none; }
 .autonomia:lang(en) > [lang="en"] { display: block; }
 .autonomia :is(h2, p, ul) { margin: 0; padding: 0; }
 
@@ -124,6 +125,12 @@
 }
 
 .autonomia__footer svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--auto-accent); }
+
+.autonomia__extract { display: none; margin-top: 1rem; padding: 1rem; border: 1px solid var(--auto-rule); background: var(--auto-tint); }
+.autonomia__extract[aria-expanded="true"] { display: block; }
+.autonomia__extract h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: var(--auto-ink); }
+.autonomia__extract p { margin: 0; color: var(--auto-detail); }
+.autonomia__paso[aria-expanded="true"] { background: var(--auto-tint); border-color: var(--auto-accent); }
 
 @container (min-width: 35rem) {
   .autonomia__hero { padding: 1.7rem 2rem; }
