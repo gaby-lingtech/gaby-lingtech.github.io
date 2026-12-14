@@ -20,7 +20,7 @@ alt_en: >-
   a central card showing five numbered items from 01 to 05: short steps, easy
   reading, calm and regulation, social guide, and safety and trusted network.
 body_es: >
-  <p>A menudo cuando una persona con discapacidad o cualquier dificultad se topa con algún reto que no puede superar, la respuesta de muchos neurotípicos es «adápate» o palabras más bonitas con exactamente el mismo significado «hay que trabajar en la resiliencia» sin ofrecer empatía ni apoyo real.</p>
+  <p style="margin-top: 2rem;">A menudo cuando una persona con discapacidad o cualquier dificultad se topa con algún reto que no puede superar, la respuesta de muchos neurotípicos es «adápate» o palabras más bonitas con exactamente el mismo significado «hay que trabajar en la resiliencia» sin ofrecer empatía ni apoyo real.</p>
 
   <p>De esta necesidad nace la habilidad <strong>Autonomía</strong>, diseñada para ofrecer una alternativa que se adapta a distintos grados de apoyo, tiene protocolos de seguridad para evitar que compartas tus claves y en caso de no poder resolver la tarea, remite a ayuda humana de confianza. Entre sus principales funciones destacan:</p>
 
@@ -71,7 +71,7 @@ body_es: >
     <p><strong>Cuidado y red:</strong> protege tus datos y avisa a tu apoyo humano de confianza.</p>
   </section>
 body_en: >
-  <p>Often, when a person with a disability or any difficulty runs into a challenge they cannot overcome, the response from many neurotypicals is "adapt" or prettier words with the exact same meaning—"you have to work on resilience"—without offering real empathy or support.</p>
+  <p style="margin-top: 2rem;">Often, when a person with a disability or any difficulty runs into a challenge they cannot overcome, the response from many neurotypicals is "adapt" or prettier words with the exact same meaning—"you have to work on resilience"—without offering real empathy or support.</p>
 
   <p>Out of this need comes the <strong>Autonomy</strong> skill, designed to offer an alternative that adapts to different levels of support, has safety protocols to keep you from sharing your passwords or keys, and, if it cannot solve the task, points you toward trusted human help. Its main features include:</p>
 
