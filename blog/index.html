@@ -136,7 +136,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     box-shadow: 4px 4px 0 var(--rule);
     display: flex;
     flex-direction: column;
-    height: auto;
+    height: 100%;
     min-width: 0;
     overflow: hidden;
   }
@@ -150,7 +150,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   @media (min-width: 640px) {
     .post-card.is-compact {
-      grid-template-columns: 190px minmax(0, 1fr);
+      grid-template-columns: minmax(210px, 45%) minmax(0, 1fr);
     }
   }
 
@@ -170,6 +170,23 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     .post-card.is-compact .cover-wrap {
       border-bottom: none;
       border-right: 2px solid var(--rule);
+      height: 100%;
+    }
+
+    .post-card.is-compact .cover-frame {
+      height: 100%;
+    }
+
+    .post-card.is-compact .cover-frame img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .post-card.is-compact .card-body {
+      padding: 14px;
+      gap: 8px;
     }
   }
 
@@ -253,6 +270,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
+  }
+
+  .card-body.is-main .card-summary {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
 
   .post-card.is-compact .card-summary {
