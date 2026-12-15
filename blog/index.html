@@ -163,7 +163,6 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .cover-wrap {
     border-bottom: 2px solid var(--rule);
-    background: var(--surface);
     overflow: hidden;
   }
 
@@ -178,14 +177,16 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     position: relative;
     overflow: hidden;
     width: 100%;
-    background: var(--surface);
   }
 
   .cover-frame img {
     width: 100%;
     height: auto;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
+    border: 6px solid var(--surface);
+    border-radius: 8px;
+    box-sizing: border-box;
   }
 
   .cover-fallback {
