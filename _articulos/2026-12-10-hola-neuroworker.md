@@ -10,13 +10,17 @@ summary_es: >-
   repositorio gratuito Neuroworkers, pensado para nómadas digitales y personas
   con discapacidad. El objetivo principal de este espacio es empoderar a través
   del contenido accesible sobre tecnología, fintech, economía y
-  criptoeconomía.
+  criptoeconomía, anuncios de nuevos recursos gratis y artículos sobre
+  discapacidad y derechos humanos. De esta forma fomentamos la autonomía para
+  tomar decisiones y la inclusión de todas las personas.
 summary_en: >-
   Welcome to my home on the internet, which I want to share with you. On the
   main page of this website you will find my personal information, this blog and
   my free repository Neuroworkers—designed for digital nomads and people with
   disabilities. The main goal of this space is to empower through accessible
-  content on technology, fintech, economics, and crypto-economics.
+  content on technology, fintech, economics, and crypto-economics, announcements
+  of new free resources, and articles on disability and human rights. In this
+  way, we foster autonomy in decision-making and genuine inclusion for everyone.
 tags:
   - accesibilidad
   - tecnologia
