@@ -8,7 +8,8 @@ summary_es: >-
   Bienvenido a mi hogar en Internet que quiero compartir contigo. En la página
   principal de este sitio web está mi información personal, este blog y mi
   repositorio gratuito Neuroworkers, pensado para nómadas digitales y personas
-  con discapacidad.
+  con discapacidad. De esta forma fomentamos la autonomía para tomar decisiones
+  y la inclusión de todas las personas.
 summary_en: >-
   Welcome to my home on the internet, which I want to share with you. On the
   main page of this website you will find my personal information, this blog and
