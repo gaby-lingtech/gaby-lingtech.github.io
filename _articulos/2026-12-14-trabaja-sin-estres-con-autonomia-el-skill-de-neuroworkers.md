@@ -9,6 +9,12 @@ tags:
   - tecnologia
 image: /blog/imagenes/miniatura_para_exportar_art_2.png
 autonomia: true
+summary_es: >-
+  De esta necesidad nace la habilidad Autonomía, diseñada para ofrecer una
+  alternativa que se adapta a distintos grados de apoyo, tiene protocolos de
+  seguridad para evitar que compartas tus claves y en caso de no poder resolver
+  la tarea, remite a ayuda humana de confianza. Todo esto es gratis y siempre lo
+  será.
 alt_es: >-
   Captura de pantalla de la interfaz de Autonomía sobre fondo claro con bordes
   oscuros, barra superior con selector ES/EN, fuente Lexend y modo claro, y una

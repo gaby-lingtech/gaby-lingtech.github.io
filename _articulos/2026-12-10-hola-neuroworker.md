@@ -8,11 +8,7 @@ summary_es: >-
   Bienvenido a mi hogar en Internet que quiero compartir contigo. En la página
   principal de este sitio web está mi información personal, este blog y mi
   repositorio gratuito Neuroworkers, pensado para nómadas digitales y personas
-  con discapacidad. El objetivo principal de este espacio es empoderar a través
-  del contenido accesible sobre tecnología, fintech, economía y
-  criptoeconomía, anuncios de nuevos recursos gratis y artículos sobre
-  discapacidad y derechos humanos. De esta forma fomentamos la autonomía para
-  tomar decisiones y la inclusión de todas las personas.
+  con discapacidad.
 summary_en: >-
   Welcome to my home on the internet, which I want to share with you. On the
   main page of this website you will find my personal information, this blog and
