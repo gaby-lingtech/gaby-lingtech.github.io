@@ -4,6 +4,8 @@ title_en: Hi Neuroworker!
 date: 2026-12-10
 posicion: portada-principal
 orden: 1
+summary_es: Bienvenido a mi hogar en Internet que quiero compartir contigo. Este es un espacio personal y gratuito sobre tecnología, fintech, economía, criptoeconomía y accesibilidad, diseñado para todas las personas.
+summary_en: Welcome to my home on the internet, which I want to share with you. This is a personal and free space about technology, fintech, economics, cryptoeconomics and accessibility, designed for everyone.
 tags:
   - accesibilidad
   - tecnologia
