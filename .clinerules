@@ -1,0 +1,6 @@
+# Reglas del proyecto Jekyll
+- Este es un sitio estático construido con Jekyll y alojado en GitHub Pages.
+- Ejecuta comandos de Jekyll siempre usando `bundle exec jekyll` (ej. `bundle exec jekyll serve`).
+- No modifiques `_config.yml` sin explicar el cambio antes.
+- Mantén el HTML limpio, semántico y accesible.
+- No instales gemas nuevas sin confirmar compatibilidad con GitHub Pages.
