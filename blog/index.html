@@ -285,6 +285,20 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     font-size: 0.92rem;
   }
 
+  .post-card.is-list .card-summary {
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    font-size: 0.92rem;
+  }
+
+  .post-card.is-list .card-link {
+    margin-top: 0;
+  }
+
+  .post-card.is-list {
+    align-self: start;
+  }
+
   .card-link {
     margin-top: auto;
   }
@@ -701,7 +715,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
         : '<div class="cover-fallback"><span>' + (en ? 'Editorial article' : 'Artículo editorial') + '</span></div>') +
       '</div></div>';
 
-    return '<article class="post-card' + (isCompact ? ' is-compact' : '') + '">' +
+    return '<article class="post-card' + (isCompact ? ' is-compact' : '') + (mode === 'list' ? ' is-list' : '') + '>' +
       coverHtml +
       '<div class="card-body' + (isMain ? ' is-main' : '') + '">' +
         '<div class="post-meta">' +
@@ -935,3 +949,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   applyBlogPrefs(readPrefs());
 })();
 </script>
+
+
+
+
