@@ -285,17 +285,6 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     font-size: 0.92rem;
   }
 
-  /* Tarjeta destacada: Hola Neuroworker! - más resumen visible, menos espacio vacío */
-  .post-card.is-hola-neuroworker .card-summary {
-    -webkit-line-clamp: 6;
-    line-clamp: 6;
-    font-size: 0.92rem;
-  }
-
-  .post-card.is-hola-neuroworker .card-link {
-    margin-top: 0;
-  }
-
   .card-link {
     margin-top: auto;
   }
@@ -712,8 +701,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
         : '<div class="cover-fallback"><span>' + (en ? 'Editorial article' : 'Artículo editorial') + '</span></div>') +
       '</div></div>';
 
-    var isHolaNeuroworker = (slug === '2026-12-10-hola-neuroworker');
-    return '<article class="post-card' + (isCompact ? ' is-compact' : '') + (isHolaNeuroworker ? ' is-hola-neuroworker' : '') + '>' +
+    return '<article class="post-card' + (isCompact ? ' is-compact' : '') + '">' +
       coverHtml +
       '<div class="card-body' + (isMain ? ' is-main' : '') + '">' +
         '<div class="post-meta">' +
@@ -947,7 +935,3 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   applyBlogPrefs(readPrefs());
 })();
 </script>
-
-
-
-
