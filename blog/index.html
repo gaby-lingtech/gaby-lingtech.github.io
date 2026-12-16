@@ -693,6 +693,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var cover = resolveCover(post, en);
     var tags = getTags(post);
     var slug = post.slug || post.id;
+    var isHolaNeuroworker = (slug === '2026-12-10-hola-neuroworker');
 
     var coverHtml = '<div class="cover-wrap"><div class="cover-frame">' +
       (cover
@@ -709,7 +710,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
           tags.map(function (t) { return '<span class="cat-badge">' + escapeAttr(t) + '</span>'; }).join("") +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        (summary ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(summary) + '</p>' : '') +
+        (isHolaNeuroworker && mode === 'list' ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(textToParagraphsHtml(post.body_es)) + '</p>' : (summary ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(summary) + '</p>' : '')) +
         '<button type="button" class="btn ' + (isMain ? 'btn-blue ' : '') + 'card-link" data-read-slug="' + escapeAttr(slug) + '">' +
           (en ? "Read article →" : "Leer artículo →") +
         '</button>' +
