@@ -7,6 +7,20 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Jekyll y Ruby (archivos generados y caché local)
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+
+# Seguridad y variables de entorno (claves API)
+.env
+.env.*
+*.key
+*.pem
+
 # Archivos privados o personales (no coinciden con respaldos en respaldos/figma/)
 Gabriela_Castelli_CV_*.pdf
 Cover Letter*.pdf
