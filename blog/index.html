@@ -663,6 +663,10 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   function resolveSummary(post, en) {
+  if ((post.slug || post.id) === "2026-12-10-hola-neuroworker" && !en) {
+    var fullText = String(post.body_es || "").trim();
+    if (fullText) return fullText;
+  }
     var explicitSummary = en
       ? String(post.summary_en || post.summary_es || "").trim()
       : String(post.summary_es || "").trim();
