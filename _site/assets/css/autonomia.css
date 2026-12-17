@@ -1,0 +1,159 @@
+/* Portable component. The host theme may override the four public variables. */
+.autonomia {
+  --auto-paper: var(--bg-card, #fff);
+  --auto-ink: var(--text-main, #1d162c);
+  --auto-accent: var(--accent-primary, #552db1);
+  --auto-tint: color-mix(in srgb, var(--auto-accent) 9%, var(--auto-paper));
+  --auto-soft: color-mix(in srgb, var(--auto-accent) 17%, var(--auto-paper));
+  --auto-rule: color-mix(in srgb, var(--auto-ink) 17%, var(--auto-paper));
+  --auto-detail: color-mix(in srgb, var(--auto-ink) 76%, var(--auto-paper));
+  box-sizing: border-box;
+  background: var(--auto-paper);
+  color: var(--auto-ink);
+  border: 2px solid var(--auto-ink);
+  box-shadow: 6px 6px 0 var(--auto-ink);
+  font-family: var(--font-body, Lexend, "Atkinson Hyperlegible", system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: left;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.autonomia,
+.autonomia *,
+.autonomia *::before { box-sizing: border-box; }
+.autonomia > [lang="en"] { display: none; }
+.autonomia:lang(en) > [lang="es"] { display: none; }
+.autonomia:lang(en) > [lang="en"] { display: block; }
+.autonomia :is(h2, p, ul) { margin: 0; padding: 0; }
+
+.autonomia__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--auto-ink);
+  background: var(--auto-tint);
+}
+
+.autonomia__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  border: 1px solid var(--auto-accent);
+  background: var(--auto-paper);
+  color: var(--auto-accent);
+  padding: .3rem .65rem;
+  font-family: ui-monospace, monospace;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.5;
+}
+
+.autonomia__badge::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  flex: none;
+  background: currentColor;
+}
+
+.autonomia .autonomia__title {
+  margin-top: .85rem;
+  color: var(--auto-ink);
+  font-family: inherit;
+  font-size: clamp(1.6rem, 5cqi, 2.55rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.045em;
+}
+
+.autonomia__title span { color: var(--auto-accent); }
+.autonomia .autonomia__subtitle { margin-top: .65rem; color: var(--auto-detail); }
+.autonomia__art { display: none; }
+
+.autonomia .autonomia__list {
+  list-style: none;
+  padding-inline: 1.5rem;
+  counter-reset: autonomia-paso;
+}
+
+.autonomia .autonomia__paso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding-block: .7rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  counter-increment: autonomia-paso;
+}
+
+.autonomia .autonomia__paso + .autonomia__paso { border-top: 1px solid var(--auto-rule); }
+.autonomia__list strong { display: block; font-size: 1rem; font-weight: 700; }
+.autonomia__list p { color: var(--auto-detail); font-size: .9375rem; }
+.autonomia__number { display: none; }
+
+.autonomia iconify-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.65rem;
+  height: 2.65rem;
+  color: var(--auto-accent);
+  background: var(--auto-tint);
+  border: 1px solid color-mix(in srgb, currentColor 40%, var(--auto-paper));
+  font-size: 1.4rem;
+}
+
+.autonomia iconify-icon svg { display: block; width: 1em; height: 1em; }
+.autonomia iconify-icon[icon^="solar:book"] { color: light-dark(#23518d, #aad3ff); background: color-mix(in srgb, currentColor 10%, var(--auto-paper)); }
+.autonomia iconify-icon[icon^="solar:heart"] { color: light-dark(#97305a, #ffaecc); background: color-mix(in srgb, currentColor 10%, var(--auto-paper)); }
+.autonomia iconify-icon[icon^="solar:chat"] { color: light-dark(#236248, #96e2b7); background: color-mix(in srgb, currentColor 10%, var(--auto-paper)); }
+.autonomia iconify-icon[icon^="solar:lock"] { color: light-dark(#805018, #f8c986); background: color-mix(in srgb, currentColor 10%, var(--auto-paper)); }
+
+.autonomia__footer {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .8rem 1.5rem;
+  border-top: 2px solid var(--auto-ink);
+  background: var(--auto-tint);
+  font-weight: 600;
+}
+
+.autonomia__footer svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--auto-accent); }
+
+.autonomia__extract { display: none; margin-top: 1rem; padding: 1rem; border: 1px solid var(--auto-rule); background: var(--auto-tint); }
+.autonomia__extract[aria-expanded="true"] { display: block; }
+.autonomia__extract h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: var(--auto-ink); }
+.autonomia__extract p { margin: 0; color: var(--auto-detail); }
+.autonomia__paso[aria-expanded="true"] { background: var(--auto-tint); border-color: var(--auto-accent); }
+
+@container (min-width: 35rem) {
+  .autonomia__hero { padding: 1.7rem 2rem; }
+  .autonomia .autonomia__list { padding-inline: 2rem; }
+  .autonomia .autonomia__paso { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; }
+  .autonomia__number {
+    display: block;
+    color: var(--auto-detail);
+    font: 700 .75rem/1.5 ui-monospace, monospace;
+    letter-spacing: .08em;
+  }
+  .autonomia__number::before { content: counter(autonomia-paso, decimal-leading-zero); }
+  .autonomia__footer { padding-inline: 2rem; }
+}
+
+@container (min-width: 44rem) {
+  .autonomia__hero { grid-template-columns: minmax(0, 1fr) 26%; gap: 1.3rem; }
+  .autonomia__art { display: block; width: 100%; max-width: 14rem; justify-self: end; color: var(--auto-accent); }
+}

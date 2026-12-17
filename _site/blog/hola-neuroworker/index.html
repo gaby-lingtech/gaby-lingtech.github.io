@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="pH8p_JFqNtYmWzZS8kp0lzKkqz6DES4Uc1LzDZrYaoQ" />
+  <title>Hola Neuroworker</title>
+  <meta name="description" content="">
+  <link rel="canonical" href="https://gaby-lingtech.github.io/blog/hola-neuroworker/">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX9QX8QF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script>
+    (function () {
+      var key = 'neuroworkers-prefs-v1';
+      var fonts = ['lexend', 'atkinson', 'opensans', 'verdana', 'arial'];
+      try {
+        var raw = localStorage.getItem(key);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        var root = document.documentElement;
+        if (saved.lang === 'es' || saved.lang === 'en') root.lang = saved.lang;
+        root.setAttribute('data-dark', String(saved.dark === true));
+        root.setAttribute('data-easy', String(saved.easy === true));
+        root.setAttribute('data-highlight', String(saved.highlight === true));
+        if (typeof saved.font === 'string' && fonts.indexOf(saved.font) !== -1) {
+          root.setAttribute('data-font', saved.font);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/accessibility-bar.css">
+  
+  <link rel="stylesheet" href="/assets/css/autonomia.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skipLink">Saltar al contenido</a>
+
+  <div class="page" id="top">
+    <div class="topbar" role="region" id="prefsRegion" aria-label="Preferencias de lectura">
+  <span class="topbar-label" id="prefLabel" data-i18n-global="prefLabel">Personaliza tu lectura</span>
+  <div class="prefs-group">
+    <button type="button" class="btn btn-blue" id="langBtn" aria-label="Cambiar a inglés">ES / EN</button>
+    <button type="button" class="btn" id="easyReadBtn" aria-pressed="false" data-i18n-global="easyRead">Lectura fácil</button>
+    <button type="button" class="btn" id="highlightBtn" aria-pressed="false" data-i18n-global="highlight">Resaltar ideas</button>
+    <button type="button" class="btn" id="darkBtn" aria-pressed="false" data-i18n-global="darkMode">Modo oscuro</button>
+    <select class="font-select" id="fontSelect" aria-label="Cambiar tipo de letra">
+      <option value="lexend">Letra: Lexend</option>
+      <option value="atkinson">Letra: Atkinson</option>
+      <option value="opensans">Letra: Open Sans</option>
+      <option value="verdana">Letra: Verdana</option>
+      <option value="arial">Letra: Arial</option>
+    </select>
+  </div>
+</div>
+
+    
+    
+
+  </div>
+
+  <script src="/assets/js/reading-prefs.js"></script>
+  <script src="/assets/js/autonomia.js"></script>
+  
+</body>
+</html>
