@@ -705,7 +705,9 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var isMain = mode === "main";
     var isCompact = mode === "compact";
     var title = en ? (post.title_en || post.title_es) : post.title_es;
-    var summary = resolveSummary(post, en);
+    var summary = isHolaNeuroworker && !en
+  ? String(post.body_es || "").trim()
+  : resolveSummary(post, en);
     var cover = resolveCover(post, en);
     var tags = getTags(post);
     var slug = post.slug || post.id;
