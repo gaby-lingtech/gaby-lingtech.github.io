@@ -285,12 +285,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     font-size: 0.92rem;
   }
 
-  .card-summary.is-hola {
-    -webkit-line-clamp: none;
-    line-clamp: none;
-    overflow: visible;
-    display: block;
-  }
+  .card-summary.is-hola,
+.post-card.is-compact .card-summary.is-hola {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
 
   .post-card:has(.card-summary.is-hola) {
     overflow: visible;
