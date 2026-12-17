@@ -285,6 +285,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     font-size: 0.92rem;
   }
 
+  .card-summary.is-hola {
+    -webkit-line-clamp: none;
+    line-clamp: none;
+    overflow: visible;
+    display: block;
+  }
+
   .card-link {
     margin-top: auto;
   }
@@ -710,7 +717,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
           tags.map(function (t) { return '<span class="cat-badge">' + escapeAttr(t) + '</span>'; }).join("") +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        (isHolaNeuroworker && mode === 'list' ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(textToParagraphsHtml(post.body_es)) + '</p>' : (summary ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(summary) + '</p>' : '')) +
+        (isHolaNeuroworker && mode === 'list' ? '<p class="card-summary is-hola' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(textToParagraphsHtml(post.body_es)) + '</p>' : (summary ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(summary) + '</p>' : '')) +
         '<button type="button" class="btn ' + (isMain ? 'btn-blue ' : '') + 'card-link" data-read-slug="' + escapeAttr(slug) + '">' +
           (en ? "Read article →" : "Leer artículo →") +
         '</button>' +
