@@ -19,6 +19,11 @@ summary_es: >-
   seguridad para evitar que compartas tus claves y en caso de no poder resolver
   la tarea, remite a ayuda humana de confianza. Todo esto es gratis y siempre lo
   será.
+summary_en: >-
+  Out of this need comes the Autonomía skill, designed to offer an alternative
+  that adapts to different levels of support, with safety protocols to prevent
+  sharing passwords and trusted human help when a task cannot be completed.
+  It is free and always will be.
 alt_es: >-
   Captura de pantalla de la interfaz de Autonomía sobre fondo claro con bordes
   oscuros, barra superior con selector ES/EN, fuente Lexend y modo claro, y una

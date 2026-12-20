@@ -75,6 +75,12 @@ content:
       - name: alt_en
         label: Alt text (EN)
         type: string
+      - name: summary_es
+        label: Resumen para la tarjeta (ES)
+        type: text
+      - name: summary_en
+        label: Card summary (EN)
+        type: text
       - name: video_es
         label: Video en español (URL de Cloudinary)
         type: string

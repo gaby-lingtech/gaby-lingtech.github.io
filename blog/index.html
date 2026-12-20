@@ -758,6 +758,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     return String(post.image || "").trim();
   }
 
+  function resolveCardCover(post, en, dark) {
+    var thumbnail = String(post.image || "").trim();
+    if (thumbnail) return thumbnail;
+    return resolveCover(post, en, dark);
+  }
+
   function resolveCoverAlt(post, title, en) {
     var alt = en ? (post.alt_en || post.alt_es) : (post.alt_es || post.alt_en);
     return String(alt || title || "").trim();
@@ -836,7 +842,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var summary = isHolaNeuroworker && !en
       ? String(post.body_es || "").trim()
       : resolveSummary(post, en);
-    var cover = resolveCover(post, en, currentDark);
+    var cover = resolveCardCover(post, en, currentDark);
     var coverAlt = resolveCoverAlt(post, title, en);
     var tags = getTags(post);
 
