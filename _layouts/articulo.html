@@ -1,0 +1,105 @@
+---
+layout: default
+---
+<article class="full-article" id="articulo-bilingue">
+  <div class="article-toolbar">
+    <a
+      href="{{ '/blog/' | relative_url }}"
+      class="btn"
+      data-es="← Volver al blog"
+      data-en="← Back to blog"
+    >← Volver al blog</a>
+  </div>
+
+  {% if page.date %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% for tag in page.tags %}
+        <span class="cat-badge">{{ tag }}</span>
+      {% endfor %}
+    </p>
+  {% endif %}
+
+  <h1
+    id="articleTitle"
+    data-es="{{ page.title_es | default: page.title | escape }}"
+    data-en="{{ page.title_en | default: page.title_es | default: page.title | escape }}"
+  >{{ page.title_es | default: page.title }}</h1>
+
+  {% if page.image %}
+    {% include article-cover.html %}
+  {% endif %}
+
+  {% if page.video_es or page.video_en %}
+    <video
+      id="articleVideo"
+      class="article-video"
+      controls
+      preload="metadata"
+      data-src-es="{{ page.video_es | default: page.video_en | escape }}"
+      data-src-en="{{ page.video_en | default: page.video_es | escape }}"
+      src="{{ page.video_es | default: page.video_en | escape }}"
+    ></video>
+  {% endif %}
+
+  {% if page.takeaway_es or page.takeaway_en %}
+    <aside class="takeaway-box">
+      <strong id="takeawayLabel" data-es="Idea clave" data-en="Key takeaway">Idea clave</strong>
+      <p
+        id="takeawayText"
+        data-es="{{ page.takeaway_es | default: page.takeaway_en | escape }}"
+        data-en="{{ page.takeaway_en | default: page.takeaway_es | escape }}"
+      >{{ page.takeaway_es | default: page.takeaway_en }}</p>
+    </aside>
+  {% endif %}
+
+  <div class="article-body" data-lang-view="es">
+    {{ page.body_es | markdownify }}
+  </div>
+
+  <div class="article-body" data-lang-view="en" hidden>
+    {{ page.body_en | default: page.body_es | markdownify }}
+  </div>
+</article>
+
+<script>
+(function () {
+  function syncArticlePrefs() {
+    var root = document.documentElement;
+    var lang = root.getAttribute("lang") === "en" ? "en" : "es";
+    var isEn = lang === "en";
+
+    var backLink = document.querySelector("#articulo-bilingue .article-toolbar a.btn");
+    var titleEl = document.getElementById("articleTitle");
+    var takeawayLabel = document.getElementById("takeawayLabel");
+    var takeawayText = document.getElementById("takeawayText");
+    var videoEl = document.getElementById("articleVideo");
+    var esBody = document.querySelector('[data-lang-view="es"]');
+    var enBody = document.querySelector('[data-lang-view="en"]');
+
+    if (backLink) {
+      backLink.textContent = backLink.getAttribute("data-" + lang) || backLink.textContent;
+    }
+    if (titleEl) {
+      titleEl.textContent = titleEl.getAttribute("data-" + lang) || titleEl.textContent;
+    }
+    if (takeawayLabel) {
+      takeawayLabel.textContent = isEn ? "Key takeaway" : "Idea clave";
+    }
+    if (takeawayText) {
+      takeawayText.textContent = takeawayText.getAttribute("data-" + lang) || takeawayText.textContent;
+    }
+    if (videoEl) {
+      var nextSrc = videoEl.getAttribute("data-src-" + lang);
+      if (nextSrc && videoEl.getAttribute("src") !== nextSrc) {
+        videoEl.setAttribute("src", nextSrc);
+      }
+    }
+    if (esBody) esBody.hidden = isEn;
+    if (enBody) enBody.hidden = !isEn;
+  }
+
+  syncArticlePrefs();
+  window.addEventListener("nw:prefschange", syncArticlePrefs);
+})();
+</script>
