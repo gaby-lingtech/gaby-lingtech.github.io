@@ -27,8 +27,11 @@ Sitio web personal y espacio de recursos abiertos enfocado en comunicación clar
 Los materiales abiertos de **Neuroworkers** se comparten bajo licencia **CC BY-NC-SA 4.0**: puedes compartirlos sin fines de lucro citando siempre la fuente y respetando la autoría.
 
 ## 🛠️ Tareas de desarrollo
-Con las dependencias del proyecto (`bundle install`) y Rake disponibles, ejecuta:
+El proyecto fija Ruby **3.3.4** en `.ruby-version`, igual que la versión publicada por GitHub Pages. Los gestores compatibles (por ejemplo, rbenv) activan esa versión al entrar al repositorio; Rake también comprueba la versión y se detiene si no coincide. GitHub Actions toma la misma versión del archivo.
 
+Con Ruby 3.3.4, las dependencias del proyecto (`bundle install`) y Rake disponibles, ejecuta:
+
+- `rake ruby:version` para comprobar la versión activa.
 - `rake build` para generar el sitio con Jekyll.
 - `rake serve` para verlo localmente.
 - `rake check:articles` para validar títulos, fechas y textos alternativos de los artículos.

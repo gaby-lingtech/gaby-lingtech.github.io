@@ -1,9 +1,19 @@
+RUBY_VERSION_FILE = File.join(__dir__, ".ruby-version")
+EXPECTED_RUBY_VERSION = File.read(RUBY_VERSION_FILE).strip
+unless RUBY_VERSION == EXPECTED_RUBY_VERSION
+  abort "Este sitio requiere Ruby #{EXPECTED_RUBY_VERSION}; está activo Ruby #{RUBY_VERSION}. Activa la versión indicada en .ruby-version."
+end
+
 require "cgi"
 require "date"
 require "pathname"
 require "rake"
+require "rbconfig"
 require "uri"
 require "yaml"
+
+RUBY_BIN = File.dirname(RbConfig.ruby)
+ENV["PATH"] = ([RUBY_BIN] + ENV.fetch("PATH", "").split(File::PATH_SEPARATOR)).uniq.join(File::PATH_SEPARATOR)
 
 module SiteTasks
   ROOT = File.expand_path(__dir__)
@@ -153,6 +163,13 @@ end
 desc "Inicia el servidor local de Jekyll"
 task :serve do
   sh "bundle", "exec", "jekyll", "serve"
+end
+
+namespace :ruby do
+  desc "Muestra la versión de Ruby fijada para el sitio"
+  task :version do
+    puts "Ruby #{RUBY_VERSION} (versión del sitio: #{EXPECTED_RUBY_VERSION})"
+  end
 end
 
 namespace :check do
