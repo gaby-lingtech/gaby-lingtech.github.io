@@ -760,12 +760,9 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   function resolveCardCover(post, en, dark) {
-    var variant = resolveVariantCover(post, en, Boolean(dark));
-    if (variant) return variant;
-
     var thumbnail = String(post.image || "").trim();
     if (thumbnail) return thumbnail;
-    return resolveCover(post, en, dark);
+    return resolveVariantCover(post, en, Boolean(dark));
   }
 
   function resolveCoverAlt(post, title, en) {
