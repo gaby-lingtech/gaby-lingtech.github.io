@@ -55,7 +55,19 @@ content:
             - { value: criptoeconomia, label: Criptoeconomía }
             - { value: accesibilidad, label: Accesibilidad }
       - name: image
-        label: Imagen de portada
+        label: Imagen de portada (respaldo)
+        type: image
+      - name: cover_light_es
+        label: Portada claro (ES)
+        type: image
+      - name: cover_light_en
+        label: Cover light (EN)
+        type: image
+      - name: cover_dark_es
+        label: Portada oscuro (ES)
+        type: image
+      - name: cover_dark_en
+        label: Cover dark (EN)
         type: image
       - name: alt_es
         label: Texto alternativo (ES)
