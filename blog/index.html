@@ -730,7 +730,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     if (!url) return "";
     if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url)) {
       return url
-        .replace("/video/upload/", "/video/upload/so_2,f_jpg/")
+        .replace("/video/upload/", "/video/upload/so_2,f_jpg,q_auto/")
         .replace(/\.(mov|mp4|webm|m4v)(\?.*)?$/i, ".jpg");
     }
     return "";
