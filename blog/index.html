@@ -583,6 +583,120 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 (function () {
+  var jekyllPosts = [];
+  try {
+    jekyllPosts = JSON.parse(document.getElementById("jekyllPostsJson").textContent || "[]");
+  } catch (e) {
+    jekyllPosts = [];
+  }
+  var posts = Array.isArray(jekyllPosts) ? jekyllPosts.slice() : [];
+  var activeSlug = "";
+  var currentTag = "all";
+
+  function readPrefs() {
+    var root = document.documentElement;
+    var prefs = (window.NWPrefs && typeof window.NWPrefs.get === "function") ? (window.NWPrefs.get() || {}) : {};
+    var lang = String(root.getAttribute("lang") || prefs.lang || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+    var dark = Boolean(prefs.dark || root.getAttribute("data-dark") === "true" || root.getAttribute("data-theme") === "dark");
+    return { lang: lang, dark: dark };
+  }
+
+  function resolveCover(post, en, dark) {
+    var mode = dark ? "dark" : "light";
+    var otherMode = dark ? "light" : "dark";
+    var l = en ? "en" : "es";
+    var otherL = en ? "es" : "en";
+    var candidates = [
+      post["cover_" + mode + "_" + l],
+      post["cover_" + mode + "_" + otherL],
+      post["cover_" + otherMode + "_" + l],
+      post["cover_" + otherMode + "_" + otherL],
+      post.image
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      var v = String(candidates[i] || "").trim();
+      if (v && v !== "null") return v;
+    }
+    return "";
+  }
+
+  function escapeAttr(str) {
+    return String(str || "").replace(/"/g, "&quot;");
+  }
+
+  function renderFullPost() {
+    var prefs = readPrefs();
+    var en = prefs.lang === "en";
+    var box = document.getElementById("fullArticleContainer");
+    if (!box) return;
+    if (!activeSlug) { box.innerHTML = ""; return; }
+    var post = posts.find(function (p) { return p.slug === activeSlug || p.id === activeSlug; });
+    if (!post) { box.innerHTML = ""; return; }
+
+    var title = en ? (post.title_en || post.title_es) : post.title_es;
+    var coverUrl = resolveCover(post, en, prefs.dark);
+    var rawBody = en ? (post.body_en || post.body_es) : (post.body_es || post.body_en);
+    var bodyHtml = (window.marked && rawBody) ? window.marked.parse(String(rawBody), { gfm: true, breaks: true }) : String(post.content_html || "");
+    bodyHtml = bodyHtml.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-wrap"><table>$1</table></div>');
+
+    var html = '<article class="full-article">' +
+      '<button type="button" class="btn" id="closePostBtn">' + (en ? "← Close article" : "← Cerrar lectura") + '</button>' +
+      '<h2>' + title + '</h2>';
+    if (coverUrl && !post.hasAutonomia) {
+      html += '<figure class="article-cover"><img src="' + escapeAttr(coverUrl) + '" alt="' + escapeAttr(title) + '"></figure>';
+    }
+    html += '<div class="article-body">' + bodyHtml + '</div></article>';
+    box.innerHTML = html;
+
+    if (post.hasAutonomia) {
+      var tpl = document.getElementById("autonomiaTemplate");
+      var bodyEl = box.querySelector(".article-body");
+      if (tpl && bodyEl) {
+        var clone = tpl.cloneNode(true);
+        clone.id = "";
+        clone.style.display = "";
+        bodyEl.insertBefore(clone, bodyEl.firstChild);
+      }
+    }
+    var closeBtn = document.getElementById("closePostBtn");
+    if (closeBtn) closeBtn.addEventListener("click", function () { activeSlug = ""; renderFullPost(); });
+  }
+
+  function renderLists() {
+    var prefs = readPrefs();
+    var en = prefs.lang === "en";
+    var archive = document.getElementById("archiveList");
+    var featured = document.getElementById("featuredContainer");
+    var cards = posts.map(function (post) {
+      var slug = post.slug || post.id;
+      var title = en ? (post.title_en || post.title_es) : post.title_es;
+      var cover = resolveCover(post, en, prefs.dark);
+      return '<article class="post-card">' +
+        (cover ? '<div class="cover-wrap"><div class="cover-frame"><img src="' + escapeAttr(cover) + '" alt="' + escapeAttr(title) + '"></div></div>' : '') +
+        '<div class="card-body"><h3 class="card-title">' + title + '</h3>' +
+        '<button type="button" class="btn card-link" data-read-slug="' + escapeAttr(slug) + '">' + (en ? "Read article →" : "Leer artículo →") + '</button></div></article>';
+    }).join("");
+    if (archive) archive.innerHTML = cards;
+    if (featured) featured.innerHTML = '<div class="featured-grid">' + cards + '</div>';
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-read-slug]");
+    if (!btn) return;
+    activeSlug = btn.getAttribute("data-read-slug");
+    renderFullPost();
+    var sec = document.getElementById("lectura-articulos");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+  });
+
+  window.addEventListener("nw:prefschange", function () { renderLists(); renderFullPost(); });
+  renderLists();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+(function () {
   var editorialSeeds = [
     {
       id: "accesibilidad-digital-y-tecnologia-clara",
