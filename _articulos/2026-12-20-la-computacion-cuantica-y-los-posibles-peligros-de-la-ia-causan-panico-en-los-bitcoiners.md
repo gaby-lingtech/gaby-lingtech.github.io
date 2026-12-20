@@ -76,14 +76,14 @@ body_es: >-
   Estos son los pasos para que Bitcoin logre protegerse:
 
 
-  \* Publicar el primer borrador técnico completo previsto para finales de enero
+  1) Publicar el primer borrador técnico completo previsto para finales de enero
   del 2027.
 
 
-  \* Auditoría y debate comunitario.
+  2) Auditoría y debate comunitario.
 
 
-  \* Consenso e implementación.
+  3) Consenso e implementación.
 
 
   A muchas personas les preocupa que los humanos lleguemos tarde a blindar la
@@ -136,21 +136,21 @@ body_es: >-
 
   ## Glosario
 
-   *🪙* \*Bitcoin:\*\* Es dinero digital que funciona por internet. No lo controla ningún banco ni ningún gobierno.
+   *🪙**Bitcoin:** Es dinero digital que funciona por internet. No lo controla ningún banco ni ningún gobierno.
 
-   *🔷* \*Ethereum:\*\* Es una red de internet y una moneda digital. Permite usar dinero y también crear aplicaciones sin intermediarios.
+   *🔷**Ethereum:** Es una red de internet y una moneda digital. Permite usar dinero y también crear aplicaciones sin intermediarios.
 
-   *💻* \*Computación cuántica:\*\* Son computadoras muy avanzadas y rápidas. Pueden resolver problemas matemáticos difíciles mucho más rápido que una computadora normal.
+   *💻**Computación cuántica:** Son computadoras muy avanzadas y rápidas. Pueden resolver problemas matemáticos difíciles mucho más rápido que una computadora normal.
 
-   *⛓️* \*Blockchain:\*\* Es un libro de registros digital y público. Guarda las operaciones de forma segura para que nadie pueda borrarlas ni cambiarlas.
+   *⛓️**Blockchain:** Es un libro de registros digital y público. Guarda las operaciones de forma segura para que nadie pueda borrarlas ni cambiarlas.
 
-   *🏦* \*Exchange:\*\* Es una plataforma o casa de cambio en internet. Sirve para comprar, vender y guardar monedas digitales de forma segura.
+   *🏦**Exchange:** Es una plataforma o casa de cambio en internet. Sirve para comprar, vender y guardar monedas digitales de forma segura.
 
-   *🔄* \*Soft forks:\*\* Es una actualización de las reglas de una red digital. Permite mejorar el sistema sin romper la compatibilidad con la versión anterior.
+   *🔄**Soft forks:** Es una actualización de las reglas de una red digital. Permite mejorar el sistema sin romper la compatibilidad con la versión anterior.
 
-   *🧪* \*Firmas en testnet:\*\* Son pruebas de seguridad hechas en una red de práctica. Sirven para comprobar que una mejora funciona antes de usar dinero real.
+   *🧪**Firmas en testnet:** Son pruebas de seguridad hechas en una red de práctica. Sirven para comprobar que una mejora funciona antes de usar dinero real.
 
-   *🔐* \*Criptografía:\*\* Es una técnica que protege la información usando códigos matemáticos. Solo las personas autorizadas pueden leer o mover esa información.
+   *🔐**Criptografía:** Es una técnica que protege la información usando códigos matemáticos. Solo las personas autorizadas pueden leer o mover esa información.
 body_en: >-
   Over the past few weeks, many Bitcoin owners have sold their assets due to
   social media trends about possible cryptography breaches.
@@ -198,13 +198,13 @@ body_en: >-
   These are the steps for Bitcoin to protect itself:
 
 
-  \* Publish the first full technical draft, expected by late January 2027.
+  1) Publish the first full technical draft, expected by late January 2027.
 
 
-  \* Community audit and debate.
+  2) Community audit and debate.
 
 
-  \* Consensus and implementation.
+  3) Consensus and implementation.
 
 
   Many people worry that humans will be too late to shield existing blockchain
@@ -256,19 +256,19 @@ body_en: >-
 
   ## Glossary
 
-   *🪙* \*Bitcoin:\*\* Digital money that works over the internet. No bank or government controls it.
+   *🪙**Bitcoin:** Digital money that works over the internet. No bank or government controls it.
 
-   *🔷* \*Ethereum:\*\* An internet network and digital currency. It lets you use money and also build apps without middlemen.
+   *🔷**Ethereum:** An internet network and digital currency. It lets you use money and also build apps without middlemen.
 
-   *💻* \*Quantum computing:\*\* Very advanced, fast computers. They can solve hard math problems much faster than a regular computer.
+   *💻**Quantum computing:** Very advanced, fast computers. They can solve hard math problems much faster than a regular computer.
 
-   *⛓️* \*Blockchain:\*\* A public, digital record book. It saves transactions securely so no one can erase or change them.
+   *⛓️**Blockchain:** A public, digital record book. It saves transactions securely so no one can erase or change them.
 
-   *🏦* \*Exchange:\*\* An online platform or currency exchange. It lets you buy, sell, and store digital coins safely.
+   *🏦**Exchange:** An online platform or currency exchange. It lets you buy, sell, and store digital coins safely.
 
-   *🔄* \*Soft forks:\*\* An update to the rules of a digital network. It improves the system without breaking compatibility with the earlier version.
+   *🔄**Soft forks:** An update to the rules of a digital network. It improves the system without breaking compatibility with the earlier version.
 
-   *🧪* \*Testnet signatures:\*\* Security tests run on a practice network. They verify that an upgrade works before using real money.
+   *🧪**Testnet signatures:** Security tests run on a practice network. They verify that an upgrade works before using real money.
 
-   *🔐* \*Cryptography:\*\* A technique that protects information using math codes. Only authorized people can read or move that information.
+   *🔐**Cryptography:** A technique that protects information using math codes. Only authorized people can read or move that information.
 ---
