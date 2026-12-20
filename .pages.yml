@@ -77,7 +77,7 @@ content:
         type: string
       - name: body_es
         label: Contenido (ES)
-        type: rich-text
+        type: code
       - name: body_en
         label: Content (EN)
-        type: rich-text
+        type: code
