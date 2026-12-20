@@ -184,9 +184,19 @@ html[data-dark="true"][data-highlight="true"] mark {
     animation: none !important;
   }
 }
-```[cite: 4, 7]
+.article-cover {
+  margin: 0 0 1.5rem;
+}
 
-<ElicitationsGroup message="¿Cómo seguimos con este archivo?">
-  <Elicitation label="Pasar a reading-prefs.js" query="Ya quedó listo accessibility-bar.css, revisemos ahora assets/js/reading-prefs.js."/>
-  <Elicitation label="Dejar sin cambios" query="Dejemos accessibility-bar.css sin cambios y pasemos al siguiente archivo."/>
-</ElicitationsGroup>
+.article-cover .cover-img {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+html[lang="es"][data-dark="false"] .article-cover .cover-light-es,
+html[lang="en"][data-dark="false"] .article-cover .cover-light-en,
+html[lang="es"][data-dark="true"] .article-cover .cover-dark-es,
+html[lang="en"][data-dark="true"] .article-cover .cover-dark-en {
+  display: block;
+}
