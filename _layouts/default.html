@@ -52,6 +52,9 @@
   <div class="page" id="top">
     {% include reading-bar.html %}
     {% if page.autonomia %}{% include autonomia.html %}{% endif %}
+    {% if page.show_cover or page.image %}
+      {% include article-cover.html %}
+    {% endif %}
     {{ content }}
   </div>
 
