@@ -963,7 +963,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       '<p class="post-meta" style="margin-top:12px;"><span>' + escapeAttr(post.date) + '</span></p>' +
       '<h2>' + title + '</h2>';
 
-    if (coverUrl) {
+    if (coverUrl && !post.hasAutonomia) {
       html += '<figure class="article-cover">' +
         '<img src="' + escapeAttr(coverUrl) + '" alt="' + escapeAttr(coverAlt) + '" loading="eager" decoding="async">' +
         '</figure>';
@@ -1066,6 +1066,33 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   document.addEventListener("click", function (e) {
+    var link = e.target.closest("[data-download-file]");
+    if (!link || typeof window.fetch !== "function" || !window.URL || typeof window.URL.createObjectURL !== "function") return;
+
+    e.preventDefault();
+    var downloadUrl = link.href;
+    var filename = link.getAttribute("download") || "Autonomia.md";
+    window.fetch(downloadUrl)
+      .then(function (response) {
+        if (!response.ok) throw new Error("No se pudo descargar el archivo Autonomía.");
+        return response.blob();
+      })
+      .then(function (blob) {
+        var objectUrl = window.URL.createObjectURL(blob);
+        var downloadLink = document.createElement("a");
+        downloadLink.href = objectUrl;
+        downloadLink.download = filename;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        window.setTimeout(function () { window.URL.revokeObjectURL(objectUrl); }, 1000);
+      })
+      .catch(function () {
+        window.location.href = downloadUrl;
+      });
+  });
+
+  document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-read-slug]");
     if (!btn) return;
     activeSlug = btn.getAttribute("data-read-slug");
@@ -1101,6 +1128,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       attributes: true,
       attributeFilter: ["lang", "data-dark", "data-theme", "data-easy", "data-highlight", "class"]
     });
+    if (document.body) {
+      observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["data-dark", "data-theme", "class"]
+      });
+    }
   }
 
   applyBlogPrefs(readPrefs());

@@ -8,6 +8,10 @@ tags:
   - accesibilidad
   - tecnologia
 image: /blog/imagenes/miniatura_para_exportar_art_2.png
+cover_light_es: /blog/imagenes/Banner_modo_claro.png
+cover_light_en: /blog/imagenes/Banner_modo_claro_ingles.png
+cover_dark_es: /blog/imagenes/Banner_modo_oscuro.png
+cover_dark_en: /blog/imagenes/Banner_modo_oscuro_ingles.png
 autonomia: true
 summary_es: >-
   De esta necesidad nace la habilidad Autonomía, diseñada para ofrecer una
@@ -40,7 +44,7 @@ body_es: >
   <p>Todo esto es gratis y siempre lo será, fue diseñada para ser interoperable en distintos agentes como Gemini, Claude y OpenAI. Si quedaste con ganas de más eres libre de hacer mejoras y compartirlas con la comunidad.</p>
 
   <section aria-label="Recursos y contacto del artículo" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
-    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/SKILL.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/Espa%C3%B1ol/SKILL.md" download="Autonomia_ES.md" data-download-file target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
         <path d="M12 3v12"></path>
         <path d="m7 10 5 5 5-5"></path>
@@ -100,7 +104,7 @@ body_en: >
   <p>All of this is free and always will be, and it was designed to be interoperable across different agents such as Gemini, Claude, and OpenAI. If you are left wanting more, you are free to make improvements and share them with the community.</p>
 
   <section aria-label="Article resources and contact" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem;">
-    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/SKILL.md" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
+    <a class="btn active" href="https://raw.githubusercontent.com/gaby-lingtech/Neuroworkers/main/Disabilities/Autonomia/English/SKILL.md" download="Autonomia_EN.md" data-download-file target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
         <path d="M12 3v12"></path>
         <path d="m7 10 5 5 5-5"></path>
