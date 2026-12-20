@@ -25,3 +25,12 @@ Sitio web personal y espacio de recursos abiertos enfocado en comunicación clar
 
 ## 📜 Licencia y uso
 Los materiales abiertos de **Neuroworkers** se comparten bajo licencia **CC BY-NC-SA 4.0**: puedes compartirlos sin fines de lucro citando siempre la fuente y respetando la autoría.
+
+## 🛠️ Tareas de desarrollo
+Con las dependencias del proyecto (`bundle install`) y Rake disponibles, ejecuta:
+
+- `rake build` para generar el sitio con Jekyll.
+- `rake serve` para verlo localmente.
+- `rake check:articles` para validar títulos, fechas y textos alternativos de los artículos.
+- `rake check:links` para generar el sitio y revisar sus enlaces y recursos internos.
+- `rake check` para ejecutar todas las comprobaciones.
