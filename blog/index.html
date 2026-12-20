@@ -286,12 +286,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   .card-summary.is-hola,
-.post-card.is-compact .card-summary.is-hola {
-  display: block;
-  -webkit-line-clamp: unset;
-  line-clamp: unset;
-  overflow: visible;
-}
+  .post-card.is-compact .card-summary.is-hola {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
 
   .post-card:has(.card-summary.is-hola) {
     overflow: visible;
@@ -340,6 +340,38 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .article-body p + p {
     margin-top: 14px;
+  }
+
+  .article-body h2,
+  .article-body h3 {
+    margin: 22px 0 10px;
+    color: var(--primary);
+  }
+
+  .article-body ul,
+  .article-body ol {
+    margin: 10px 0 14px 22px;
+  }
+
+  .article-body li + li {
+    margin-top: 6px;
+  }
+
+  .article-body table {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: var(--surface);
+  }
+
+  .article-body th,
+  .article-body td {
+    border: 1px solid var(--rule);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
   }
 
   /* Apoyo explícito a Lectura Fácil y Resaltar Ideas dentro del blog */
@@ -512,6 +544,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 ]
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 (function () {
   var editorialSeeds = [
@@ -663,10 +696,10 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   function resolveSummary(post, en) {
-  if ((post.slug || post.id) === "2026-12-10-hola-neuroworker" && !en) {
-    var fullText = String(post.body_es || "").trim();
-    if (fullText) return fullText;
-  }
+    if ((post.slug || post.id) === "2026-12-10-hola-neuroworker" && !en) {
+      var fullText = String(post.body_es || "").trim();
+      if (fullText) return fullText;
+    }
     var explicitSummary = en
       ? String(post.summary_en || post.summary_es || "").trim()
       : String(post.summary_es || "").trim();
@@ -686,6 +719,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   function textToParagraphsHtml(rawText) {
     var clean = String(rawText || "").trim();
     if (!clean || clean === "null") return "";
+    if (window.marked && typeof window.marked.parse === "function") {
+      var html = window.marked.parse(clean, { gfm: true, breaks: true });
+      if (!currentHighlight) return html;
+      return html.replace(/<p>([\s\S]*?)<\/p>/g, function (_, inner) {
+        return "<p>" + formatKeyIdea(inner) + "</p>";
+      });
+    }
     if (/<p[\s>]/i.test(clean)) return clean;
     return clean
       .split(/\r?\n\s*\r?\n/)
@@ -705,13 +745,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var isMain = mode === "main";
     var isCompact = mode === "compact";
     var title = en ? (post.title_en || post.title_es) : post.title_es;
+    var slug = post.slug || post.id;
+    var isHolaNeuroworker = (slug === "2026-12-10-hola-neuroworker");
     var summary = isHolaNeuroworker && !en
-  ? String(post.body_es || "").trim()
-  : resolveSummary(post, en);
+      ? String(post.body_es || "").trim()
+      : resolveSummary(post, en);
     var cover = resolveCover(post, en);
     var tags = getTags(post);
-    var slug = post.slug || post.id;
-    var isHolaNeuroworker = (slug === '2026-12-10-hola-neuroworker');
 
     var coverHtml = '<div class="cover-wrap"><div class="cover-frame">' +
       (cover
@@ -728,7 +768,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
           tags.map(function (t) { return '<span class="cat-badge">' + escapeAttr(t) + '</span>'; }).join("") +
         '</div>' +
         '<h3 class="card-title' + (isMain ? ' is-main' : '') + '">' + title + '</h3>' +
-        (isHolaNeuroworker && mode === true ? '<p class="card-summary is-hola' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(textToParagraphsHtml(post.body_es)) + '</p>' : (summary ? '<p class="card-summary' + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(summary) + '</p>' : '')) +
+        (summary ? '<p class="card-summary' + (isHolaNeuroworker && !en ? ' is-hola' : '') + (isMain ? ' is-main' : '') + '">' + formatKeyIdea(summary) + '</p>' : '') +
         '<button type="button" class="btn ' + (isMain ? 'btn-blue ' : '') + 'card-link" data-read-slug="' + escapeAttr(slug) + '">' +
           (en ? "Read article →" : "Leer artículo →") +
         '</button>' +
