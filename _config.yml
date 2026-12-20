@@ -1,7 +1,12 @@
 title: "Gabriela Castelli · Neuroworkers"
+description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilidad digital, guías gratuitas en lectura fácil y servicios digitales."
+author: "Gabriela Castelli"
 url: "https://gaby-lingtech.github.io"
 baseurl: ""
 lang: es
+
+exclude:
+  - GEMINI.md
 
 collections:
   articulos:

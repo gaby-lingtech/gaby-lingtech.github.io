@@ -4,6 +4,9 @@ title_es: >-
   bitcoiners
 title_en: Quantum computing and possible AI dangers cause panic among bitcoiners
 date: 2026-12-20
+summary_es: >-
+  Análisis de los temores sobre la computación cuántica y la inteligencia
+  artificial, sus posibles riesgos para Bitcoin y la respuesta de la comunidad.
 posicion: portada-lateral
 orden: 3
 tags:
