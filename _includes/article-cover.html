@@ -1,32 +1,35 @@
-{% assign fallback_cover = page.image | default: '/assets/img/covers/portada-clara-es.png' %}
+{% assign fallback_cover = page.image | default: '/blog/imagenes/infografia_modo_claro_español.jpeg' %}
 {% assign cover_light_es = page.cover_light_es | default: fallback_cover %}
 {% assign cover_light_en = page.cover_light_en | default: cover_light_es %}
 {% assign cover_dark_es  = page.cover_dark_es  | default: fallback_cover %}
 {% assign cover_dark_en  = page.cover_dark_en  | default: cover_dark_es %}
 
+{% assign alt_es = page.alt_es | default: page.title_es | default: page.title | escape %}
+{% assign alt_en = page.alt_en | default: page.title_en | default: alt_es | escape %}
+
 <figure class="article-cover">
   <img
     class="cover-img cover-light-es"
     src="{{ cover_light_es | relative_url }}"
-    alt="{{ page.alt_es | default: page.title | escape }}"
+    alt="{{ alt_es }}"
     loading="eager"
     decoding="async">
   <img
     class="cover-img cover-light-en"
     src="{{ cover_light_en | relative_url }}"
-    alt="{{ page.alt_en | default: page.title | escape }}"
+    alt="{{ alt_en }}"
     loading="lazy"
     decoding="async">
   <img
     class="cover-img cover-dark-es"
     src="{{ cover_dark_es | relative_url }}"
-    alt="{{ page.alt_es | default: page.title | escape }}"
+    alt="{{ alt_es }}"
     loading="lazy"
     decoding="async">
   <img
     class="cover-img cover-dark-en"
     src="{{ cover_dark_en | relative_url }}"
-    alt="{{ page.alt_en | default: page.title | escape }}"
+    alt="{{ alt_en }}"
     loading="lazy"
     decoding="async">
 </figure>
