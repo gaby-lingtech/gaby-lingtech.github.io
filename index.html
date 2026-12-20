@@ -278,6 +278,30 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     gap: 14px;
   }
 
+  .holiday-blog-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    align-items: center;
+    gap: 20px;
+  }
+
+  .holiday-blog-card > div:first-child {
+    grid-column: 1;
+  }
+
+  .holiday-blog-card .links-row {
+    grid-column: 1;
+  }
+
+  .holiday-blog-art {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--rule);
+  }
+
   .card-compact h3 {
     font-size: 1.12rem;
     margin-bottom: 6px;
@@ -571,6 +595,19 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     .grid-2,
     .grid-3 {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .holiday-blog-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .holiday-blog-art {
+      grid-column: 1;
+      grid-row: auto;
+      max-width: 240px;
+      justify-self: center;
     }
   }
 
@@ -963,7 +1000,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   </section>
 
   <section class="band" id="blog" aria-labelledby="s6Title">
-    <article class="card">
+    <article class="card holiday-blog-card">
       <div>
         <p class="band-num" id="s6Num">06 / BLOG PERSONAL</p>
         <h2 class="band-title" id="s6Title">Blog</h2>
@@ -978,6 +1015,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
           <span id="blogBtnLabel">Ir al blog</span>
         </a>
       </div>
+      <img class="holiday-blog-art" src="{{ '/blog/imagenes/pinguino_zebra_felices_fiestas.png' | relative_url }}" alt="Pingüino y cebra con accesorios festivos sostienen un saludo bilingüe: Felices fiestas / Happy Holidays." loading="lazy" decoding="async" width="1024" height="1024">
     </article>
   </section>
 </main>
