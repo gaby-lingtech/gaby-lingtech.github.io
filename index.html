@@ -278,6 +278,17 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     gap: 14px;
   }
 
+  .project-card-art {
+    display: block;
+    width: min(100%, 180px);
+    height: 140px;
+    align-self: center;
+    object-fit: contain;
+    padding: 8px;
+    border: 2px solid var(--rule);
+    background: var(--surface);
+  }
+
   .holiday-blog-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
@@ -680,6 +691,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
           <h3 id="c1Title">Guías para trabajadores independientes</h3>
           <p id="c1Desc"><span class="key-idea">Herramientas de inteligencia artificial y guías paso a paso</span> para trabajar por internet de forma ordenada y sin estrés.</p>
         </div>
+        <img class="project-card-art" src="{{ '/blog/imagenes/pinguino_tecnologico.png' | relative_url }}" alt="Pingüino junto a un cubo y un medallón tecnológico; rótulo: Tecnología / Tech." loading="lazy" decoding="async" width="1024" height="1024">
         <div class="links-row">
           <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Digital_Nomads_Resources" target="_blank" rel="noopener" class="btn btn-blue" id="c1Btn">Ver guías de trabajo remoto ↗</a>
         </div>
@@ -692,6 +704,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
           <h3 id="c2Title">Apoyo para personas neurodivergentes y con síndrome de Down</h3>
           <p id="c2Desc"><span class="key-idea">Guías en lectura fácil para el trabajo y la vida diaria.</span> Pensadas para personas neurodivergentes, con síndrome de Down o con discapacidad intelectual.</p>
         </div>
+        <img class="project-card-art" src="{{ '/blog/imagenes/pinguino_accesible.png' | relative_url }}" alt="Pingüino con audífonos junto a símbolos de audición y acceso; rótulo: Accesibilidad / Accessibility." loading="lazy" decoding="async" width="1024" height="1024">
         <div class="links-row">
           <a href="https://github.com/gaby-lingtech/Neuroworkers/tree/main/Disabilities" target="_blank" rel="noopener" class="btn btn-blue" id="c2Btn">Explorar guías de inclusión ↗</a>
         </div>
