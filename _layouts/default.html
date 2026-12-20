@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend">
+<html lang="{{ page.lang | default: 'es' }}" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,11 @@
   <title>{{ page.title | default: site.title }}</title>
   <meta name="description" content="{{ page.description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% assign cover_og = page.cover_light_es | default: page.image %}
+  {% if cover_og %}
+  <meta property="og:image" content="{{ cover_og | absolute_url }}">
+  <meta name="twitter:image" content="{{ cover_og | absolute_url }}">
+  {% endif %}
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX9QX8QF"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -53,7 +58,7 @@
   <script src="{{ '/assets/js/reading-prefs.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/autonomia.js' | relative_url }}"></script>
   {% if page.extra_js %}
-  <script src="{{ page.extra_js | relative_url }}"></script>
+  <script src="{{ '/assets/js/extra_js' | replace: '/assets/js/extra_js', page.extra_js | relative_url }}"></script>
   {% endif %}
 </body>
 </html>
