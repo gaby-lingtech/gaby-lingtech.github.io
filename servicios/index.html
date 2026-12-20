@@ -86,6 +86,10 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
     box-shadow: var(--shadow-solid);
     padding: 2rem;
     margin-bottom: 2.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(180px, 0.65fr);
+    align-items: center;
+    gap: 1.5rem;
   }
 
   .hero h1 {
@@ -93,6 +97,16 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
     font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     line-height: 1.25;
     color: var(--primary);
+  }
+
+  .services-hero-art {
+    display: block;
+    width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+    padding: 8px;
+    border: 2px solid var(--rule);
+    background: var(--card);
   }
 
   .hero p {
@@ -110,27 +124,13 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
     gap: 1.75rem;
   }
 
-  .holiday-gallery {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0 0 2rem;
-  }
-
-  .holiday-gallery img {
-    display: block;
-    width: 100%;
-    height: 180px;
-    padding: 8px;
-    object-fit: contain;
-    border: 2px solid var(--rule);
-    box-shadow: var(--shadow-solid);
-    background: var(--card);
-  }
-
   @media (max-width: 720px) {
-    .holiday-gallery {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .services-hero-art {
+      max-height: 160px;
     }
   }
 
@@ -354,16 +354,12 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
 
 <main id="main-content">
   <section class="hero" aria-labelledby="titulo-catalogo">
-    <h1 id="titulo-catalogo" data-i18n="heroTitle">Catálogo de Servicios</h1>
-    <p data-i18n="heroP1"><span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.</p>
-    <p data-i18n="heroP2">Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.</p>
-  </section>
-
-  <section class="holiday-gallery" aria-label="Ilustraciones festivas / Holiday illustrations">
-    <img src="{{ '/blog/imagenes/pinguino_accesible.png' | relative_url }}" alt="Pingüino con gorro festivo y audífonos junto a símbolos de audición y acceso; rótulo: Accesibilidad / Accessibility." loading="lazy" decoding="async" width="1024" height="1024">
-    <img src="{{ '/blog/imagenes/pinguino_tecnologico.png' | relative_url }}" alt="Pingüino con gorro de invierno junto a un cubo y un medallón con copo de nieve; rótulo: Tecnología / Tech." loading="lazy" decoding="async" width="1024" height="1024">
-    <img src="{{ '/blog/imagenes/zebra_economica.png' | relative_url }}" alt="Cebra con bufanda junto a un gráfico de crecimiento; rótulo: Economía / Economics." loading="lazy" decoding="async" width="1024" height="1024">
-    <img src="{{ '/blog/imagenes/zebra_neurodivergente.png' | relative_url }}" alt="Cebra con gorro festivo y símbolo de infinito de colores; rótulo: Neurodiversidad / Neurodiversity." loading="lazy" decoding="async" width="1024" height="1024">
+    <div>
+      <h1 id="titulo-catalogo" data-i18n="heroTitle">Catálogo de Servicios</h1>
+      <p data-i18n="heroP1"><span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.</p>
+      <p data-i18n="heroP2">Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.</p>
+    </div>
+    <img class="services-hero-art" src="{{ '/blog/imagenes/zebra_neurodivergente.png' | relative_url }}" alt="Cebra con gorro festivo y símbolo de infinito de colores; rótulo: Neurodiversidad / Neurodiversity." loading="lazy" decoding="async" width="1024" height="1024">
   </section>
 
   <section aria-label="Listado de 6 servicios">

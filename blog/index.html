@@ -114,7 +114,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     gap: 20px;
   }
 
-  .featured-holiday-art {
+  .featured-illustration {
     flex: 1;
     min-height: 180px;
     margin: 0;
@@ -126,7 +126,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     background: var(--surface);
   }
 
-  .featured-holiday-art img {
+  .featured-illustration img {
     display: block;
     width: 100%;
     height: 100%;
@@ -927,9 +927,9 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       sidePosts.slice(0, 2).forEach(function (post) {
         html += buildCardHtml(post, "compact", en);
       });
-      if (sidePosts.length === 1) {
-        html += '<figure class="featured-holiday-art">' +
-          '<img src="{{ "/blog/imagenes/pinguino_zebra_felices_fiestas.png" | relative_url }}" alt="Pingüino y cebra con accesorios festivos sostienen un saludo bilingüe: Felices fiestas / Happy Holidays." loading="lazy" decoding="async" width="1024" height="1024">' +
+      if (sidePosts.length) {
+        html += '<figure class="featured-illustration">' +
+          '<img src="{{ "/blog/imagenes/zebra_economica.png" | relative_url }}" alt="Cebra con bufanda junto a un gráfico de crecimiento; rótulo: Economía / Economics." loading="lazy" decoding="async" width="1024" height="1024">' +
           '</figure>';
       }
       html += '</div>';
