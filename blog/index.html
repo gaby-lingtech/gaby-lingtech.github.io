@@ -110,6 +110,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .side-stack {
     display: grid;
+    align-content: start;
     gap: 20px;
   }
 
@@ -146,6 +147,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     display: grid;
     grid-template-columns: 1fr;
     align-items: stretch;
+    height: auto;
   }
 
   @media (min-width: 640px) {
@@ -759,6 +761,9 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   function resolveCardCover(post, en, dark) {
+    var variant = resolveVariantCover(post, en, Boolean(dark));
+    if (variant) return variant;
+
     var thumbnail = String(post.image || "").trim();
     if (thumbnail) return thumbnail;
     return resolveCover(post, en, dark);
