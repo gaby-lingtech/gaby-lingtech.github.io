@@ -172,17 +172,18 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     .post-card.is-compact .cover-wrap {
       border-bottom: none;
       border-right: 2px solid var(--rule);
-      display: flex;
-      align-items: center;
+      height: 100%;
     }
 
     .post-card.is-compact .cover-frame {
-      height: auto;
+      height: 100%;
     }
 
     .post-card.is-compact .cover-frame img {
-      height: auto;
+      height: 100%;
       width: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
     .post-card.is-compact .card-body {
@@ -200,8 +201,14 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   .cover-frame img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
+  }
+
+  .post-card:not(.is-compact) .cover-frame {
+    aspect-ratio: 16 / 9;
   }
 
   .cover-fallback {
@@ -753,16 +760,22 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var variant = resolveVariantCover(post, en, Boolean(dark));
     if (variant) return variant;
 
+    var image = String(post.image || "").trim();
+    if (image) return image;
+
     var vUrl = en ? (post.video_en || post.video_es) : (post.video_es || post.video_en);
     var poster = getCloudinaryPoster(vUrl);
     if (poster) return poster;
-    return String(post.image || "").trim();
+    return "";
   }
 
   function resolveCardCover(post, en, dark) {
     var thumbnail = String(post.image || "").trim();
     if (thumbnail) return thumbnail;
-    return resolveVariantCover(post, en, Boolean(dark));
+    var variant = resolveVariantCover(post, en, Boolean(dark));
+    if (variant) return variant;
+    var videoUrl = en ? (post.video_en || post.video_es) : (post.video_es || post.video_en);
+    return getCloudinaryPoster(videoUrl);
   }
 
   function resolveCoverAlt(post, title, en) {

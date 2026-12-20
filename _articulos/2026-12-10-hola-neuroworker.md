@@ -4,6 +4,7 @@ title_en: Hi Neuroworker!
 date: 2026-12-10
 posicion: portada-principal
 orden: 1
+image: /blog/imagenes/a0ce99eb-b073-4924-a341-618ee113cd76.jpg
 summary_es: >-
   Bienvenido a mi hogar en Internet que quiero compartir contigo. En la página
   principal de este sitio web está mi información personal, este blog y mi
