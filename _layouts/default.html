@@ -1,16 +1,55 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: 'es' }}" data-dark="false" data-easy="false" data-highlight="false" data-font="lexend">
 <head>
+  {% assign seo_title = page.title_es | default: page.title | default: site.title %}
+  {% assign seo_description = page.description | default: page.summary_es | default: site.description %}
+  {% assign canonical_url = page.url | absolute_url %}
+  {% assign cover_og = page.cover_light_es | default: page.image %}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="pH8p_JFqNtYmWzZS8kp0lzKkqz6DES4Uc1LzDZrYaoQ" />
-  <title>{{ page.title | default: site.title }}</title>
-  <meta name="description" content="{{ page.description }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  {% assign cover_og = page.cover_light_es | default: page.image %}
+  <title>{{ seo_title | escape }}</title>
+  <meta name="description" content="{{ seo_description | strip_html | strip_newlines | truncate: 160 | escape }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="{% if page.collection == 'articulos' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ seo_title | escape }}">
+  <meta property="og:description" content="{{ seo_description | strip_html | strip_newlines | truncate: 160 | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="{{ page.lang | default: site.lang | default: 'es' }}">
+  <meta name="twitter:card" content="{% if cover_og %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:title" content="{{ seo_title | escape }}">
+  <meta name="twitter:description" content="{{ seo_description | strip_html | strip_newlines | truncate: 160 | escape }}">
   {% if cover_og %}
   <meta property="og:image" content="{{ cover_og | absolute_url }}">
   <meta name="twitter:image" content="{{ cover_og | absolute_url }}">
+  {% endif %}
+  {% if page.collection == 'articulos' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ seo_title | jsonify }},
+    "description": {{ seo_description | strip_html | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "author": {
+      "@type": "Person",
+      "name": {{ site.author | jsonify }}
+    },
+    "mainEntityOfPage": {{ canonical_url | jsonify }}{% if cover_og %},
+    "image": {{ cover_og | absolute_url | jsonify }}{% endif %}
+  }
+  </script>
+  {% elsif page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "description": {{ seo_description | strip_html | jsonify }}
+  }
+  </script>
   {% endif %}
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX9QX8QF"></script>
   <script>
