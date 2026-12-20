@@ -372,17 +372,32 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     margin-top: 6px;
   }
 
-  .article-body table {
+  .article-body .table-wrap {
     width: 100%;
-    display: block;
     overflow-x: auto;
-    border-collapse: collapse;
     margin: 16px 0;
-    background: var(--surface);
+    border: 1px solid var(--rule);
+    background: var(--card);
   }
 
-  .article-body th,
+  .article-body table {
+    width: 100%;
+    min-width: 460px;
+    border-collapse: collapse;
+    margin: 0;
+    background: transparent;
+  }
+
+  .article-body th {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
   .article-body td {
+    background: var(--card);
     border: 1px solid var(--rule);
     padding: 8px 10px;
     text-align: left;
@@ -635,16 +650,27 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   });
 
   function readPrefs() {
-    if (window.NWPrefs && typeof window.NWPrefs.get === "function") {
-      return window.NWPrefs.get();
-    }
     var root = document.documentElement;
-    return {
-      lang: root.getAttribute("lang") === "en" ? "en" : "es",
-      dark: root.getAttribute("data-dark") === "true" || root.getAttribute("data-theme") === "dark",
-      easy: root.getAttribute("data-easy") === "true",
-      highlight: root.getAttribute("data-highlight") === "true"
-    };
+    var body = document.body;
+    var prefs = (window.NWPrefs && typeof window.NWPrefs.get === "function")
+      ? (window.NWPrefs.get() || {})
+      : {};
+
+    var langAttr = String(root.getAttribute("lang") || prefs.lang || "es").toLowerCase();
+    var lang = langAttr.indexOf("en") === 0 ? "en" : "es";
+
+    var dark = Boolean(
+      prefs.dark ||
+      root.getAttribute("data-dark") === "true" ||
+      root.getAttribute("data-theme") === "dark" ||
+      root.classList.contains("dark") ||
+      (body && body.classList.contains("dark"))
+    );
+
+    var easy = Boolean(prefs.easy || root.getAttribute("data-easy") === "true");
+    var highlight = Boolean(prefs.highlight || root.getAttribute("data-highlight") === "true");
+
+    return { lang: lang, dark: dark, easy: easy, highlight: highlight };
   }
 
   var initialPrefs = readPrefs();
@@ -778,6 +804,9 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     if (!clean || clean === "null") return "";
     if (window.marked && typeof window.marked.parse === "function") {
       var html = window.marked.parse(clean, { gfm: true, breaks: true });
+      html = html.replace(/<table>([\s\S]*?)<\/table>/g, function (_, inner) {
+        return '<div class="table-wrap"><table>' + inner + '</table></div>';
+      });
       if (!currentHighlight) return html;
       return html.replace(/<p>([\s\S]*?)<\/p>/g, function (_, inner) {
         return "<p>" + formatKeyIdea(inner) + "</p>";
@@ -1003,7 +1032,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   }
 
   function applyBlogPrefs(detail) {
-    var prefs = detail || readPrefs();
+    var prefs = Object.assign({}, readPrefs(), detail || {});
     currentLang = prefs.lang === "en" ? "en" : "es";
     currentDark = Boolean(prefs.dark);
     currentHighlight = Boolean(prefs.highlight);
@@ -1056,6 +1085,23 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   window.addEventListener("nw:prefschange", function (e) {
     applyBlogPrefs(e.detail);
   });
+
+  if (typeof MutationObserver === "function") {
+    var observer = new MutationObserver(function () {
+      var latest = readPrefs();
+      if (
+        latest.lang !== currentLang ||
+        latest.dark !== currentDark ||
+        latest.highlight !== currentHighlight
+      ) {
+        applyBlogPrefs(latest);
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang", "data-dark", "data-theme", "data-easy", "data-highlight", "class"]
+    });
+  }
 
   applyBlogPrefs(readPrefs());
 })();
