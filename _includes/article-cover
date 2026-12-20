@@ -1,0 +1,32 @@
+{% assign fallback_cover = page.image | default: '/assets/img/covers/portada-clara-es.png' %}
+{% assign cover_light_es = page.cover_light_es | default: fallback_cover %}
+{% assign cover_light_en = page.cover_light_en | default: cover_light_es %}
+{% assign cover_dark_es  = page.cover_dark_es  | default: fallback_cover %}
+{% assign cover_dark_en  = page.cover_dark_en  | default: cover_dark_es %}
+
+<figure class="article-cover">
+  <img
+    class="cover-img cover-light-es"
+    src="{{ cover_light_es | relative_url }}"
+    alt="{{ page.alt_es | default: page.title | escape }}"
+    loading="eager"
+    decoding="async">
+  <img
+    class="cover-img cover-light-en"
+    src="{{ cover_light_en | relative_url }}"
+    alt="{{ page.alt_en | default: page.title | escape }}"
+    loading="lazy"
+    decoding="async">
+  <img
+    class="cover-img cover-dark-es"
+    src="{{ cover_dark_es | relative_url }}"
+    alt="{{ page.alt_es | default: page.title | escape }}"
+    loading="lazy"
+    decoding="async">
+  <img
+    class="cover-img cover-dark-en"
+    src="{{ cover_dark_en | relative_url }}"
+    alt="{{ page.alt_en | default: page.title | escape }}"
+    loading="lazy"
+    decoding="async">
+</figure>
