@@ -963,10 +963,11 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       '<p class="post-meta" style="margin-top:12px;"><span>' + escapeAttr(post.date) + '</span></p>' +
       '<h2>' + title + '</h2>';
 
-    if (coverUrl) {
+    if (coverUrl && !post.hasAutonomia) {
       html += '<figure class="article-cover">' +
         '<img src="' + escapeAttr(coverUrl) + '" alt="' + escapeAttr(coverAlt) + '" loading="eager" decoding="async">' +
         '</figure>';
+    }
     }
 
     if (videoUrl) {
