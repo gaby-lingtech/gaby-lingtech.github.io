@@ -114,6 +114,51 @@ html[data-dark="true"] .holiday-ribbon {
   100% { transform: translate3d(18px, 105vh, 0) rotate(360deg); }
 }
 
+.holiday-feature {
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 104px;
+  overflow: hidden;
+  background: #fff8eb;
+  border: 2px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--rule);
+}
+
+.holiday-feature img {
+  display: block;
+  width: 82px;
+  height: 104px;
+  object-fit: cover;
+  border-right: 2px solid var(--rule);
+}
+
+.holiday-feature strong {
+  display: block;
+  color: #167447;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+.holiday-feature span {
+  color: #7a004b;
+}
+
+html[data-dark="true"] .holiday-feature {
+  background: #1f1f1f;
+  border-color: #ff66b2;
+  box-shadow: 4px 4px 0 #ff66b2;
+}
+
+html[data-dark="true"] .holiday-feature strong {
+  color: #a9e0c1;
+}
+
+html[data-dark="true"] .holiday-feature span {
+  color: #fff8eb;
+}
+
 @media (max-width: 600px) {
   .holiday-ribbon {
     min-height: 34px;
@@ -122,6 +167,27 @@ html[data-dark="true"] .holiday-ribbon {
     padding: 6px 8px;
     font-size: 0.72rem;
     letter-spacing: 0.035em;
+  }
+
+  .holiday-feature {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 88px;
+    margin-bottom: 18px;
+  }
+
+  .holiday-feature img {
+    width: 68px;
+    height: 88px;
+  }
+
+  .holiday-feature strong {
+    font-size: 0.98rem;
+  }
+
+  .holiday-feature span {
+    font-size: 0.88rem;
+    line-height: 1.35;
   }
 }
 

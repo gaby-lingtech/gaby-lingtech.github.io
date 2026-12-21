@@ -89,12 +89,7 @@
   <a href="#main-content" class="skip-link" id="skipLink">Saltar al contenido</a>
 
   <div class="page" id="top">
-    <div class="holiday-ribbon" aria-label="Felices fiestas">
-      <span aria-hidden="true">✦</span>
-      <strong>Feliz Navidad y felices fiestas</strong>
-      <span aria-hidden="true">✦</span>
-    </div>
-    <div class="holiday-snow" aria-hidden="true"></div>
+    {% include seasonal-decoration.html kind="site" %}
     {% include reading-bar.html %}
     {% if page.autonomia %}{% include autonomia.html %}{% endif %}
     {% if page.show_cover or page.image %}
@@ -105,21 +100,6 @@
 
   <script src="{{ '/assets/js/reading-prefs.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/autonomia.js' | relative_url }}"></script>
-  <script>
-    (function () {
-      var snow = document.querySelector('.holiday-snow');
-      if (!snow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      for (var i = 0; i < 22; i += 1) {
-        var flake = document.createElement('span');
-        flake.textContent = i % 4 === 0 ? '•' : '·';
-        flake.style.setProperty('--snow-x', ((i * 37) % 100) + 'vw');
-        flake.style.setProperty('--snow-delay', (-((i * 1.7) % 12)) + 's');
-        flake.style.setProperty('--snow-duration', (8 + (i % 7)) + 's');
-        flake.style.setProperty('--snow-size', (7 + (i % 5)) + 'px');
-        snow.appendChild(flake);
-      }
-    })();
-  </script>
   {% if page.extra_js %}
   <script src="{{ '/assets/js/extra_js' | replace: '/assets/js/extra_js', page.extra_js | relative_url }}"></script>
   {% endif %}

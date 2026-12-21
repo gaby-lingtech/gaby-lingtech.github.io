@@ -1,0 +1,49 @@
+{% assign decoration = site.seasonal_decoration %}
+{% if decoration.enabled %}
+  {% if include.kind == "site" %}
+    {% if decoration.ribbon_enabled %}
+    <div class="holiday-ribbon" aria-label="{% if page.lang == 'en' %}Happy holidays{% else %}Felices fiestas{% endif %}">
+      <span aria-hidden="true">✦</span>
+      <strong>{% if page.lang == 'en' %}{{ decoration.ribbon_en }}{% else %}{{ decoration.ribbon_es }}{% endif %}</strong>
+      <span aria-hidden="true">✦</span>
+    </div>
+    {% endif %}
+    {% if decoration.snow_enabled %}
+    <div class="holiday-snow" aria-hidden="true"></div>
+    <script>
+      (function () {
+        var snow = document.querySelector('.holiday-snow');
+        if (!snow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        for (var i = 0; i < 22; i += 1) {
+          var flake = document.createElement('span');
+          flake.textContent = i % 4 === 0 ? '•' : '·';
+          flake.style.setProperty('--snow-x', ((i * 37) % 100) + 'vw');
+          flake.style.setProperty('--snow-delay', (-((i * 1.7) % 12)) + 's');
+          flake.style.setProperty('--snow-duration', (8 + (i % 7)) + 's');
+          flake.style.setProperty('--snow-size', (7 + (i % 5)) + 'px');
+          snow.appendChild(flake);
+        }
+      })();
+    </script>
+    {% endif %}
+    <div id="seasonalDecorationConfig"
+      data-enabled="{{ decoration.blog_feature_enabled }}"
+      data-image="{{ decoration.blog_image | relative_url }}"
+      data-alt-es="{{ decoration.blog_alt_es | escape }}"
+      data-alt-en="{{ decoration.blog_alt_en | escape }}"
+      hidden></div>
+  {% elsif include.kind == "main-feature" and decoration.main_feature_enabled %}
+    <aside class="holiday-feature" aria-label="{% if page.lang == 'en' %}Holiday decoration{% else %}Decoración de fin de año{% endif %}">
+      <img
+        src="{{ decoration.main_image | relative_url }}"
+        alt="{% if page.lang == 'en' %}{{ decoration.main_alt_en }}{% else %}{{ decoration.main_alt_es }}{% endif %}"
+        width="82"
+        height="104"
+      >
+      <div>
+        <strong>{% if page.lang == 'en' %}{{ decoration.main_title_en }}{% else %}{{ decoration.main_title_es }}{% endif %}</strong>
+        <span>{% if page.lang == 'en' %}{{ decoration.main_text_en }}{% else %}{{ decoration.main_text_es }}{% endif %}</span>
+      </div>
+    </aside>
+  {% endif %}
+{% endif %}

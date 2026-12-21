@@ -709,11 +709,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   var activeSlug = "";
   var currentTag = "all";
 
-  // Plantilla de temporada: sube la nueva imagen a blog/imagenes/ y cambia estos tres valores.
+  var seasonalConfig = document.getElementById("seasonalDecorationConfig");
   var seasonalDecoration = {
-    image: "{{ '/blog/imagenes/cascanueces_neuro.png' | relative_url }}",
-    altEs: "Cascanueces navideño con un símbolo de infinito de colores.",
-    altEn: "Christmas nutcracker with a colorful infinity symbol."
+    enabled: seasonalConfig && seasonalConfig.dataset.enabled === "true",
+    image: seasonalConfig ? seasonalConfig.dataset.image : "",
+    altEs: seasonalConfig ? seasonalConfig.dataset.altEs : "",
+    altEn: seasonalConfig ? seasonalConfig.dataset.altEn : ""
   };
 
   var tagLabels = {
@@ -930,11 +931,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     var html = '<div class="featured-grid' + (sidePosts.length ? ' has-sides' : '') + '">';
     if (mainPosts[0]) {
       html += '<div class="featured-main-stack">' +
-        buildCardHtml(mainPosts[0], "main", en) +
-        '<figure class="featured-illustration">' +
+        buildCardHtml(mainPosts[0], "main", en);
+      if (seasonalDecoration.enabled && seasonalDecoration.image) {
+        html += '<figure class="featured-illustration">' +
           '<img src="' + escapeAttr(seasonalDecoration.image) + '" alt="' + escapeAttr(en ? seasonalDecoration.altEn : seasonalDecoration.altEs) + '" loading="lazy" decoding="async" width="1024" height="1024">' +
-        '</figure>' +
-      '</div>';
+        '</figure>';
+      }
+      html += '</div>';
     }
     if (sidePosts.length) {
       html += '<div class="side-stack">';

@@ -5,6 +5,28 @@ url: "https://gaby-lingtech.github.io"
 baseurl: ""
 lang: es
 
+# Decoración temática global del sitio.
+# Desactiva "enabled" para quitar todas las decoraciones.
+# Cambia las rutas e imágenes por temporada sin editar las páginas.
+seasonal_decoration:
+  enabled: true
+  ribbon_enabled: true
+  snow_enabled: true
+  main_feature_enabled: true
+  blog_feature_enabled: true
+  ribbon_es: "Feliz Navidad y felices fiestas"
+  ribbon_en: "Merry Christmas and happy holidays"
+  main_image: "/blog/imagenes/pinguino_zebra_felices_fiestas.png"
+  main_alt_es: "Pingüino y cebra celebrando las fiestas"
+  main_alt_en: "Penguin and zebra celebrating the holidays"
+  main_title_es: "La inclusión también se celebra"
+  main_title_en: "Inclusion is worth celebrating too"
+  main_text_es: "¡Felices fiestas para todas las personas y todas las familias!"
+  main_text_en: "Happy holidays to all people and all families!"
+  blog_image: "/blog/imagenes/cascanueces_neuro.png"
+  blog_alt_es: "Cascanueces navideño con un símbolo de infinito de colores."
+  blog_alt_en: "Christmas nutcracker with a colorful infinity symbol."
+
 exclude:
   - GEMINI.md
   - .bundle
