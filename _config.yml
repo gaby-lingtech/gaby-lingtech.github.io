@@ -7,6 +7,8 @@ lang: es
 
 exclude:
   - GEMINI.md
+  - .bundle
+  - vendor
 
 collections:
   articulos:
