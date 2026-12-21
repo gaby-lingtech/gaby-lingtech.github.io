@@ -114,6 +114,17 @@ html[data-dark="true"] .holiday-ribbon {
   100% { transform: translate3d(18px, 105vh, 0) rotate(360deg); }
 }
 
+@media (max-width: 600px) {
+  .holiday-ribbon {
+    min-height: 34px;
+    margin-bottom: 10px;
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.035em;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
