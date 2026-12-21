@@ -86,10 +86,6 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
     box-shadow: var(--shadow-solid);
     padding: 2rem;
     margin-bottom: 2.25rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(180px, 0.65fr);
-    align-items: center;
-    gap: 1.5rem;
   }
 
   .hero h1 {
@@ -97,16 +93,6 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
     font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     line-height: 1.25;
     color: var(--primary);
-  }
-
-  .services-hero-art {
-    display: block;
-    width: 100%;
-    max-height: 190px;
-    object-fit: contain;
-    padding: 8px;
-    border: 2px solid var(--rule);
-    background: var(--card);
   }
 
   .hero p {
@@ -122,16 +108,6 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.75rem;
-  }
-
-  @media (max-width: 720px) {
-    .hero {
-      grid-template-columns: 1fr;
-    }
-
-    .services-hero-art {
-      max-height: 160px;
-    }
   }
 
   .service-card {
@@ -354,12 +330,9 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
 
 <main id="main-content">
   <section class="hero" aria-labelledby="titulo-catalogo">
-    <div>
-      <h1 id="titulo-catalogo" data-i18n="heroTitle">Catálogo de Servicios</h1>
-      <p data-i18n="heroP1"><span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.</p>
-      <p data-i18n="heroP2">Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.</p>
-    </div>
-    <img class="services-hero-art" src="{{ '/blog/imagenes/zebra_neurodivergente.png' | relative_url }}" alt="Cebra con gorro festivo y símbolo de infinito de colores; rótulo: Neurodiversidad / Neurodiversity." loading="lazy" decoding="async" width="1024" height="1024">
+    <h1 id="titulo-catalogo" data-i18n="heroTitle">Catálogo de Servicios</h1>
+    <p data-i18n="heroP1"><span class="key-idea">Seis soluciones claras y accesibles</span> para personas, equipos, marcas, empresas y ONGs.</p>
+    <p data-i18n="heroP2">Elige un servicio para ver su detalle o <span class="key-idea">escríbeme directo por Telegram</span> para comenzar.</p>
   </section>
 
   <section aria-label="Listado de 6 servicios">

@@ -280,8 +280,8 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
 
   .project-card-art {
     display: block;
-    width: min(100%, 180px);
-    height: 140px;
+    width: min(100%, 220px);
+    height: 180px;
     align-self: center;
     object-fit: contain;
     padding: 8px;
@@ -289,22 +289,22 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
     background: var(--surface);
   }
 
-  .holiday-blog-card {
+  .blog-feature-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
     align-items: center;
     gap: 20px;
   }
 
-  .holiday-blog-card > div:first-child {
+  .blog-feature-card > div:first-child {
     grid-column: 1;
   }
 
-  .holiday-blog-card .links-row {
+  .blog-feature-card .links-row {
     grid-column: 1;
   }
 
-  .holiday-blog-art {
+  .blog-feature-art {
     grid-column: 2;
     grid-row: 1 / 3;
     width: 100%;
@@ -610,11 +610,11 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   }
 
   @media (max-width: 640px) {
-    .holiday-blog-card {
+    .blog-feature-card {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .holiday-blog-art {
+    .blog-feature-art {
       grid-column: 1;
       grid-row: auto;
       max-width: 240px;
@@ -1013,7 +1013,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   </section>
 
   <section class="band" id="blog" aria-labelledby="s6Title">
-    <article class="card holiday-blog-card">
+    <article class="card blog-feature-card">
       <div>
         <p class="band-num" id="s6Num">06 / BLOG PERSONAL</p>
         <h2 class="band-title" id="s6Title">Blog</h2>
@@ -1028,7 +1028,7 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
           <span id="blogBtnLabel">Ir al blog</span>
         </a>
       </div>
-      <img class="holiday-blog-art" src="{{ '/blog/imagenes/pinguino_zebra_felices_fiestas.png' | relative_url }}" alt="Pingüino y cebra con accesorios festivos sostienen un saludo bilingüe: Felices fiestas / Happy Holidays." loading="lazy" decoding="async" width="1024" height="1024">
+      <img class="blog-feature-art" src="{{ '/blog/imagenes/zebra_neurodivergente.png' | relative_url }}" alt="Cebra con un símbolo de infinito de colores; rótulo: Neurodiversidad / Neurodiversity." loading="lazy" decoding="async" width="1024" height="1024">
     </article>
   </section>
 </main>
