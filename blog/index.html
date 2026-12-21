@@ -116,6 +116,18 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     gap: 20px;
   }
 
+  .featured-main-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+  }
+
+  .featured-main-stack > .post-card {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
   .featured-illustration {
     flex: 1;
     min-height: 180px;
@@ -126,6 +138,10 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
     border: 2px solid var(--rule);
     box-shadow: 4px 4px 0 var(--rule);
     background: var(--surface);
+  }
+
+  .featured-main-stack .featured-illustration {
+    min-height: 240px;
   }
 
   .featured-illustration img {
@@ -906,7 +922,12 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
     var html = '<div class="featured-grid' + (sidePosts.length ? ' has-sides' : '') + '">';
     if (mainPosts[0]) {
-      html += buildCardHtml(mainPosts[0], "main", en);
+      html += '<div class="featured-main-stack">' +
+        buildCardHtml(mainPosts[0], "main", en) +
+        '<figure class="featured-illustration">' +
+          '<img src="{{ "/blog/imagenes/pinguino_zebra_felices_fiestas.png" | relative_url }}" alt="Pingüino y cebra celebran las fiestas con gorros y bufanda navideños." loading="lazy" decoding="async" width="1024" height="1024">' +
+        '</figure>' +
+      '</div>';
     }
     if (sidePosts.length) {
       html += '<div class="side-stack">';
