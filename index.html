@@ -5,6 +5,51 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
 ---
 
 <style>
+  .holiday-feature {
+    margin: 0 0 24px;
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    overflow: hidden;
+    background: #fff8eb;
+    border: 2px solid var(--rule);
+    box-shadow: 4px 4px 0 var(--rule);
+  }
+
+  .holiday-feature img {
+    display: block;
+    width: 82px;
+    height: 104px;
+    object-fit: cover;
+    border-right: 2px solid var(--rule);
+  }
+
+  .holiday-feature strong {
+    display: block;
+    color: #167447;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+  }
+
+  .holiday-feature span {
+    color: #7a004b;
+  }
+
+  html[data-dark="true"] .holiday-feature {
+    background: #1f1f1f;
+    border-color: #ff66b2;
+    box-shadow: 4px 4px 0 #ff66b2;
+  }
+
+  html[data-dark="true"] .holiday-feature strong {
+    color: #a9e0c1;
+  }
+
+  html[data-dark="true"] .holiday-feature span {
+    color: #fff8eb;
+  }
+
   .section-nav {
     display: flex;
     flex-wrap: wrap;
@@ -644,6 +689,19 @@ description: "Gabriela Castelli y Neuroworkers: comunicación clara, accesibilid
   <a href="#apoyo" id="nav5">05 · Apoyar</a>
   <a href="#blog" id="nav6">06 · Blog</a>
 </nav>
+
+<aside class="holiday-feature" aria-label="Decoración de fin de año">
+  <img
+    src="{{ '/blog/imagenes/pinguino_zebra_felices_fiestas.png' | relative_url }}"
+    alt="Pingüino y cebra celebrando las fiestas"
+    width="82"
+    height="104"
+  >
+  <div>
+    <strong>La inclusión también se celebra</strong>
+    <span>¡Felices fiestas para todas las personas y todas las familias!</span>
+  </div>
+</aside>
 
 <header class="hero-banner">
   <div>
