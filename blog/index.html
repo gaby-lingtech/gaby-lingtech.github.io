@@ -17,7 +17,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
 
   @media (min-width: 768px) {
     .blog-hero {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
       padding: 30px;
     }
@@ -35,7 +35,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   .hero-art img {
     display: block;
     width: 100%;
-    max-height: 260px;
+    height: clamp(280px, 32vw, 360px);
     object-fit: contain;
   }
 
@@ -500,7 +500,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   </div>
 
   <div class="hero-art">
-    <img src="{{ '/blog/imagenes/zebra_economica.png' | relative_url }}" alt="Cebra con bufanda junto a un gráfico de crecimiento; rótulo: Economía / Economics." loading="eager" decoding="async" width="1024" height="1024">
+    <img src="{{ '/blog/imagenes/zebra_economica2.png' | relative_url }}" alt="Cebra con bufanda junto a un gráfico ascendente y monedas; rótulo: Zebra: Economics / Economía." loading="eager" decoding="async" width="1024" height="1024">
   </div>
 </header>
 
@@ -708,6 +708,13 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
   var currentHighlight = Boolean(initialPrefs.highlight);
   var activeSlug = "";
   var currentTag = "all";
+
+  // Plantilla de temporada: sube la nueva imagen a blog/imagenes/ y cambia estos tres valores.
+  var seasonalDecoration = {
+    image: "{{ '/blog/imagenes/cascanueces_neuro.png' | relative_url }}",
+    altEs: "Cascanueces navideño con un símbolo de infinito de colores.",
+    altEn: "Christmas nutcracker with a colorful infinity symbol."
+  };
 
   var tagLabels = {
     es: {
@@ -925,7 +932,7 @@ description: "Artículos sobre tecnología, fintech, economía, criptoeconomía 
       html += '<div class="featured-main-stack">' +
         buildCardHtml(mainPosts[0], "main", en) +
         '<figure class="featured-illustration">' +
-          '<img src="{{ "/blog/imagenes/cascanueces_neuro.png" | relative_url }}" alt="Cascanueces navideño con un símbolo de infinito de colores." loading="lazy" decoding="async" width="1024" height="1024">' +
+          '<img src="' + escapeAttr(seasonalDecoration.image) + '" alt="' + escapeAttr(en ? seasonalDecoration.altEn : seasonalDecoration.altEs) + '" loading="lazy" decoding="async" width="1024" height="1024">' +
         '</figure>' +
       '</div>';
     }
