@@ -35,6 +35,28 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: gemini-3.5-flash-lite
+          prompt: |
+            Sigue GEMINI.md. Haz solo lo pedido.
+
+      - name: Guardar cambios y crear rama
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No hubo cambios reales en los archivos."
+            exit 0
+          fi
+
+          BRANCH="gemini-cli/run-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "Cambios automáticos de gemini-cli"
+          git push origin "$BRANCH"
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           prompt: |
             Sigue GEMINI.md. Haz solo lo pedido de forma limpia y modular sin tocar otros archivos. Indica qué archivos creaste o modificaste.
