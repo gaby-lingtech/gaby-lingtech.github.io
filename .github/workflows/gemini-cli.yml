@@ -62,16 +62,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git checkout -b "$BRANCH"
-          git add -A
-          git commit -m "Cambios automáticos de gemini-cli"
-          git push -u origin "$BRANCH"
-
-          BRANCH="gemini-cli/run-${{ github.run_id }}"
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          git checkout -b "$BRANCH"
+          - git checkout -b "$BRANCH"
+          + git checkout -B "$BRANCH"
           git add -A
           git commit -m "Cambios automáticos de gemini-cli"
           git push -u origin "$BRANCH"
