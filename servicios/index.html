@@ -7,10 +7,100 @@ description: "Catálogo de 6 servicios accesibles en IA y automatización, redac
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Catálogo de Servicios — Neuroworkers",
-  "url": "{{ '/servicios/' | relative_url }}",
-  "inLanguage": ["es", "en"]
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ '/servicios/' | relative_url | absolute_url }}",
+      "url": "{{ '/servicios/' | relative_url | absolute_url }}",
+      "name": "Catálogo de Servicios — Neuroworkers",
+      "description": "Catálogo de 6 servicios accesibles en IA y automatización, redacción y edición, marketing de contenidos, SEO/GEO/AEO, políticas DEIA y diseño UI/UX y video.",
+      "inLanguage": ["es", "en"]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Catálogo de Servicios",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Service",
+            "name": "Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA",
+            "description": "Organización de tareas y rutinas, herramientas de IA, automatizaciones, bases de datos y chatbots personalizados.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Neuroworkers · gaby-lingtech"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Service",
+            "name": "Redacción, edición de estilo y ortotipográfica",
+            "description": "Artículos periodísticos, redacción académica, copywriting, UX writing y edición cuidadosa de textos.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Neuroworkers · gaby-lingtech"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Service",
+            "name": "Marketing de contenidos",
+            "description": "Estrategias y contenidos personalizados para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y apps.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Neuroworkers · gaby-lingtech"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Service",
+            "name": "Optimización SEO, GEO y AEO",
+            "description": "Visibilidad en buscadores y respuestas de IA mediante palabras clave, metadatos, estructura de indexación, alt text y contenido inclusivo.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Neuroworkers · gaby-lingtech"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Service",
+            "name": "Reglamentación y asesoría en políticas DEIA",
+            "description": "Diseño, redacción y asesoría para crear o fortalecer áreas DEIA bajo marcos y buenas prácticas internacionales.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Neuroworkers · gaby-lingtech"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Service",
+            "name": "Diseño",
+            "description": "Diseño UI/UX, diseño web responsive, edición de video para plataformas digitales, identidad visual y recursos accesibles.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Neuroworkers · gaby-lingtech"
+            }
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 
