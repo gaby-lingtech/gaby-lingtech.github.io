@@ -172,6 +172,9 @@ module SiteTasks
 
     errors = []
     pages.each do |page|
+      # Omitir archivos de verificación de Google Search Console
+      next if File.basename(page).match?(/\Agoogle[a-z0-9]+\.html\z/i)
+
       html = File.read(page)
       rel = relative(page)
 
