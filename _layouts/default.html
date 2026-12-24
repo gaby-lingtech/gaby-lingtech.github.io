@@ -11,9 +11,13 @@
   <title>{{ seo_title | escape }}</title>
   <meta name="description" content="{{ seo_description | strip_html | strip_newlines | truncate: 160 | escape }}">
   <link rel="canonical" href="{{ canonical_url }}">
-  <link rel="alternate" hreflang="es" href="{{ page.url_es | default: page.url | absolute_url }}">
-  <link rel="alternate" hreflang="en" href="{{ page.url_en | default: page.url | absolute_url }}">
-  <link rel="alternate" hreflang="x-default" href="{{ page.url_es | default: page.url | absolute_url }}">
+  {% if page.url_es and page.url_en and page.url_es != page.url_en %}
+  <link rel="alternate" hreflang="es" href="{{ page.url_es | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ page.url_en | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ page.url_es | absolute_url }}">
+  {% else %}
+  <link rel="alternate" hreflang="{{ page.lang | default: 'es' }}" href="{{ canonical_url }}">
+  {% endif %}
   <meta property="og:type" content="{% if page.collection == 'articulos' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ seo_title | escape }}">
   <meta property="og:description" content="{{ seo_description | strip_html | strip_newlines | truncate: 160 | escape }}">
