@@ -153,6 +153,36 @@ module SiteTasks
 
     report("Enlaces y recursos internos", errors)
   end
+
+  def validate_sitemap
+    sitemap_path = File.join(SITE_DIR, "sitemap.xml")
+    errors = []
+    errors << "No se encontró sitemap.xml en #{relative(SITE_DIR)}; ejecuta «rake build»." unless File.file?(sitemap_path)
+    if File.file?(sitemap_path)
+      content = File.read(sitemap_path)
+      errors << "sitemap.xml está vacío" if content.strip.empty?
+      errors << "sitemap.xml no contiene <urlset>" unless content.include?("<urlset")
+    end
+    report("Sitemap", errors)
+  end
+
+  def validate_meta
+    pages = Dir.glob(File.join(SITE_DIR, "**", "*.html")).sort
+    abort "No se encontró el sitio generado en #{relative(SITE_DIR)}; ejecuta «rake build»." if pages.empty?
+
+    errors = []
+    pages.each do |page|
+      html = File.read(page)
+      rel = relative(page)
+
+      errors << "#{rel}: falta la etiqueta <title>" unless html.match(/<title\b[^>]*>.*?<\/title>/im)
+      errors << "#{rel}: falta la metatag description" unless html.match(/<meta\b[^>]*name\s*=\s*(?:"description"|'description'|description)[^>]*>/im)
+      errors << "#{rel}: falta el link canonical" unless html.match(/<link\b[^>]*rel\s*=\s*(?:"canonical"|'canonical'|canonical)[^>]*>/im)
+      errors << "#{rel}: falta el bloque JSON-LD" unless html.match(/<script\b[^>]*type\s*=\s*(?:"application\/ld\+json"|'application\/ld\+json'|application\/ld\+json)[^>]*>.*?<\/script>/im)
+    end
+
+    report("Metaetiquetas y SEO", errors)
+  end
 end
 
 desc "Genera el sitio con Jekyll"
@@ -182,7 +212,17 @@ namespace :check do
   task links: :build do
     SiteTasks.validate_links
   end
+
+  desc "Valida el sitemap.xml generado"
+  task sitemap: :build do
+    SiteTasks.validate_sitemap
+  end
+
+  desc "Valida las metaetiquetas y JSON-LD en el sitio generado"
+  task meta: :build do
+    SiteTasks.validate_meta
+  end
 end
 
 desc "Ejecuta todas las comprobaciones"
-task check: ["check:articles", "check:links"]
+task check: ["check:articles", "check:links", "check:sitemap", "check:meta"]
