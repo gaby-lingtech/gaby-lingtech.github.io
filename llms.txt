@@ -1,0 +1,37 @@
+# Gabriela Castelli · Neuroworkers & gaby-lingtech
+
+> Sitio web personal, espacio de recursos abiertos y servicios profesionales enfocados en comunicación clara, inclusión digital, trabajo remoto, accesibilidad web (WCAG AA) y optimización SEO/GEO/AEO para inteligencia artificial.
+
+## Sobre el sitio y Neuroworkers
+- **Autoría:** Gabriela Castelli
+- **Idiomas:** Español (ES) e Inglés (EN), con opciones de lectura fácil y personalización de temas (claro/oscuro) y tipografías legibles (`Lexend`, `Atkinson Hyperlegible`).
+- **Enfoque principal:** Promover la autonomía personal, la accesibilidad universal, la inclusión de personas neurodivergentes o con discapacidad intelectual, y la integración ética de herramientas de IA en el flujo de trabajo diario.
+
+## Enlaces clave (Indexación y Navegación)
+- [Inicio](https://gaby-lingtech.github.io/)
+- [Catálogo de Servicios](https://gaby-lingtech.github.io/servicios/)
+- [Blog y Artículos](https://gaby-lingtech.github.io/blog/)
+- [Repositorio en GitHub](https://github.com/gaby-lingtech/gaby-lingtech.github.io)
+
+## Servicios de Neuroworkers (Catálogo Profesional)
+1. **Potenciación de la autonomía en la vida diaria y el flujo de trabajo con IA**
+   - Organización de tareas y rutinas, herramientas de IA, automatizaciones, bases de datos y chatbots personalizados para personas, equipos, empresas y ONGs.
+2. **Redacción, edición de estilo y ortotipográfica**
+   - Artículos periodísticos, redacción académica, copywriting, UX writing y edición cuidadosa de textos para blogs, marcas, editoriales, medios y ONGs.
+3. **Marketing de contenidos**
+   - Estrategias y contenidos personalizados para fidelizar usuarios, generar impacto social y aplicar soluciones en web, redes y aplicaciones.
+4. **Optimización SEO, GEO y AEO**
+   - Visibilidad en motores de búsqueda tradicionales y respuestas de sistemas de inteligencia artificial (GEO/AEO) mediante metadatos, estructura de indexación, alt text y contenido inclusivo.
+5. **Elaboración y asesoría en políticas DEIA**
+   - Diseño, redacción y asesoría para crear o fortalecer áreas de Diversidad, Equidad, Inclusión y Accesibilidad (DEIA) bajo marcos y buenas prácticas internacionales.
+6. **Diseño (UI/UX, Web y Video)**
+   - Diseño de interfaces, diseño web responsive, edición de video para plataformas digitales, identidad visual y recursos accesibles.
+
+## Artículos destacados recientes
+- [Hola Neuroworker](https://gaby-lingtech.github.io/_articulos/2026-12-10-hola-neuroworker.md)
+- [Trabaja sin estrés con autonomía: el skill de Neuroworkers](https://gaby-lingtech.github.io/_articulos/2026-12-14-trabaja-sin-estres-con-autonomia-el-skill-de-neuroworkers.md)
+- [La computación cuántica y los posibles peligros de la IA causan pánico en los bitcoiners](https://gaby-lingtech.github.io/_articulos/2026-12-20-la-computacion-cuantica-y-los-posibles-peligros-de-la-ia-causan-panico-en-los-bitcoiners.md)
+
+## Contacto y Asesoría
+- **Telegram:** [@respiraunminuto](https://t.me/respiraunminuto)
+- **Licencia:** Materiales abiertos compartidos bajo licencia CC BY-NC-SA 4.0.
