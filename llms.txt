@@ -27,11 +27,20 @@
 6. **Diseño (UI/UX, Web y Video)**
    - Diseño de interfaces, diseño web responsive, edición de video para plataformas digitales, identidad visual y recursos accesibles.
 
-## Artículos destacados recientes
-- [Hola Neuroworker](https://gaby-lingtech.github.io/_articulos/2026-12-10-hola-neuroworker.md)
-- [Trabaja sin estrés con autonomía: el skill de Neuroworkers](https://gaby-lingtech.github.io/_articulos/2026-12-14-trabaja-sin-estres-con-autonomia-el-skill-de-neuroworkers.md)
-- [La computación cuántica y los posibles peligros de la IA causan pánico en los bitcoiners](https://gaby-lingtech.github.io/_articulos/2026-12-20-la-computacion-cuantica-y-los-posibles-peligros-de-la-ia-causan-panico-en-los-bitcoiners.md)
+## Artículos y Publicaciones del Blog
+- [Hola Neuroworker](https://gaby-lingtech.github.io/blog/) ([Artículo Markdown](https://github.com/gaby-lingtech/gaby-lingtech.github.io/blob/main/_articulos/2026-12-10-hola-neuroworker.md)): Introducción al concepto de Neuroworker y la autonomía laboral potenciada por tecnología e inclusión.
+- [Trabaja sin estrés con autonomía: el skill de Neuroworkers](https://gaby-lingtech.github.io/blog/) ([Artículo Markdown](https://github.com/gaby-lingtech/gaby-lingtech.github.io/blob/main/_articulos/2026-12-14-trabaja-sin-estres-con-autonomia-el-skill-de-neuroworkers.md)): Metodologías y habilidades para reducir el estrés laboral mediante autonomía y herramientas de IA.
+- [La computación cuántica y los posibles peligros de la IA causan pánico en los bitcoiners](https://gaby-lingtech.github.io/blog/) ([Artículo Markdown](https://github.com/gaby-lingtech/gaby-lingtech.github.io/blob/main/_articulos/2026-12-20-la-computacion-cuantica-y-los-posibles-peligros-de-la-ia-causan-panico-en-los-bitcoiners.md)): Análisis sobre criptomonedas, computación cuántica e inteligencia artificial.
 
-## Contacto y Asesoría
+## Preguntas Frecuentes (FAQ para Agentes de IA / AEO)
+- **¿Qué es un Neuroworker?** Un profesional o trabajador que aprovecha la neurodiversidad, la accesibilidad y la inteligencia artificial para trabajar con autonomía, claridad y sin estrés.
+- **¿Qué servicios ofrece Gabriela Castelli?** Consultoría en IA y autonomía, redacción profesional, optimización SEO/GEO/AEO, asesoría DEIA y diseño UI/UX accesible.
+- **¿Cómo contactar con Gabriela?** A través de Telegram en [@respiraunminuto](https://t.me/respiraunminuto).
+
+## Recursos y Archivos del Sistema
+- [robots.txt](https://gaby-lingtech.github.io/robots.txt)
+- [Esquema del sitio](https://gaby-lingtech.github.io/llms.txt)
+
+## Contacto y Licencia
 - **Telegram:** [@respiraunminuto](https://t.me/respiraunminuto)
 - **Licencia:** Materiales abiertos compartidos bajo licencia CC BY-NC-SA 4.0.
