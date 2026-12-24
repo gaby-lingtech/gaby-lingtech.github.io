@@ -48,9 +48,9 @@ jobs:
             Solicitud:
             ${{ toJSON(github.event.comment.body || github.event.issue.body) }}
 
-      - name: Guardar cambios y crear rama
+      - name: Guardar cambios y crear PR
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No hubo cambios reales en los archivos."
@@ -60,8 +60,13 @@ jobs:
           BRANCH="gemini-cli/run-${{ github.run_id }}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git checkout -b "$BRANCH"
           git add -A
           git commit -m "Cambios automáticos de gemini-cli"
-          git push origin "$BRANCH"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Cambios automáticos de gemini-cli (${{ github.run_id }})" \
+            --body "Cambios generados por gemini-cli."
