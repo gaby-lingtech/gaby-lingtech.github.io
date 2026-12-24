@@ -31,6 +31,9 @@ exclude:
   - GEMINI.md
   - .bundle
   - vendor
+  - .gemini
+  - gemini-artifacts
+  - respaldos
 
 collections:
   articulos:
