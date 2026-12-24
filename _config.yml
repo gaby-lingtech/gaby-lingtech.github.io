@@ -4,6 +4,10 @@ author: "Gabriela Castelli"
 url: "https://gaby-lingtech.github.io"
 baseurl: ""
 lang: es
+locale: "es_ES"
+logo: "/logo-gc.jpeg"
+keywords: "accesibilidad digital, inteligencia artificial, lectura fácil, neuroworkers, gabriela castelli, automatización, SEO, GEO, AEO, inclusión"
+twitter: "gaby_castelli"
 
 # Decoración temática global del sitio.
 # Desactiva "enabled" para quitar todas las decoraciones.
