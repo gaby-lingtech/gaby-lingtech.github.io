@@ -24,6 +24,14 @@
   <meta property="og:image" content="{{ cover_og | absolute_url }}">
   <meta name="twitter:image" content="{{ cover_og | absolute_url }}">
   {% endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.author | jsonify }},
+    "url": {{ site.url | jsonify }}
+  }
+  </script>
   {% if page.collection == 'articulos' %}
   <script type="application/ld+json">
   {
