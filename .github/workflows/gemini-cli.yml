@@ -21,11 +21,13 @@ jobs:
       (
         github.event_name == 'issues' &&
         github.event.issue.user.type != 'Bot' &&
+        github.event.issue.body != null &&
         contains(github.event.issue.body, '@gemini-cli') &&
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
       ) || (
         github.event_name == 'issue_comment' &&
         github.event.comment.user.type != 'Bot' &&
+        github.event.comment.body != null &&
         contains(github.event.comment.body, '@gemini-cli') &&
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
       )
@@ -41,18 +43,18 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-3.1-flash-lite' }}
+          gemini_model: gemini-3.1-flash-lite
           prompt: |
-            Sigue GEMINI.md. Haz solo lo pedido de forma limpia y modular sin tocar otros archivos. Indica qué archivos creaste o modificaste.
+            Sigue solo la sección relevante de GEMINI.md. Edita únicamente lo pedido sin escanear el resto del repo ni tocar .github/workflows/. Responde solo con la lista de archivos modificados.
 
             Solicitud:
-            ${{ toJSON(github.event.comment.body || github.event.issue.body) }}
+            ${{ github.event_name == 'issue_comment' && toJSON(github.event.comment.body) || toJSON(github.event.issue.body) }}
 
       - name: Guardar cambios y subir rama
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rm -rf .gemini gemini-artifacts
+          rm -rf gemini-artifacts .gemini/tmp .gemini/cache
           if [ -z "$(git status --porcelain)" ]; then
             echo "No hubo cambios reales en los archivos."
             exit 0
@@ -64,5 +66,5 @@ jobs:
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git checkout -B "$BRANCH"
           git add -A
-          git commit -m "Cambios automáticos de gemini-cli"
+          git commit -m "chore: cambios automáticos de gemini-cli"
           git push -u origin "$BRANCH"
